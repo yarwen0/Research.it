@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import {
   APIError,
+  askPapers,
+  checkHealth,
   KEEPALIVE_INTERVAL_MS,
   compileLatex,
   errorFromResponse,
@@ -219,5 +221,52 @@ describe("keepApiAwakeDuring", () => {
     await expect(keepApiAwakeDuring(Promise.reject(new Error("dropped")))).rejects.toThrow("dropped");
     await vi.advanceTimersByTimeAsync(20 * 60 * 1000);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("askPapers", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("posts the question to the run's ask endpoint", async () => {
+    const answer = { project_id: "p1", question: "q", answer: "a [S1]", grounded: true };
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => answer });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(askPapers("p1", "Which datasets are used?")).resolves.toEqual(answer);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toMatch(/\/api\/projects\/p1\/ask$/);
+    expect(JSON.parse(init.body)).toEqual({ question: "Which datasets are used?" });
+  });
+
+  it("quotes the backend when the run was never indexed", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ detail: "No passages for this embedding model" }), { status: 409 }),
+      ),
+    );
+
+    await expect(askPapers("p1", "q")).rejects.toMatchObject({
+      statusCode: 409,
+      message: expect.stringContaining("No passages"),
+    });
+  });
+});
+
+describe("checkHealth", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("is false when the API cannot be reached", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+    await expect(checkHealth()).resolves.toBe(false);
+  });
+
+  it("is true when the health check answers", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
+    await expect(checkHealth()).resolves.toBe(true);
   });
 });

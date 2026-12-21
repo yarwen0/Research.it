@@ -31,6 +31,8 @@ export type GraphEdge = Schemas["GraphEdge"];
 export type JobResponse = Schemas["JobResponse"];
 export type ReviewResponse = Schemas["ReviewResponse"];
 export type ReviewListResponse = Schemas["ReviewListResponse"];
+export type AskResponse = Schemas["AskResponse"];
+export type AnswerSource = Schemas["AnswerSource"];
 
 /**
  * API Error class
@@ -213,6 +215,20 @@ export function wakeApi(): void {
 }
 
 /**
+ * Whether the API answers its health check.
+ *
+ * Resolves false rather than throwing, so a status indicator can poll it.
+ */
+export async function checkHealth(signal?: AbortSignal): Promise<boolean> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/health`, { signal, cache: "no-store" });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * How often to ping the API while a long stream is open. Render's free plan
  * stops an instance 15 minutes after its last incoming request, and an open
  * stream does not count: a 50-paper run was killed mid-way at exactly 15
@@ -239,6 +255,30 @@ export async function fetchGraph(projectId: string): Promise<GraphData> {
   if (!response.ok) throw await errorFromResponse(response, "Graph fetch failed");
   const data: GraphResponse = await response.json();
   return data.graph_data;
+}
+
+/**
+ * Ask a question of a finished run's papers.
+ *
+ * The answer cites the passages behind it as [S1], [S2] and says so when the
+ * papers do not contain the answer. A 409 means the run's papers were never
+ * indexed with the embedding model the API now uses.
+ */
+export async function askPapers(projectId: string, question: string, k?: number): Promise<AskResponse> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/api/projects/${encodeURIComponent(projectId)}/ask`, {
+      method: "POST",
+      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(k ? { question, k } : { question }),
+    });
+  } catch (error) {
+    throw unreachable(error);
+  }
+  if (!response.ok) {
+    throw await errorFromResponse(response, "Could not answer");
+  }
+  return response.json();
 }
 
 /**
