@@ -86,7 +86,6 @@ export function slimForStorage<T extends Omit<ResearchResponse, 'id' | 'timestam
     ...response,
     processed_papers: (response.processed_papers || []).map((paper) => {
       if (!paper || typeof paper !== 'object') return paper;
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { references, extraction, ...kept } = paper;
       return kept;
     }),
