@@ -1,29 +1,33 @@
-import type { Metadata } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const ibmPlexSans = IBM_Plex_Sans({ 
+// Variable width as well as weight: the notebook's condensed field labels and
+// the normal-width reading text come from one family.
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-ibm-plex-sans",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({ 
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-mono",
+  variable: "--font-jetbrains-mono",
 });
 
 const description =
-  "Discover research gaps, explore citation graphs, and draft literature reviews — powered by AI.";
+  "Give it a topic. It reads the papers on arXiv, records what each one did, and finds the gaps between them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: "Research.it",
+  title: {
+    default: "Research.it — find the open problems in a field",
+    template: "%s · Research.it",
+  },
   description,
   icons: {
-    icon: '/logo.png',
+    icon: "/logo.png",
   },
   openGraph: {
     title: "Research.it",
@@ -39,13 +43,20 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#EDF3E4" },
+    { media: "(prefers-color-scheme: dark)", color: "#111A16" },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -60,9 +71,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased bg-white dark:bg-gray-950 text-gray-900 dark:text-white">
-        {children}
-      </body>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }
