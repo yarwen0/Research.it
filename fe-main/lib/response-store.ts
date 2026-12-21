@@ -32,6 +32,31 @@ export interface ResearchResponse {
 const STORAGE_KEY = 'research_responses';
 const MAX_RESPONSES = 50; // Limit stored responses
 
+/** Fired on this window whenever the stored runs change. */
+export const RESPONSES_CHANGED = 'research-responses-changed';
+
+function announceChange(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(RESPONSES_CHANGED));
+  }
+}
+
+/**
+ * Call `onChange` whenever the stored runs change, in this tab or another.
+ * Returns the unsubscribe function.
+ */
+export function subscribeToResponses(onChange: () => void): () => void {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === STORAGE_KEY) onChange();
+  };
+  window.addEventListener(RESPONSES_CHANGED, onChange);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    window.removeEventListener(RESPONSES_CHANGED, onChange);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
 /**
  * Get all stored responses from localStorage
  */
@@ -49,30 +74,99 @@ export function getStoredResponses(): ResearchResponse[] {
 }
 
 /**
- * Save a new response to localStorage
+ * Drop what a saved run never reads back.
+ *
+ * A finished run arrives with each paper's full reference list and raw
+ * extraction, and progress events that each carry a whole paper. Kept as-is,
+ * a 50-paper run alone can pass localStorage's ~5 MB quota, and the save
+ * used to fail with nothing but a console line.
+ */
+export function slimForStorage<T extends Omit<ResearchResponse, 'id' | 'timestamp'>>(response: T): T {
+  return {
+    ...response,
+    processed_papers: (response.processed_papers || []).map((paper) => {
+      if (!paper || typeof paper !== 'object') return paper;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { references, extraction, ...kept } = paper;
+      return kept;
+    }),
+    progressUpdates: response.progressUpdates?.map((update) => ({
+      status: update.status,
+      message: update.message,
+      timestamp: update.timestamp,
+      ...(update.result?.fatal ? { result: { fatal: true } } : {}),
+    })),
+    // Copies of fields already stored above, kept only by older saves.
+    papers: undefined,
+    metrics: undefined,
+    graphData: undefined,
+  };
+}
+
+function write(responses: ResearchResponse[]): void {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+}
+
+/**
+ * Save a new response to localStorage.
+ *
+ * When the browser's quota is full, older runs are dropped until the new one
+ * fits: losing the run the visitor just waited for is the worse outcome.
  */
 export function saveResponse(response: Omit<ResearchResponse, 'id' | 'timestamp'>): ResearchResponse {
   const newResponse: ResearchResponse = {
-    ...response,
+    ...slimForStorage(response),
     id: generateId(),
     timestamp: Date.now(),
   };
 
   try {
-    const responses = getStoredResponses();
-    
-    // Add new response at the beginning
-    const updatedResponses = [newResponse, ...responses];
-    
-    // Limit the number of stored responses
-    const limitedResponses = updatedResponses.slice(0, MAX_RESPONSES);
-    
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(limitedResponses));
-    return newResponse;
+    const older = getStoredResponses().slice(0, MAX_RESPONSES - 1);
+    for (let keep = older.length; keep >= 0; keep--) {
+      try {
+        write([newResponse, ...older.slice(0, keep)]);
+        break;
+      } catch (error) {
+        if (keep === 0) throw error;
+      }
+    }
+    announceChange();
   } catch (error) {
     console.error('Error saving to localStorage:', error);
-    return newResponse;
   }
+  return newResponse;
+}
+
+/**
+ * The record to save for a run that just completed.
+ */
+export function responseFromResult(
+  prompt: string,
+  result: Record<string, any> | null | undefined,
+  run: {
+    startTime: number;
+    endTime: number;
+    speedMode: ResearchResponse['speedMode'];
+    progressUpdates: any[];
+  },
+): Omit<ResearchResponse, 'id' | 'timestamp'> {
+  return {
+    prompt,
+    user_prompt: result?.user_prompt || prompt,
+    topics: result?.topics || [],
+    total_papers: result?.total_papers || 0,
+    processed_papers: result?.processed_papers || [],
+    suggested_papers: result?.suggested_papers || [],
+    saved_filepath: result?.saved_filepath,
+    project_id: result?.project_id,
+    trends: result?.trends || null,
+    datasets: result?.datasets || null,
+    progressUpdates: run.progressUpdates,
+    startTime: run.startTime,
+    endTime: run.endTime,
+    duration: run.endTime - run.startTime,
+    speedMode: run.speedMode,
+  };
 }
 
 /**
@@ -90,7 +184,8 @@ export function deleteResponse(id: string): void {
   try {
     const responses = getStoredResponses();
     const filtered = responses.filter(r => r.id !== id);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+    write(filtered);
+    announceChange();
   } catch (error) {
     console.error('Error deleting from localStorage:', error);
   }
@@ -102,6 +197,7 @@ export function deleteResponse(id: string): void {
 export function clearAllResponses(): void {
   try {
     localStorage.removeItem(STORAGE_KEY);
+    announceChange();
   } catch (error) {
     console.error('Error clearing localStorage:', error);
   }

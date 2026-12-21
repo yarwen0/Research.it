@@ -1,5 +1,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { formatTimestamp, formatDuration } from "./response-store";
+import {
+  RESPONSES_CHANGED,
+  formatDuration,
+  formatTimestamp,
+  getStoredResponses,
+  saveResponse,
+  slimForStorage,
+} from "./response-store";
 
 describe("formatTimestamp", () => {
   beforeEach(() => {
@@ -47,5 +54,97 @@ describe("formatDuration", () => {
 
   it("formats hours and minutes", () => {
     expect(formatDuration(3_900_000)).toBe("1h 5m");
+  });
+});
+
+describe("slimForStorage", () => {
+  const run = {
+    prompt: "hand pose",
+    user_prompt: "hand pose",
+    topics: ["a"],
+    total_papers: 1,
+    processed_papers: [
+      { paper_id: "1", title: "T", references: [{ title: "R" }], extraction: { problem: "p" }, normalized: { problem: "p" } },
+    ],
+    suggested_papers: [],
+    trends: null,
+    progressUpdates: [
+      { status: "progress", message: "Completed paper: T", timestamp: 1, result: { processed_paper: { big: true } } },
+      { status: "error", message: "Pipeline error: boom", timestamp: 2, result: { fatal: true } },
+    ],
+    papers: [{ title: "dup" }],
+    graphData: { everything: true },
+    speedMode: "fast" as const,
+  };
+
+  it("drops references, raw extractions and duplicated payloads", () => {
+    const slim = slimForStorage(run);
+    expect(slim.processed_papers[0]).toEqual({ paper_id: "1", title: "T", normalized: { problem: "p" } });
+    expect(slim.papers).toBeUndefined();
+    expect(slim.graphData).toBeUndefined();
+  });
+
+  it("keeps each progress message but not the paper it carried", () => {
+    const slim = slimForStorage(run);
+    expect(slim.progressUpdates).toEqual([
+      { status: "progress", message: "Completed paper: T", timestamp: 1 },
+      { status: "error", message: "Pipeline error: boom", timestamp: 2, result: { fatal: true } },
+    ]);
+  });
+});
+
+describe("saveResponse", () => {
+  let store: Record<string, string>;
+  let quota: number;
+
+  beforeEach(() => {
+    store = {};
+    quota = Infinity;
+    const localStorage = {
+      getItem: (key: string) => store[key] ?? null,
+      setItem: (key: string, value: string) => {
+        if (value.length > quota) throw new DOMException("full", "QuotaExceededError");
+        store[key] = value;
+      },
+      removeItem: (key: string) => delete store[key],
+    };
+    vi.stubGlobal("window", { dispatchEvent: vi.fn() });
+    vi.stubGlobal("localStorage", localStorage);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  const run = (prompt: string) => ({
+    prompt,
+    user_prompt: prompt,
+    topics: [],
+    total_papers: 0,
+    processed_papers: [],
+    suggested_papers: [],
+    trends: null,
+    speedMode: "fast" as const,
+  });
+
+  it("puts the newest run first", () => {
+    saveResponse(run("first"));
+    saveResponse(run("second"));
+    expect(getStoredResponses().map((r) => r.prompt)).toEqual(["second", "first"]);
+  });
+
+  it("drops the oldest runs when the quota is full rather than losing the new one", () => {
+    saveResponse(run("old-1"));
+    saveResponse(run("old-2"));
+    quota = store.research_responses.length + 10;
+    saveResponse(run("new"));
+    const prompts = getStoredResponses().map((r) => r.prompt);
+    expect(prompts[0]).toBe("new");
+    expect(prompts).not.toContain("old-1");
+  });
+
+  it("announces the change to the rest of the page", () => {
+    saveResponse(run("x"));
+    expect((window.dispatchEvent as ReturnType<typeof vi.fn>).mock.calls[0][0].type).toBe(RESPONSES_CHANGED);
   });
 });
