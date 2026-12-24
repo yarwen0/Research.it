@@ -20,6 +20,7 @@ import {
 } from "@tanstack/react-table";
 import { BookOpen, ExternalLink, ArrowUpDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { buttonClasses } from "@/components/ui/button";
 
 interface BibliographyEntry {
   title: string;
@@ -45,7 +46,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
       header: ({ column }) => {
         return (
           <button
-            className="flex items-center gap-2 font-semibold hover:text-blue-600"
+            className="flex items-center gap-1.5 font-semibold hover:text-pen"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Title
@@ -65,7 +66,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
                 href={url.startsWith("http") ? url : `https://doi.org/${url}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-shrink-0 text-blue-600 hover:text-blue-800"
+                className="flex-shrink-0 text-pen hover:opacity-80"
                 onClick={(e) => e.stopPropagation()}
               >
                 <ExternalLink className="h-4 w-4" />
@@ -80,7 +81,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
       header: ({ column }) => {
         return (
           <button
-            className="flex items-center gap-2 font-semibold hover:text-blue-600"
+            className="flex items-center gap-1.5 font-semibold hover:text-pen"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Authors
@@ -90,7 +91,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
       },
       cell: ({ row }) => {
         const authors = row.getValue("authors") as string[] | undefined;
-        if (!authors || authors.length === 0) return <span className="text-gray-400">N/A</span>;
+        if (!authors || authors.length === 0) return <span className="text-ink-3">n/a</span>;
         
         const displayAuthors = authors.slice(0, 3).join(", ");
         const remaining = authors.length - 3;
@@ -98,7 +99,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
         return (
           <span className="text-sm">
             {displayAuthors}
-            {remaining > 0 && <span className="text-gray-500"> +{remaining} more</span>}
+            {remaining > 0 && <span className="text-ink-3"> +{remaining} more</span>}
           </span>
         );
       },
@@ -115,7 +116,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
       header: ({ column }) => {
         return (
           <button
-            className="flex items-center gap-2 font-semibold hover:text-blue-600"
+            className="flex items-center gap-1.5 font-semibold hover:text-pen"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Year
@@ -125,7 +126,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
       },
       cell: ({ row }) => {
         const year = row.getValue("year") as number | undefined;
-        return year ? <span>{year}</span> : <span className="text-gray-400">N/A</span>;
+        return year ? <span>{year}</span> : <span className="text-ink-3">n/a</span>;
       },
     },
   ];
@@ -147,9 +148,9 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <button className="px-3 py-1 text-xs bg-blue-100 hover:bg-blue-200 text-blue-700 rounded flex items-center gap-1 transition-colors">
-          <BookOpen className="w-3 h-3" />
-          View Bibliography ({bibliography.length})
+        <button type="button" className={buttonClasses({ variant: "outline", size: "sm" })}>
+          <BookOpen aria-hidden />
+          Bibliography ({bibliography.length})
         </button>
       </DialogTrigger>
       <DialogContent className="max-w-5xl max-h-[80vh] flex flex-col">
@@ -163,22 +164,22 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
         <div className="flex flex-col gap-4 flex-1 min-h-0">
           {/* Search Input */}
           <Input
-            placeholder="Search by title, authors, year, or venue..."
+            placeholder="Search by title, author, year or venue"
             value={globalFilter ?? ""}
             onChange={(e) => setGlobalFilter(e.target.value)}
             className="max-w-sm"
           />
 
           {/* Table */}
-          <div className="flex-1 overflow-auto border rounded-lg">
+          <div className="flex-1 overflow-auto rounded-lg border border-rule">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 sticky top-0 z-10">
+              <thead className="sticky top-0 z-10 bg-sheet-2">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <tr key={headerGroup.id} className="border-b">
                     {headerGroup.headers.map((header) => (
                       <th
                         key={header.id}
-                        className="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider"
+                        className="label px-4 py-3 text-left text-ink-3"
                       >
                         {header.isPlaceholder
                           ? null
@@ -191,12 +192,12 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
                   </tr>
                 ))}
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="divide-y divide-rule bg-sheet">
                 {table.getRowModel().rows.length === 0 ? (
                   <tr>
                     <td
                       colSpan={columns.length}
-                      className="px-4 py-8 text-center text-gray-500"
+                      className="px-4 py-8 text-center text-ink-3"
                     >
                       No results found
                     </td>
@@ -205,7 +206,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
                   table.getRowModel().rows.map((row) => (
                     <tr
                       key={row.id}
-                      className="hover:bg-gray-50 transition-colors"
+                      className="transition-colors hover:bg-sheet-2"
                     >
                       {row.getVisibleCells().map((cell) => (
                         <td key={cell.id} className="px-4 py-3">
@@ -223,7 +224,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
           </div>
 
           {/* Footer with count */}
-          <div className="text-sm text-gray-600">
+          <div className="text-sm text-ink-3">
             Showing {table.getFilteredRowModel().rows.length} of {bibliography.length} entries
           </div>
         </div>
