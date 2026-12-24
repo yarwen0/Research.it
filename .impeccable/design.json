@@ -1,0 +1,1297 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T05:52:12+00:00",
+  "title": "Design System: Research.it",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Computation-Paper Green",
+        "canonical": "rgb(237 243 228)",
+        "cssVariable": "--paper (:root)",
+        "oklch": "oklch(95.6% 0.021 124.7)",
+        "tonalRamp": [
+          "#0A0C07",
+          "#23271E",
+          "#3F4438",
+          "#5E6357",
+          "#7F8577",
+          "#A2A79B",
+          "#C7CBC2",
+          "#EEEFEC"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Green-Tinted Sheet",
+        "canonical": "rgb(248 251 244)",
+        "cssVariable": "--sheet (:root)",
+        "oklch": "oklch(98.4% 0.010 125.7)",
+        "tonalRamp": [
+          "#0B0C09",
+          "#242622",
+          "#41433E",
+          "#60625C",
+          "#81837D",
+          "#A4A6A1",
+          "#C8CAC6",
+          "#EEEFED"
+        ]
+      },
+      "sheet-2": {
+        "role": "neutral",
+        "displayName": "Sheet Shade",
+        "canonical": "rgb(241 246 234)",
+        "cssVariable": "--sheet-2 (:root)",
+        "oklch": "oklch(96.6% 0.017 125.3)",
+        "tonalRamp": [
+          "#0A0C08",
+          "#23261F",
+          "#40443A",
+          "#5F6359",
+          "#80847A",
+          "#A3A79D",
+          "#C7CAC4",
+          "#EEEFEC"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Feint Rule",
+        "canonical": "rgb(201 219 191)",
+        "cssVariable": "--rule (:root)",
+        "oklch": "oklch(87.0% 0.043 134.3)",
+        "tonalRamp": [
+          "#070D05",
+          "#1E2917",
+          "#394730",
+          "#57674E",
+          "#78886F",
+          "#9CAA94",
+          "#C3CDBD",
+          "#ECF0EA"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Pencil Rule",
+        "canonical": "rgb(120 139 110)",
+        "cssVariable": "--rule-strong (:root)",
+        "oklch": "oklch(61.3% 0.048 134.9)",
+        "tonalRamp": [
+          "#070E04",
+          "#1D2916",
+          "#37482E",
+          "#56684C",
+          "#76896C",
+          "#9BAB92",
+          "#C2CDBC",
+          "#ECF0EA"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Blue-Black Ink",
+        "canonical": "rgb(29 43 58)",
+        "cssVariable": "--ink (:root)",
+        "oklch": "oklch(28.4% 0.034 250.8)",
+        "tonalRamp": [
+          "#060C12",
+          "#1B2632",
+          "#354353",
+          "#536374",
+          "#748496",
+          "#98A7B7",
+          "#C0CAD6",
+          "#EBEFF3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Pencil Grey-Green",
+        "canonical": "rgb(70 82 68)",
+        "cssVariable": "--ink-2 (:root)",
+        "oklch": "oklch(42.4% 0.027 141.1)",
+        "tonalRamp": [
+          "#080D07",
+          "#1F281E",
+          "#3A4638",
+          "#596557",
+          "#7A8777",
+          "#9DA99C",
+          "#C4CCC2",
+          "#ECEFEC"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Faded Pencil",
+        "canonical": "rgb(93 106 90)",
+        "cssVariable": "--ink-3 (:root)",
+        "oklch": "oklch(50.8% 0.029 139.8)",
+        "tonalRamp": [
+          "#080D07",
+          "#1F281D",
+          "#3A4637",
+          "#596656",
+          "#798776",
+          "#9DA99A",
+          "#C4CCC2",
+          "#ECEFEC"
+        ]
+      },
+      "margin": {
+        "role": "tertiary",
+        "displayName": "Margin Red",
+        "canonical": "rgb(200 70 61)",
+        "cssVariable": "--margin (:root)",
+        "oklch": "oklch(57.4% 0.167 27.5)",
+        "tonalRamp": [
+          "#1E0001",
+          "#4C0203",
+          "#7E090C",
+          "#AC2A25",
+          "#D35147",
+          "#F08073",
+          "#FDB4AA",
+          "#FFE9E6"
+        ]
+      },
+      "margin-ink": {
+        "role": "tertiary",
+        "displayName": "Margin-Note Red",
+        "canonical": "rgb(168 50 43)",
+        "cssVariable": "--margin-ink (:root)",
+        "oklch": "oklch(49.4% 0.155 27.7)",
+        "tonalRamp": [
+          "#1F0000",
+          "#4D0002",
+          "#800308",
+          "#A8322B",
+          "#CE574C",
+          "#EB8377",
+          "#FEB3A9",
+          "#FEE9E6"
+        ]
+      },
+      "pen": {
+        "role": "secondary",
+        "displayName": "Ballpoint Blue",
+        "canonical": "rgb(35 74 160)",
+        "cssVariable": "--pen (:root)",
+        "oklch": "oklch(43.4% 0.147 263.2)",
+        "tonalRamp": [
+          "#00062A",
+          "#041D5D",
+          "#163A8D",
+          "#335CB3",
+          "#537FD9",
+          "#7CA4F2",
+          "#AECAFE",
+          "#E7EFFE"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Ink Binding",
+        "canonical": "rgb(29 43 58)",
+        "cssVariable": "--rail (:root)",
+        "oklch": "oklch(28.4% 0.034 250.8)",
+        "tonalRamp": [
+          "#060C12",
+          "#1B2632",
+          "#354353",
+          "#536374",
+          "#748496",
+          "#98A7B7",
+          "#C0CAD6",
+          "#EBEFF3"
+        ]
+      },
+      "rail-ink": {
+        "role": "neutral",
+        "displayName": "Binding Text",
+        "canonical": "rgb(226 234 220)",
+        "cssVariable": "--rail-ink (:root)",
+        "oklch": "oklch(92.7% 0.021 131.5)",
+        "tonalRamp": [
+          "#090C08",
+          "#22271E",
+          "#3E4439",
+          "#5D6458",
+          "#7E8579",
+          "#A1A79C",
+          "#C6CBC3",
+          "#EDEFEC"
+        ]
+      },
+      "rail-ink-2": {
+        "role": "neutral",
+        "displayName": "Binding Pencil",
+        "canonical": "rgb(176 190 175)",
+        "cssVariable": "--rail-ink-2 (:root)",
+        "oklch": "oklch(78.6% 0.026 143.5)",
+        "tonalRamp": [
+          "#080D08",
+          "#1F281F",
+          "#3A4639",
+          "#596558",
+          "#7A8779",
+          "#9DA99D",
+          "#C4CCC3",
+          "#ECEFEC"
+        ]
+      },
+      "rail-line": {
+        "role": "neutral",
+        "displayName": "Binding Seam",
+        "canonical": "rgb(52 69 86)",
+        "cssVariable": "--rail-line (:root)",
+        "oklch": "oklch(38.3% 0.036 248.8)",
+        "tonalRamp": [
+          "#050C13",
+          "#1A2633",
+          "#334454",
+          "#516375",
+          "#728598",
+          "#97A7B8",
+          "#BFCBD6",
+          "#EBEFF3"
+        ]
+      },
+      "warn": {
+        "role": "status",
+        "displayName": "Ochre Caution",
+        "canonical": "rgb(138 92 0)",
+        "cssVariable": "--warn (:root)",
+        "oklch": "oklch(51.2% 0.108 75.1)",
+        "tonalRamp": [
+          "#130900",
+          "#342000",
+          "#5A3B03",
+          "#835704",
+          "#A7782E",
+          "#C69D63",
+          "#E1C49D",
+          "#F7EDDF"
+        ]
+      },
+      "warn-bg": {
+        "role": "status",
+        "displayName": "Caution Wash",
+        "canonical": "rgb(246 233 190)",
+        "cssVariable": "--warn-bg (:root)",
+        "oklch": "oklch(93.4% 0.058 93.2)",
+        "tonalRamp": [
+          "#100B00",
+          "#2D2406",
+          "#4C411C",
+          "#6C613A",
+          "#8E825B",
+          "#AFA583",
+          "#D0C9B2",
+          "#F1EEE6"
+        ]
+      },
+      "ok": {
+        "role": "status",
+        "displayName": "Done Green",
+        "canonical": "rgb(46 107 58)",
+        "cssVariable": "--ok (:root)",
+        "oklch": "oklch(47.4% 0.100 148.0)",
+        "tonalRamp": [
+          "#001002",
+          "#022E0E",
+          "#104F21",
+          "#34703F",
+          "#569360",
+          "#81B487",
+          "#B1D4B4",
+          "#E6F2E7"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Fatal Red",
+        "canonical": "rgb(168 50 43)",
+        "cssVariable": "--danger (:root)",
+        "oklch": "oklch(49.4% 0.155 27.7)",
+        "tonalRamp": [
+          "#1F0000",
+          "#4D0002",
+          "#800308",
+          "#A8322B",
+          "#CE574C",
+          "#EB8377",
+          "#FEB3A9",
+          "#FEE9E6"
+        ]
+      },
+      "danger-bg": {
+        "role": "status",
+        "displayName": "Fatal Wash",
+        "canonical": "rgb(248 226 220)",
+        "cssVariable": "--danger-bg (:root)",
+        "oklch": "oklch(92.9% 0.026 35.7)",
+        "tonalRamp": [
+          "#100907",
+          "#2E221E",
+          "#4E3D39",
+          "#6F5C57",
+          "#917D78",
+          "#B2A19C",
+          "#D2C6C3",
+          "#F2EDEC"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Graph-Paper Major",
+        "canonical": "rgb(196 216 186)",
+        "cssVariable": "--grid (:root)",
+        "oklch": "oklch(85.9% 0.046 135.1)",
+        "tonalRamp": [
+          "#070D04",
+          "#1D2916",
+          "#38482F",
+          "#56674D",
+          "#77896D",
+          "#9BAB93",
+          "#C2CDBC",
+          "#ECF0EA"
+        ]
+      },
+      "grid-fine": {
+        "role": "neutral",
+        "displayName": "Graph-Paper Minor",
+        "canonical": "rgb(222 234 214)",
+        "cssVariable": "--grid-fine (:root)",
+        "oklch": "oklch(92.3% 0.030 132.6)",
+        "tonalRamp": [
+          "#090D06",
+          "#21281C",
+          "#3C4536",
+          "#5B6554",
+          "#7C8674",
+          "#9FA999",
+          "#C5CCC0",
+          "#EDEFEB"
+        ]
+      },
+      "series-1": {
+        "role": "data",
+        "displayName": "Series Blue",
+        "canonical": "rgb(47 98 200)",
+        "cssVariable": "--series-1 (:root)",
+        "oklch": "oklch(52.0% 0.168 262.3)",
+        "tonalRamp": [
+          "#000728",
+          "#001D5F",
+          "#073798",
+          "#275ABF",
+          "#487DE5",
+          "#74A3FD",
+          "#AECAFD",
+          "#E6EFFF"
+        ]
+      },
+      "series-2": {
+        "role": "data",
+        "displayName": "Vermilion",
+        "canonical": "rgb(224 98 47)",
+        "cssVariable": "--series-2 (:root)",
+        "oklch": "oklch(64.6% 0.170 40.8)",
+        "tonalRamp": [
+          "#1A0400",
+          "#431402",
+          "#722501",
+          "#A23C0B",
+          "#D25621",
+          "#EF835C",
+          "#FEB59B",
+          "#FFE9E1"
+        ]
+      },
+      "series-3": {
+        "role": "data",
+        "displayName": "Green-Teal",
+        "canonical": "rgb(28 158 110)",
+        "cssVariable": "--series-3 (:root)",
+        "oklch": "oklch(62.1% 0.129 162.0)",
+        "tonalRamp": [
+          "#000F07",
+          "#012D1C",
+          "#064F35",
+          "#0A734E",
+          "#15996A",
+          "#5FBA90",
+          "#9ED9BB",
+          "#E0F4E9"
+        ]
+      },
+      "series-4": {
+        "role": "data",
+        "displayName": "Ochre",
+        "canonical": "rgb(185 130 0)",
+        "cssVariable": "--series-4 (:root)",
+        "oklch": "oklch(64.5% 0.134 78.8)",
+        "tonalRamp": [
+          "#120900",
+          "#332102",
+          "#573C06",
+          "#7F590B",
+          "#A97815",
+          "#CB9C4C",
+          "#E4C490",
+          "#F8EDDB"
+        ]
+      },
+      "series-5": {
+        "role": "data",
+        "displayName": "Rose",
+        "canonical": "rgb(217 104 154)",
+        "cssVariable": "--series-5 (:root)",
+        "oklch": "oklch(66.6% 0.151 354.2)",
+        "tonalRamp": [
+          "#1C010D",
+          "#480228",
+          "#780947",
+          "#9E3267",
+          "#C45688",
+          "#E282AA",
+          "#F7B2CD",
+          "#FEE7F0"
+        ]
+      },
+      "series-6": {
+        "role": "data",
+        "displayName": "Leaf Green",
+        "canonical": "rgb(47 127 31)",
+        "cssVariable": "--series-6 (:root)",
+        "oklch": "oklch(52.7% 0.151 140.7)",
+        "tonalRamp": [
+          "#011000",
+          "#062E00",
+          "#125003",
+          "#237510",
+          "#49973B",
+          "#77B96B",
+          "#ABD8A3",
+          "#E4F4E1"
+        ]
+      },
+      "series-7": {
+        "role": "data",
+        "displayName": "Violet",
+        "canonical": "rgb(91 71 176)",
+        "cssVariable": "--series-7 (:root)",
+        "oklch": "oklch(47.7% 0.160 287.5)",
+        "tonalRamp": [
+          "#0C002C",
+          "#260E5F",
+          "#422A8F",
+          "#5F4CB5",
+          "#7F6FDB",
+          "#A197F4",
+          "#C5C1FD",
+          "#EDECFF"
+        ]
+      },
+      "series-8": {
+        "role": "data",
+        "displayName": "Sienna",
+        "canonical": "rgb(160 82 45)",
+        "cssVariable": "--series-8 (:root)",
+        "oklch": "oklch(52.6% 0.115 44.6)",
+        "tonalRamp": [
+          "#190500",
+          "#421500",
+          "#6E2A02",
+          "#954823",
+          "#BA6A45",
+          "#D89172",
+          "#EFBCA6",
+          "#FDEAE2"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Computation-Paper Green, night",
+        "canonical": "rgb(17 26 22)",
+        "cssVariable": "--paper (.dark)",
+        "oklch": "oklch(20.7% 0.015 165.9)",
+        "tonalRamp": [
+          "#080C0A",
+          "#202724",
+          "#3B4540",
+          "#59645F",
+          "#7A8580",
+          "#9EA8A3",
+          "#C4CBC8",
+          "#EDEFEE"
+        ]
+      },
+      "sheet-dark": {
+        "role": "neutral",
+        "displayName": "Green-Tinted Sheet, night",
+        "canonical": "rgb(23 35 30)",
+        "cssVariable": "--sheet (.dark)",
+        "oklch": "oklch(24.3% 0.019 167.2)",
+        "tonalRamp": [
+          "#070D0A",
+          "#1E2823",
+          "#394540",
+          "#57655F",
+          "#788680",
+          "#9CA8A3",
+          "#C3CCC8",
+          "#ECEFEE"
+        ]
+      },
+      "sheet-2-dark": {
+        "role": "neutral",
+        "displayName": "Sheet Shade, night",
+        "canonical": "rgb(29 43 37)",
+        "cssVariable": "--sheet-2 (.dark)",
+        "oklch": "oklch(27.4% 0.022 166.5)",
+        "tonalRamp": [
+          "#070D0A",
+          "#1D2823",
+          "#37463F",
+          "#56655E",
+          "#77877F",
+          "#9BA9A2",
+          "#C2CCC7",
+          "#ECEFEE"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Feint Rule, night",
+        "canonical": "rgb(44 61 53)",
+        "cssVariable": "--rule (.dark)",
+        "oklch": "oklch(34.2% 0.026 164.4)",
+        "tonalRamp": [
+          "#060D0A",
+          "#1B2822",
+          "#36463E",
+          "#54665D",
+          "#75887E",
+          "#99AAA1",
+          "#C1CCC7",
+          "#EBF0ED"
+        ]
+      },
+      "rule-strong-dark": {
+        "role": "neutral",
+        "displayName": "Pencil Rule, night",
+        "canonical": "rgb(102 128 111)",
+        "cssVariable": "--rule-strong (.dark)",
+        "oklch": "oklch(57.4% 0.040 156.3)",
+        "tonalRamp": [
+          "#040E08",
+          "#182A1F",
+          "#314839",
+          "#4F6858",
+          "#708A79",
+          "#95AC9D",
+          "#BECEC3",
+          "#EAF0EC"
+        ]
+      },
+      "ink-dark": {
+        "role": "primary",
+        "displayName": "Blue-Black Ink, night",
+        "canonical": "rgb(228 236 222)",
+        "cssVariable": "--ink (.dark)",
+        "oklch": "oklch(93.3% 0.020 131.5)",
+        "tonalRamp": [
+          "#090C08",
+          "#22271E",
+          "#3E4439",
+          "#5D6458",
+          "#7E8579",
+          "#A1A79C",
+          "#C6CBC3",
+          "#EDEFEC"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Pencil Grey-Green, night",
+        "canonical": "rgb(180 193 177)",
+        "cssVariable": "--ink-2 (.dark)",
+        "oklch": "oklch(79.6% 0.026 139.8)",
+        "tonalRamp": [
+          "#080D07",
+          "#20281E",
+          "#3B4638",
+          "#5A6557",
+          "#7A8678",
+          "#9EA99C",
+          "#C4CCC2",
+          "#EDEFEC"
+        ]
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Faded Pencil, night",
+        "canonical": "rgb(148 163 145)",
+        "cssVariable": "--ink-3 (.dark)",
+        "oklch": "oklch(69.8% 0.031 140.5)",
+        "tonalRamp": [
+          "#080D07",
+          "#1F281D",
+          "#394637",
+          "#586655",
+          "#798776",
+          "#9DA99A",
+          "#C3CCC1",
+          "#ECEFEC"
+        ]
+      },
+      "margin-dark": {
+        "role": "tertiary",
+        "displayName": "Margin Red, night",
+        "canonical": "rgb(214 98 86)",
+        "cssVariable": "--margin (.dark)",
+        "oklch": "oklch(63.6% 0.149 28.0)",
+        "tonalRamp": [
+          "#1F0000",
+          "#4C0303",
+          "#7E0C0C",
+          "#A5352D",
+          "#CC594E",
+          "#E98579",
+          "#FCB4AA",
+          "#FEE9E6"
+        ]
+      },
+      "margin-ink-dark": {
+        "role": "tertiary",
+        "displayName": "Margin-Note Red, night",
+        "canonical": "rgb(236 128 115)",
+        "cssVariable": "--margin-ink (.dark)",
+        "oklch": "oklch(71.7% 0.135 28.1)",
+        "tonalRamp": [
+          "#1E0101",
+          "#4C0303",
+          "#791814",
+          "#A03C33",
+          "#C65F53",
+          "#E3897D",
+          "#F8B7AD",
+          "#FEE9E6"
+        ]
+      },
+      "pen-dark": {
+        "role": "secondary",
+        "displayName": "Ballpoint Blue, night",
+        "canonical": "rgb(140 172 255)",
+        "cssVariable": "--pen (.dark)",
+        "oklch": "oklch(75.4% 0.125 267.3)",
+        "tonalRamp": [
+          "#020727",
+          "#101E55",
+          "#253B82",
+          "#425CA8",
+          "#617ECD",
+          "#88A3E7",
+          "#B4C8F9",
+          "#E7EEFF"
+        ]
+      },
+      "rail-dark": {
+        "role": "neutral",
+        "displayName": "Ink Binding, night",
+        "canonical": "rgb(15 23 36)",
+        "cssVariable": "--rail (.dark)",
+        "oklch": "oklch(20.4% 0.029 259.9)",
+        "tonalRamp": [
+          "#080B12",
+          "#1E2531",
+          "#394251",
+          "#586272",
+          "#788394",
+          "#9CA6B5",
+          "#C3CAD4",
+          "#ECEFF2"
+        ]
+      },
+      "rail-ink-dark": {
+        "role": "neutral",
+        "displayName": "Binding Text, night",
+        "canonical": "rgb(228 236 222)",
+        "cssVariable": "--rail-ink (.dark)",
+        "oklch": "oklch(93.3% 0.020 131.5)",
+        "tonalRamp": [
+          "#090C08",
+          "#22271E",
+          "#3E4439",
+          "#5D6458",
+          "#7E8579",
+          "#A1A79C",
+          "#C6CBC3",
+          "#EDEFEC"
+        ]
+      },
+      "rail-ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Binding Pencil, night",
+        "canonical": "rgb(143 158 141)",
+        "cssVariable": "--rail-ink-2 (.dark)",
+        "oklch": "oklch(68.2% 0.030 141.9)",
+        "tonalRamp": [
+          "#080D07",
+          "#1E281D",
+          "#394638",
+          "#586656",
+          "#798777",
+          "#9DA99B",
+          "#C3CCC2",
+          "#ECEFEC"
+        ]
+      },
+      "rail-line-dark": {
+        "role": "neutral",
+        "displayName": "Binding Seam, night",
+        "canonical": "rgb(34 47 66)",
+        "cssVariable": "--rail-line (.dark)",
+        "oklch": "oklch(30.2% 0.039 257.8)",
+        "tonalRamp": [
+          "#060B14",
+          "#1B2634",
+          "#354356",
+          "#546278",
+          "#74839A",
+          "#99A6BA",
+          "#C0CAD8",
+          "#EBEFF4"
+        ]
+      },
+      "warn-dark": {
+        "role": "status",
+        "displayName": "Ochre Caution, night",
+        "canonical": "rgb(230 184 92)",
+        "cssVariable": "--warn (.dark)",
+        "oklch": "oklch(80.6% 0.122 82.8)",
+        "tonalRamp": [
+          "#110A00",
+          "#322201",
+          "#553D04",
+          "#7D5B05",
+          "#A57A0F",
+          "#C49F56",
+          "#E0C695",
+          "#F7EDDD"
+        ]
+      },
+      "warn-bg-dark": {
+        "role": "status",
+        "displayName": "Caution Wash, night",
+        "canonical": "rgb(58 46 20)",
+        "cssVariable": "--warn-bg (.dark)",
+        "oklch": "oklch(30.8% 0.044 84.9)",
+        "tonalRamp": [
+          "#100A02",
+          "#2D2410",
+          "#4D4027",
+          "#6D6044",
+          "#8E8165",
+          "#B0A48B",
+          "#D1C8B7",
+          "#F1EEE8"
+        ]
+      },
+      "ok-dark": {
+        "role": "status",
+        "displayName": "Done Green, night",
+        "canonical": "rgb(125 192 138)",
+        "cssVariable": "--ok (.dark)",
+        "oklch": "oklch(74.8% 0.103 149.5)",
+        "tonalRamp": [
+          "#001003",
+          "#012E10",
+          "#075022",
+          "#2F7140",
+          "#529360",
+          "#7EB588",
+          "#AFD5B5",
+          "#E5F3E7"
+        ]
+      },
+      "danger-dark": {
+        "role": "status",
+        "displayName": "Fatal Red, night",
+        "canonical": "rgb(236 128 115)",
+        "cssVariable": "--danger (.dark)",
+        "oklch": "oklch(71.7% 0.135 28.1)",
+        "tonalRamp": [
+          "#1E0101",
+          "#4C0303",
+          "#791814",
+          "#A03C33",
+          "#C65F53",
+          "#E3897D",
+          "#F8B7AD",
+          "#FEE9E6"
+        ]
+      },
+      "danger-bg-dark": {
+        "role": "status",
+        "displayName": "Fatal Wash, night",
+        "canonical": "rgb(60 28 24)",
+        "cssVariable": "--danger-bg (.dark)",
+        "oklch": "oklch(27.1% 0.051 28.3)",
+        "tonalRamp": [
+          "#150705",
+          "#371D19",
+          "#5A3833",
+          "#7C5651",
+          "#9F7771",
+          "#BF9B96",
+          "#DCC2BF",
+          "#F5ECEB"
+        ]
+      },
+      "grid-dark": {
+        "role": "neutral",
+        "displayName": "Graph-Paper Major, night",
+        "canonical": "rgb(38 54 46)",
+        "cssVariable": "--grid (.dark)",
+        "oklch": "oklch(31.6% 0.025 162.8)",
+        "tonalRamp": [
+          "#060D09",
+          "#1C2822",
+          "#36463E",
+          "#55665D",
+          "#75877E",
+          "#9AA9A1",
+          "#C1CCC6",
+          "#ECEFED"
+        ]
+      },
+      "grid-fine-dark": {
+        "role": "neutral",
+        "displayName": "Graph-Paper Minor, night",
+        "canonical": "rgb(28 41 35)",
+        "cssVariable": "--grid-fine (.dark)",
+        "oklch": "oklch(26.7% 0.021 164.8)",
+        "tonalRamp": [
+          "#070D0A",
+          "#1D2823",
+          "#38463F",
+          "#57655E",
+          "#77877F",
+          "#9BA9A2",
+          "#C2CCC7",
+          "#ECEFEE"
+        ]
+      },
+      "series-1-dark": {
+        "role": "data",
+        "displayName": "Series Blue, night",
+        "canonical": "rgb(91 143 232)",
+        "cssVariable": "--series-1 (.dark)",
+        "oklch": "oklch(65.5% 0.145 260.5)",
+        "tonalRamp": [
+          "#000825",
+          "#022057",
+          "#0C3C8B",
+          "#2C5DB2",
+          "#4E80D7",
+          "#78A5F1",
+          "#ACCAFD",
+          "#E6EFFF"
+        ]
+      },
+      "series-2-dark": {
+        "role": "data",
+        "displayName": "Vermilion, night",
+        "canonical": "rgb(211 97 47)",
+        "cssVariable": "--series-2 (.dark)",
+        "oklch": "oklch(62.5% 0.157 42.3)",
+        "tonalRamp": [
+          "#190500",
+          "#421502",
+          "#712700",
+          "#A03E0B",
+          "#CC5C2A",
+          "#E98760",
+          "#FCB69B",
+          "#FEE9E1"
+        ]
+      },
+      "series-3-dark": {
+        "role": "data",
+        "displayName": "Green-Teal, night",
+        "canonical": "rgb(39 168 119)",
+        "cssVariable": "--series-3 (.dark)",
+        "oklch": "oklch(65.2% 0.131 162.2)",
+        "tonalRamp": [
+          "#000F07",
+          "#002D1C",
+          "#034F35",
+          "#02734E",
+          "#0B9A6A",
+          "#5DBB90",
+          "#9DD9BB",
+          "#E0F4E9"
+        ]
+      },
+      "series-4-dark": {
+        "role": "data",
+        "displayName": "Ochre, night",
+        "canonical": "rgb(176 122 0)",
+        "cssVariable": "--series-4 (.dark)",
+        "oklch": "oklch(61.9% 0.129 77.7)",
+        "tonalRamp": [
+          "#120900",
+          "#332101",
+          "#583C05",
+          "#805908",
+          "#AA7712",
+          "#CA9C51",
+          "#E4C493",
+          "#F8EDDC"
+        ]
+      },
+      "series-5-dark": {
+        "role": "data",
+        "displayName": "Rose, night",
+        "canonical": "rgb(212 92 142)",
+        "cssVariable": "--series-5 (.dark)",
+        "oklch": "oklch(63.9% 0.159 356.5)",
+        "tonalRamp": [
+          "#1C000C",
+          "#480226",
+          "#790844",
+          "#A22D63",
+          "#C95384",
+          "#E67FA7",
+          "#FAB1CA",
+          "#FFE7EF"
+        ]
+      },
+      "series-6-dark": {
+        "role": "data",
+        "displayName": "Leaf Green, night",
+        "canonical": "rgb(62 154 46)",
+        "cssVariable": "--series-6 (.dark)",
+        "oklch": "oklch(60.8% 0.169 140.9)",
+        "tonalRamp": [
+          "#011000",
+          "#052E00",
+          "#105003",
+          "#1A7603",
+          "#3E992E",
+          "#70BB64",
+          "#A7D99E",
+          "#E3F5E0"
+        ]
+      },
+      "series-7-dark": {
+        "role": "data",
+        "displayName": "Violet, night",
+        "canonical": "rgb(136 120 222)",
+        "cssVariable": "--series-7 (.dark)",
+        "oklch": "oklch(63.3% 0.149 288.6)",
+        "tonalRamp": [
+          "#0D0129",
+          "#27115A",
+          "#432C89",
+          "#614EAF",
+          "#8070D5",
+          "#A297EF",
+          "#C6C1FE",
+          "#EDECFE"
+        ]
+      },
+      "series-8-dark": {
+        "role": "data",
+        "displayName": "Sienna, night",
+        "canonical": "rgb(201 122 74)",
+        "cssVariable": "--series-8 (.dark)",
+        "oklch": "oklch(65.5% 0.117 50.8)",
+        "tonalRamp": [
+          "#170600",
+          "#3D1902",
+          "#692F00",
+          "#944A15",
+          "#B96C3C",
+          "#D7936C",
+          "#EEBDA2",
+          "#FCEBE1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home page h1 only; condensed (wdth 80), 2.375rem rising to 3.5rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The h1 of a run (its topic), the running view and the review editor; condensed (wdth 80), 1.875rem rising to 2.375rem."
+      },
+      "title-lg": {
+        "displayName": "Title, large",
+        "purpose": "The selected gap's heading; 1.25rem rising to 1.5rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel and section headings, stage names, chart titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text; long prose opens to a 1.625 line-height, capped at 58-72ch."
+      },
+      "body-sm": {
+        "displayName": "Body, small",
+        "purpose": "The working size for metadata, lists, controls, tabs and buttons (600 in buttons and tabs)."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "API status line, footnotes under records and answers; tags at 500."
+      },
+      "label": {
+        "displayName": "Field label",
+        "purpose": "Pre-printed field and section names, uppercase, condensed (wdth 72): TOPIC, NOTEBOOK, PROBLEM, CITED."
+      },
+      "margin-note": {
+        "displayName": "Margin note",
+        "purpose": "Notes hung left of the red margin rule: G1, Q1, 0:42, years, stage numbers. Uppercase, condensed, tabular, right-aligned, margin-ink."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "JetBrains Mono for LaTeX source and compiler output only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 1px 2px rgb(var(--ink) / 0.06), 0 4px 12px -4px rgb(var(--ink) / 0.08)",
+        "purpose": "A sheet lying on the paper: cards, the chart panel, the topic field, the selected run size and gap, primary buttons, the rail's New run label, graph controls, the logo plate."
+      },
+      {
+        "name": "float",
+        "value": "0 2px 4px rgb(var(--ink) / 0.08), 0 12px 32px -8px rgb(var(--ink) / 0.18)",
+        "purpose": "Things above the page: dialogs, the rail's drawer on narrow screens, the graph's search results and selected-paper panel."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ink-in",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1) both; from opacity 0, blur(3px), translateY(2px)",
+        "purpose": "An entry being written: log lines, papers recorded, Ask answers, the run-complete line. Off under prefers-reduced-motion."
+      },
+      {
+        "name": "control-state",
+        "value": "150ms ease-out on background-color, color, border-color, box-shadow, transform",
+        "purpose": "Buttons; pressing nudges translateY(1px)."
+      },
+      {
+        "name": "colors",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1) on colours",
+        "purpose": "Tabs, rows, chips, rail entries (Tailwind transition-colors)."
+      },
+      {
+        "name": "graph-camera",
+        "value": "zoom 200ms, fit 300ms, focus a node 500ms",
+        "purpose": "Citation graph camera moves."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration 0.01ms; ink-in off",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "notebook-narrow",
+        "value": "max-width: 639px",
+        "purpose": "Margin narrows to 2.75rem note + 1rem gap."
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "Rail pinned at left; views become facing pages."
+      },
+      {
+        "name": "xl",
+        "value": "1280px",
+        "purpose": "Facing columns widen."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary-lg",
+      "description": "The one ink action on a screen (Start run at the large size; 36px default, 32px small).",
+      "html": "<button class=\"ds-btn-primary\">Start run <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 0; border-radius: 5px; background: rgb(var(--ink, 29 43 58)); color: rgb(var(--sheet, 248 251 244)); font-family: var(--font-archivo, Archivo), system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.5rem; font-weight: 600; box-shadow: 0 1px 2px rgb(var(--ink, 29 43 58) / 0.06), 0 4px 12px -4px rgb(var(--ink, 29 43 58) / 0.08); cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, transform 150ms ease-out; } .ds-btn-primary:hover { background: rgb(var(--ink, 29 43 58) / 0.9); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid rgb(var(--pen, 35 74 160)); outline-offset: 2px; } .ds-btn-primary .ds-icon { width: 16px; height: 16px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Every secondary action: ask about this, PDF on arXiv, change the topic.",
+      "html": "<button class=\"ds-btn-outline\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M13 8H7\"/><path d=\"M17 12H7\"/></svg> Ask the papers about it</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border: 1px solid rgb(var(--rule-strong, 120 139 110)); border-radius: 5px; background: rgb(var(--sheet, 248 251 244)); color: rgb(var(--ink, 29 43 58)); font-family: var(--font-archivo, Archivo), system-ui, sans-serif; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 600; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, transform 150ms ease-out; } .ds-btn-outline:hover { border-color: rgb(var(--ink, 29 43 58) / 0.4); background: rgb(var(--sheet-2, 241 246 234)); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 2px solid rgb(var(--pen, 35 74 160)); outline-offset: 2px; } .ds-btn-outline .ds-icon { width: 16px; height: 16px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Topic Field",
+      "kind": "input",
+      "refersTo": "input-topic",
+      "description": "The home page's dominant element: a sheet textarea with its TOPIC label hung in the margin.",
+      "html": "<div class=\"ds-topic\"><label class=\"ds-topic-note\" for=\"ds-topic\">Topic</label><textarea id=\"ds-topic\" class=\"ds-topic-field\" rows=\"2\" placeholder=\"e.g. hand pose estimation from depth images\"></textarea></div>",
+      "css": ".ds-topic { position: relative; display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); column-gap: 1.5rem; padding-bottom: 8px; font-family: var(--font-archivo, Archivo), system-ui, sans-serif; } .ds-topic::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(4.75rem + 0.75rem); width: 1px; background: rgb(var(--margin, 200 70 61) / 0.75); pointer-events: none; } .ds-topic-note { text-align: right; font-size: 0.75rem; line-height: 1.5rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-variation-settings: 'wdth' 72; font-variant-numeric: tabular-nums; color: rgb(var(--margin-ink, 168 50 43)); } .ds-topic-field { display: block; width: 100%; resize: none; border: 1px solid rgb(var(--rule-strong, 120 139 110) / 0.7); border-radius: 6px; background: rgb(var(--sheet, 248 251 244)); color: rgb(var(--ink, 29 43 58)); padding: 12px 16px; font-family: inherit; font-size: 1.0625rem; line-height: 1.75rem; box-shadow: 0 1px 2px rgb(var(--ink, 29 43 58) / 0.06), 0 4px 12px -4px rgb(var(--ink, 29 43 58) / 0.08); transition: border-color 150ms, box-shadow 150ms; } .ds-topic-field::placeholder { color: rgb(var(--ink-3, 93 106 90) / 0.8); } .ds-topic-field:focus { outline: none; border-color: rgb(var(--pen, 35 74 160)); box-shadow: 0 0 0 2px rgb(var(--pen, 35 74 160) / 0.2), 0 1px 2px rgb(var(--ink, 29 43 58) / 0.06), 0 4px 12px -4px rgb(var(--ink, 29 43 58) / 0.08); }"
+    },
+    {
+      "name": "Filter Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Search, filter and select fields: 36px, pencil-rule border, ballpoint border on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-sr\">Filter papers</span><svg class=\"ds-field-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" placeholder=\"Title, author, method or dataset\"></label>",
+      "css": ".ds-field { position: relative; display: block; width: 22rem; max-width: 100%; font-family: var(--font-archivo, Archivo), system-ui, sans-serif; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .ds-field-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: rgb(var(--ink-3, 93 106 90)); pointer-events: none; } .ds-field input { width: 100%; height: 36px; padding: 0 12px 0 32px; border: 1px solid rgb(var(--rule-strong, 120 139 110)); border-radius: 5px; background: rgb(var(--sheet, 248 251 244)); color: rgb(var(--ink, 29 43 58)); font-family: inherit; font-size: 0.8125rem; } .ds-field input::placeholder { color: rgb(var(--ink-3, 93 106 90)); } .ds-field input:focus { outline: none; border-color: rgb(var(--pen, 35 74 160)); }"
+    },
+    {
+      "name": "Tags and Chips",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Words ringed in pencil: plain tags for sub-topics and methods, pen tags for a gap's keywords, example chips that fill the topic.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-tag\">depth hand pose</span><span class=\"ds-tag\">hand pose tracking</span><span class=\"ds-tag ds-tag-pen\">voxel regression</span><span class=\"ds-tag ds-tag-pen\">V2V-PoseNet</span></div><div class=\"ds-chips\"><button class=\"ds-chip\">diffusion models for pose transfer</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; font-family: var(--font-archivo, Archivo), system-ui, sans-serif; } .ds-tag { display: inline-flex; align-items: center; border: 1px solid rgb(var(--rule-strong, 120 139 110) / 0.6); border-radius: 9999px; padding: 2px 8px; font-size: 0.75rem; line-height: 1rem; font-weight: 500; color: rgb(var(--ink-2, 70 82 68)); } .ds-tag-pen { border-color: rgb(var(--pen, 35 74 160) / 0.4); background: rgb(var(--pen, 35 74 160) / 0.06); color: rgb(var(--pen, 35 74 160)); } .ds-chip { border: 1px solid rgb(var(--rule-strong, 120 139 110) / 0.6); border-radius: 9999px; background: none; padding: 4px 12px; font-family: inherit; font-size: 0.8125rem; line-height: 1.25rem; color: rgb(var(--ink-2, 70 82 68)); cursor: pointer; transition: color 150ms, border-color 150ms; } .ds-chip:hover { border-color: rgb(var(--pen, 35 74 160)); color: rgb(var(--pen, 35 74 160)); } .ds-chip:focus-visible { outline: 2px solid rgb(var(--pen, 35 74 160)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Underline tabs over a feint rule; the selected tab is ink with a 2px ink underline, counts condensed and tabular.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Gaps <span class=\"ds-tab-count\">6</span></button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Papers <span class=\"ds-tab-count\">35</span></button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Citation graph</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Ask the papers</button></div>",
+      "css": ".ds-tabs { display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid rgb(var(--rule, 201 219 191)); font-family: var(--font-archivo, Archivo), system-ui, sans-serif; } .ds-tab { margin-bottom: -1px; display: flex; align-items: baseline; gap: 6px; border: 0; border-bottom: 2px solid transparent; background: none; padding: 8px 12px 10px; font-family: inherit; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 600; color: rgb(var(--ink-3, 93 106 90)); cursor: pointer; transition: color 150ms, border-color 150ms; } .ds-tab:hover { color: rgb(var(--ink, 29 43 58)); border-bottom-color: rgb(var(--rule-strong, 120 139 110)); } .ds-tab[aria-selected='true'] { color: rgb(var(--ink, 29 43 58)); border-bottom-color: rgb(var(--ink, 29 43 58)); } .ds-tab:focus-visible { outline: 2px solid rgb(var(--pen, 35 74 160)); outline-offset: -2px; } .ds-tab-count { font-size: 0.75rem; line-height: 1rem; font-variation-settings: 'wdth' 80; font-variant-numeric: tabular-nums; color: rgb(var(--ink-3, 93 106 90)); } .ds-tab[aria-selected='true'] .ds-tab-count { color: rgb(var(--ink-2, 70 82 68)); }"
+    },
+    {
+      "name": "Rail",
+      "kind": "nav",
+      "refersTo": "rail",
+      "description": "The ink binding: New run as a paper label, past runs indexed as numbered entries, the active one on the binding seam.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Runs\"><a class=\"ds-rail-new\" href=\"#\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg> New run</a><h2 class=\"ds-rail-label\">Notebook</h2><ol class=\"ds-rail-list\"><li><a class=\"ds-rail-entry\" href=\"#\" aria-current=\"page\"><span class=\"ds-rail-meta\"><span class=\"ds-rail-no\">No. 2</span><span class=\"ds-rail-date\">Yesterday</span></span><span class=\"ds-rail-topic\">hand pose estimation from depth images</span><span class=\"ds-rail-sub\">35 papers · Thorough</span></a></li><li><a class=\"ds-rail-entry\" href=\"#\"><span class=\"ds-rail-meta\"><span class=\"ds-rail-no\">No. 1</span><span class=\"ds-rail-date\">Thu</span></span><span class=\"ds-rail-topic\">diffusion models for pose transfer</span><span class=\"ds-rail-sub\">4 papers · Quick</span></a></li></ol></nav>",
+      "css": ".ds-rail { width: 16.5rem; padding: 20px 12px 16px; background: rgb(var(--rail, 29 43 58)); color: rgb(var(--rail-ink, 226 234 220)); font-family: var(--font-archivo, Archivo), system-ui, sans-serif; } .ds-rail-new { display: flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border-radius: 5px; background: rgb(var(--paper, 237 243 228)); color: rgb(var(--ink, 29 43 58)); font-size: 0.8125rem; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgb(var(--ink, 29 43 58) / 0.06), 0 4px 12px -4px rgb(var(--ink, 29 43 58) / 0.08); transition: background-color 150ms; } .ds-rail-new:hover { background: rgb(var(--sheet, 248 251 244)); } .ds-rail-new:focus-visible, .ds-rail-entry:focus-visible { outline: 2px solid rgb(var(--pen, 35 74 160)); outline-offset: 2px; } .ds-rail-new .ds-icon { width: 16px; height: 16px; } .ds-rail-label { margin: 24px 0 8px; padding: 0 8px; font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-variation-settings: 'wdth' 72; color: rgb(var(--rail-ink-2, 176 190 175)); } .ds-rail-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .ds-rail-entry { display: block; border-radius: 5px; padding: 8px 32px 8px 8px; color: rgb(var(--rail-ink, 226 234 220) / 0.85); text-decoration: none; transition: background-color 150ms, color 150ms; } .ds-rail-entry:hover { background: rgb(var(--rail-line, 52 69 86) / 0.6); color: rgb(var(--rail-ink, 226 234 220)); } .ds-rail-entry[aria-current='page'] { background: rgb(var(--rail-line, 52 69 86)); color: rgb(var(--rail-ink, 226 234 220)); } .ds-rail-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .ds-rail-no { font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-variation-settings: 'wdth' 72; font-variant-numeric: tabular-nums; color: rgb(var(--rail-ink-2, 176 190 175)); } .ds-rail-entry[aria-current='page'] .ds-rail-no { color: rgb(var(--rail-ink, 226 234 220)); } .ds-rail-date { font-size: 0.6875rem; font-variant-numeric: tabular-nums; color: rgb(var(--rail-ink-2, 176 190 175)); } .ds-rail-topic { display: block; margin-top: 2px; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 500; } .ds-rail-sub { display: block; margin-top: 2px; font-size: 0.75rem; line-height: 1rem; color: rgb(var(--rail-ink-2, 176 190 175)); }"
+    },
+    {
+      "name": "Notebook Entries",
+      "kind": "custom",
+      "description": "The signature: a red margin rule with each entry's note (G1, Q1, a time, a year) hung to its left; the selected entry lifts onto a sheet; new entries ink in.",
+      "html": "<ol class=\"ds-notebook\"><li class=\"ds-entry\"><div class=\"ds-note\">G1</div><div><button class=\"ds-gap\" aria-current=\"true\"><span class=\"ds-gap-title\">Perspective-Corrected Voxel Regression for Single-Depth-Map Hand Pose Estimation</span><span class=\"ds-gap-kw\">perspective distortion · V2V-PoseNet · depth map</span></button></div></li><li class=\"ds-entry\"><div class=\"ds-note\">G2</div><div><button class=\"ds-gap\"><span class=\"ds-gap-title\">Telling Look-Alike Fingers Apart: Contrastive Part Embeddings</span><span class=\"ds-gap-kw\">close similarity between fingers · self-occlusion</span></button></div></li><li class=\"ds-entry\"><div class=\"ds-note\">G3</div><div><button class=\"ds-gap\"><span class=\"ds-gap-title\">Bi-LSTM Skeleton Models on SHREC 2017 Dynamic Gestures</span><span class=\"ds-gap-kw\">dynamic hand gesture recognition · Bi-LSTM</span></button></div></li></ol>",
+      "css": ".ds-notebook { position: relative; list-style: none; margin: 0; padding: 0; max-width: 30rem; font-family: var(--font-archivo, Archivo), system-ui, sans-serif; color: rgb(var(--ink, 29 43 58)); } .ds-notebook::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(4.75rem + 0.75rem); width: 1px; background: rgb(var(--margin, 200 70 61) / 0.75); pointer-events: none; } .ds-entry { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); column-gap: 1.5rem; padding: 4px 0; animation: ds-ink-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-note { text-align: right; font-size: 0.75rem; line-height: 1.5rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-variation-settings: 'wdth' 72; font-variant-numeric: tabular-nums; color: rgb(var(--margin-ink, 168 50 43)); padding-top: 10px; } .ds-gap { display: block; width: 100%; text-align: left; border: 1px solid transparent; border-radius: 5px; background: none; padding: 10px 12px; font-family: inherit; color: inherit; cursor: pointer; transition: background-color 150ms, border-color 150ms; } .ds-gap:hover { border-color: rgb(var(--rule, 201 219 191)); background: rgb(var(--sheet, 248 251 244) / 0.6); } .ds-gap[aria-current='true'] { border-color: rgb(var(--rule-strong, 120 139 110) / 0.7); background: rgb(var(--sheet, 248 251 244)); box-shadow: 0 1px 2px rgb(var(--ink, 29 43 58) / 0.06), 0 4px 12px -4px rgb(var(--ink, 29 43 58) / 0.08); } .ds-gap:focus-visible { outline: 2px solid rgb(var(--pen, 35 74 160)); outline-offset: 2px; } .ds-gap-title { display: block; font-size: 0.9375rem; line-height: 1.375; font-weight: 600; } .ds-gap-kw { display: block; margin-top: 4px; font-size: 0.8125rem; line-height: 1.25rem; color: rgb(var(--ink-3, 93 106 90)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } @keyframes ds-ink-in { from { opacity: 0; filter: blur(3px); transform: translateY(2px); } to { opacity: 1; filter: blur(0); transform: none; } } @media (prefers-reduced-motion: reduce) { .ds-entry { animation: none; } }"
+    },
+    {
+      "name": "Detail Sheet",
+      "kind": "card",
+      "refersTo": "sheet-card-detail",
+      "description": "A sheet laid on the paper: the selected gap with its keywords, abstract, the papers behind it, and its actions.",
+      "html": "<article class=\"ds-sheet\"><h3 class=\"ds-sheet-title\">Perspective-Corrected Voxel Regression for Single-Depth-Map Hand Pose Estimation</h3><p class=\"ds-sheet-body\">Voxel-to-voxel networks remove much of the perspective distortion that 2D depth-map regressors suffer, but every paper read here still evaluates only on NYU and MSRA with fixed camera intrinsics.</p><h4 class=\"ds-sheet-label\">Papers read that share its keywords</h4><ul class=\"ds-sheet-rows\"><li><a href=\"#\">V2V-PoseNet: Voxel-to-Voxel Prediction Network for Accurate 3D Hand and Human Pose Estimation</a><p>Moon et al. · 2017 · shares perspective distortion, V2V-PoseNet</p></li></ul><div class=\"ds-sheet-actions\"><button class=\"ds-sheet-primary\">Draft a review from it</button><button class=\"ds-sheet-outline\">Ask the papers about it</button></div></article>",
+      "css": ".ds-sheet { max-width: 40rem; padding: 28px; border: 1px solid rgb(var(--rule, 201 219 191)); border-radius: 6px; background: rgb(var(--sheet, 248 251 244)); color: rgb(var(--ink, 29 43 58)); box-shadow: 0 1px 2px rgb(var(--ink, 29 43 58) / 0.06), 0 4px 12px -4px rgb(var(--ink, 29 43 58) / 0.08); font-family: var(--font-archivo, Archivo), system-ui, sans-serif; } .ds-sheet-title { margin: 0; font-size: 1.5rem; line-height: 1.375; font-weight: 700; letter-spacing: -0.025em; } .ds-sheet-body { margin: 16px 0 0; max-width: 68ch; font-size: 0.9375rem; line-height: 1.625; color: rgb(var(--ink-2, 70 82 68)); } .ds-sheet-label { margin: 24px 0 8px; font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-variation-settings: 'wdth' 72; color: rgb(var(--ink-3, 93 106 90)); } .ds-sheet-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(var(--rule, 201 219 191)); border-bottom: 1px solid rgb(var(--rule, 201 219 191)); } .ds-sheet-rows li { padding: 10px 0; } .ds-sheet-rows a { font-weight: 500; line-height: 1.375; color: rgb(var(--pen, 35 74 160)); text-decoration: none; } .ds-sheet-rows a:hover { text-decoration: underline; text-underline-offset: 0.2em; } .ds-sheet-rows a:focus-visible { outline: 2px solid rgb(var(--pen, 35 74 160)); outline-offset: 2px; } .ds-sheet-rows p { margin: 2px 0 0; font-size: 0.8125rem; color: rgb(var(--ink-3, 93 106 90)); } .ds-sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; } .ds-sheet-primary, .ds-sheet-outline { height: 36px; padding: 0 16px; border-radius: 5px; font-family: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, transform 150ms ease-out; } .ds-sheet-primary { border: 0; background: rgb(var(--ink, 29 43 58)); color: rgb(var(--sheet, 248 251 244)); box-shadow: 0 1px 2px rgb(var(--ink, 29 43 58) / 0.06), 0 4px 12px -4px rgb(var(--ink, 29 43 58) / 0.08); } .ds-sheet-primary:hover { background: rgb(var(--ink, 29 43 58) / 0.9); } .ds-sheet-outline { border: 1px solid rgb(var(--rule-strong, 120 139 110)); background: rgb(var(--sheet, 248 251 244)); color: rgb(var(--ink, 29 43 58)); } .ds-sheet-outline:hover { border-color: rgb(var(--ink, 29 43 58) / 0.4); background: rgb(var(--sheet-2, 241 246 234)); } .ds-sheet-primary:focus-visible, .ds-sheet-outline:focus-visible { outline: 2px solid rgb(var(--pen, 35 74 160)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Notices",
+      "kind": "custom",
+      "refersTo": "notice-survived",
+      "description": "Quiet ochre for what a run survives, red for what ends it.",
+      "html": "<div class=\"ds-notices\"><div class=\"ds-notice-survived\"><p class=\"ds-notice-head\">1 problem noted; the run carried on</p><p>Error processing paper Pose Guided Structured Region Ensemble Network: unreadable PDF</p></div><div class=\"ds-notice-fatal\" role=\"alert\"><p class=\"ds-notice-head\">Research failed: the API did not answer.</p><button class=\"ds-notice-retry\">Run it again</button></div></div>",
+      "css": ".ds-notices { display: grid; gap: 16px; max-width: 38rem; font-family: var(--font-archivo, Archivo), system-ui, sans-serif; font-size: 0.8125rem; line-height: 1.25rem; } .ds-notices p { margin: 0; } .ds-notice-survived { border: 1px solid rgb(var(--warn, 138 92 0) / 0.3); border-radius: 5px; background: rgb(var(--warn-bg, 246 233 190)); color: rgb(var(--warn, 138 92 0)); padding: 12px 16px; } .ds-notice-fatal { border: 1px solid rgb(var(--danger, 168 50 43) / 0.4); border-radius: 6px; background: rgb(var(--danger-bg, 248 226 220)); color: rgb(var(--danger, 168 50 43)); padding: 16px 20px; font-size: 0.9375rem; line-height: 1.5rem; } .ds-notice-head { font-weight: 600; } .ds-notice-retry { margin-top: 12px; height: 32px; padding: 0 12px; border: 0; border-radius: 5px; background: rgb(var(--ink, 29 43 58)); color: rgb(var(--sheet, 248 251 244)); font-family: inherit; font-size: 0.75rem; font-weight: 600; box-shadow: 0 1px 2px rgb(var(--ink, 29 43 58) / 0.06), 0 4px 12px -4px rgb(var(--ink, 29 43 58) / 0.08); cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, transform 150ms ease-out; } .ds-notice-retry:hover { background: rgb(var(--ink, 29 43 58) / 0.9); } .ds-notice-retry:focus-visible { outline: 2px solid rgb(var(--pen, 35 74 160)); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lab Notebook",
+    "overview": "Every run is an entry in a lab notebook: dated, numbered, written while it happens, each finding ruled off at the margin. The page is eye-ease green computation paper. Work sits on near-white, green-tinted sheets laid on top of it. Text is blue-black ink, with pencil grey-green for anything secondary. A dark ink binding runs down the left as the rail and indexes past runs as numbered entries (No. 1, No. 2). One red rule runs down each work column, and whatever orders that column (a stage number, G1, Q1, a time since the run started, a paper's year) is written in red to its left.\n\nThe density is for operating, not browsing: a 15px reading size, 36px controls, and long lists divided by feint 1px rules instead of boxed into cards. Ornament is limited to what a notebook already has: the margin rule, ruled dividers, graph paper under the one view that is a drawing (the citation graph), and ink settling as an entry is written. Both themes are the same notebook. By day it is green paper; at night it is a green-black slate with pale ink, and every colour swaps through one set of variables.\n\nThe system refuses the look AI research tools ship: a centered chat box, sparkles, blue-purple gradients. Asking the papers happens in a left-aligned question field, and the answers come back as numbered entries in the margin, Q1, Q2, not as chat bubbles.",
+    "keyCharacteristics": [
+      "Green computation-paper ground with near-white, green-tinted sheets on top.",
+      "Blue-black ink for text, the primary button and the rail's binding.",
+      "One red margin rule per work column, with entry numbers, times and stage names hung to its left.",
+      "Ballpoint blue for links, focus, selection, the caret and citations.",
+      "One variable family, Archivo, at two widths: condensed caps for printed field labels, normal width for reading.",
+      "Flat, paper-on-paper depth: 1px rules and one soft sheet shadow.",
+      "Eight data inks in a fixed order, validated for colour-vision deficiency in both themes."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Rule",
+        "body": "Red belongs to the margin: the rule, at 75% opacity, and the notes hung to its left. Away from the margin, red means something failed. It never colours data, counts, chart series or graph nodes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ordered Inks Rule",
+        "body": "Series colours are assigned in order from series-1 and never picked by taste. The order is part of the palette: adjacent pairs pass the colour-vision-deficiency and normal-vision floors in both themes (light against the sheet #F8FBF4, dark against #17231E), and slots 1 to 3 pass every pairing. A chart that needs more than three series relies on adjacency, so its series stay in palette order.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ballpoint Rule",
+        "body": "Pen blue is the ballpoint: links, focus, selection, the caret, citations and the keywords behind a gap. It is never a heading colour, a large fill or part of a gradient.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Widths Rule",
+        "body": "Condensed is for what the notebook printed (field labels, margin notes, counts in tabs, the wordmark) and for headlines. Reading text is always normal width. A label is never set at normal width, and a sentence is never set condensed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Counts, times, years and entry numbers use tabular figures so that a column of them lines up. Tables get them by default.",
+        "section": "typography"
+      },
+      {
+        "name": "The Margin Rule",
+        "body": "A column that is a sequence hangs on the margin: a 4.75rem note column, a 1.5rem gap with a 1px red rule centred in it (Margin Red at 75%), then the content. Each note is right-aligned and is the thing that orders its entry: a stage number, G1, Q1, a time since the start, a year, a field name. Under 640px the margin narrows to 2.75rem with a 1rem gap. The compact facing column on the home page uses 1.25rem for both. Content that is not a sequence, such as the gap detail or a chart, gets no rule.",
+        "section": "layout"
+      },
+      {
+        "name": "The Graph-Paper Rule",
+        "body": "The graph-paper grid (major lines every 100px, minor every 20px) appears only under the citation graph and its loading, empty and error states. It is never a page texture.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper-on-Paper Rule",
+        "body": "Lift is a sheet on the page and nothing more: a rule border plus the sheet shadow. Float is only for things over the page. There are no glows, coloured shadows or hard offset shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Lift-to-Select Rule",
+        "body": "A selected item in a list is lifted onto a sheet (sheet fill and sheet shadow, plus a darker border where the item has one) rather than filled with a colour. This applies to the selected gap, the selected run size and the selected chart in Trends.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do hang every sequence on the margin with `Notebook` and `Entry`, and make each note the thing that orders the entry (1 to 5, G1, Q1, 0:42, a year).",
+      "Do keep red to the margin rule, the margin notes and errors that end something.",
+      "Do assign series colours in palette order from series-1, and use series-1 alone for a single measure.",
+      "Do set field and section names with the label style (condensed, 0.75rem, 600, 0.08em, uppercase).",
+      "Do give each screen one ink primary button. Every other action is outline.",
+      "Do lift a detail or record onto a sheet (sheet fill, 1px Feint Rule border, sheet shadow, 6px corners) and divide lists with 1px rules.",
+      "Do keep survivable problems in ochre (\"Noted and carried on\") and fatal ones in red, semibold, saying what ended and what to do next.",
+      "Do define every new colour as an RGB-channel variable with a light and a dark value, so both notebooks stay in step.",
+      "Do use the browser's own controls (selects, checkboxes, radios), styled with the tokens."
+    ],
+    "donts": [
+      "Don't colour data, counts, chart series or graph nodes red.",
+      "Don't put an eyebrow or kicker label above a heading. A label names a field or a section (PROBLEM, CITED, NOTEBOOK); it is never a tag stacked over another title.",
+      "Don't use graph paper anywhere except under the citation graph.",
+      "Don't reach for the AI-tool look: sparkles, blue-purple gradients, a centered chat box.",
+      "Don't add shadows beyond sheet and float, and don't use glows, coloured shadows or hard offset shadows.",
+      "Don't round anything past 6px, except pills for tags, chips, dots and bars.",
+      "Don't set reading text condensed, and don't bring in a third typeface. JetBrains Mono stays in the LaTeX editor.",
+      "Don't reorder the series palette or pick series colours by taste."
+    ]
+  }
+}
