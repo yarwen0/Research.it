@@ -3,6 +3,7 @@
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
+/** Old review links: send them to the editor with the review's id. */
 export default function EditorByIdPage() {
   const params = useParams();
   const router = useRouter();
@@ -13,11 +14,8 @@ export default function EditorByIdPage() {
   }, [id, router]);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-      <div className="text-center">
-        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-        <p className="mt-4 text-gray-600">Loading review...</p>
-      </div>
-    </div>
+    <p className="grid min-h-dvh place-items-center bg-paper text-sm text-ink-3" role="status">
+      Opening the review…
+    </p>
   );
 }
