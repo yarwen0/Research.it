@@ -48,7 +48,7 @@ describe("deriveRunProgress", () => {
     expect(p.current).toBe("read");
     expect(p.stages.search).toBe("active");
     expect(p.stages.read).toBe("active");
-    expect(p.reading).toEqual({ index: 2, total: 2, title: "Region Ensemble Network" });
+    expect(p.reading).toEqual({ index: 2, total: 2, title: "Region Ensemble Network…" });
     expect(p.papers).toEqual([
       { paperId: "1711.07399", title: "V2V-PoseNet", authors: ["G. Moon"], topic: "hand pose" },
     ]);

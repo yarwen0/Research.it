@@ -141,7 +141,7 @@ export function deriveRunProgress(updates: SSEUpdate[]): RunProgress {
       progress.reading = {
         index: Number(reading[1]),
         total: Number(reading[2]),
-        title: reading[3].replace(/\.\.\.$/, ""),
+        title: reading[3].replace(/\.\.\.$/, "…"),
       };
     }
 
