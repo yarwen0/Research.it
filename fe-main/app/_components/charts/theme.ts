@@ -11,7 +11,7 @@ import { cssColor, useIsDark } from "@/lib/hooks";
 export const CHART_SX = {
   "& text": { fontFamily: "inherit !important" },
   "& .MuiChartsAxis-line, & .MuiChartsAxis-tick": { stroke: "rgb(var(--rule-strong)) !important" },
-  "& .MuiChartsAxis-tickLabel": { fill: "rgb(var(--ink-3)) !important", fontSize: "12px !important" },
+  "& .MuiChartsAxis-tickLabel": { fill: "rgb(var(--ink-3)) !important" },
   "& .MuiChartsAxis-label": { fill: "rgb(var(--ink-2)) !important", fontSize: "12px !important", fontWeight: 600 },
   "& .MuiChartsGrid-line": { stroke: "rgb(var(--rule) / 0.8) !important" },
   "& .MuiChartsLegend-label, & .MuiChartsLegend-series text": { fill: "rgb(var(--ink-2)) !important", color: "rgb(var(--ink-2)) !important" },

@@ -39,7 +39,7 @@ export default function LineChartVisualization({ chart }: { chart: LineChartData
   return (
     <LineChart
       dataset={data}
-      xAxis={[{ scaleType: "point", dataKey: "label", label: chart.config.xAxisLabel || undefined, valueFormatter: (v: unknown) => String(v) }]}
+      xAxis={[{ scaleType: "point", dataKey: "label", label: chart.config.xAxisLabel || undefined, valueFormatter: (v: unknown) => String(v), height: 56 }]}
       yAxis={[{ label: chart.config.yAxisLabel || undefined, tickMinStep: 1, width: 48 }]}
       series={series}
       height={360}

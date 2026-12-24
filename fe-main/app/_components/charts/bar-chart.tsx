@@ -54,7 +54,7 @@ export default function BarChartVisualization({ chart }: { chart: BarChartData }
     <BarChart
       dataset={data}
       layout={horizontal ? "horizontal" : "vertical"}
-      xAxis={[horizontal ? value : band]}
+      xAxis={[horizontal ? { ...value, height: 48 } : { ...band, height: 56 }]}
       yAxis={[horizontal ? { ...band, width: 180 } : { ...value, width: 48 }]}
       series={series}
       height={height}

@@ -1,7 +1,7 @@
 "use client";
 import { Chart } from "react-google-charts";
 import { useMemo } from 'react';
-import { cssColor, useIsDark } from "@/lib/hooks";
+import { cssHex, useIsDark } from "@/lib/hooks";
 
 interface SankeyDataPoint {
   from: string;
@@ -54,8 +54,8 @@ export default function SankeyChartVisualization({ chart }: SankeyChartVisualiza
       ])
     ];
 
-    const series = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => cssColor(`series-${i}`));
-    const links = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => cssColor(`series-${i}`, 0.28));
+    // Google Charts parses hex only.
+    const series = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => cssHex(`series-${i}`));
     const chartOptions = {
       backgroundColor: "transparent",
       sankey: {
@@ -66,12 +66,12 @@ export default function SankeyChartVisualization({ chart }: SankeyChartVisualiza
           label: {
             fontName: getComputedStyle(document.body).fontFamily,
             fontSize: 12,
-            color: cssColor("ink"),
+            color: cssHex("ink"),
           },
         },
         link: {
           colorMode: "source",
-          colors: links,
+          color: { fillOpacity: 0.28 },
         },
       },
     };

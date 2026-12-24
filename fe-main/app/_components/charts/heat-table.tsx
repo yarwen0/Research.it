@@ -36,7 +36,7 @@ export default function HeatTable({ chart }: { chart: GridChart }) {
                 key={col}
                 scope="col"
                 title={col}
-                className="label max-w-[8rem] px-1 pb-2 align-bottom font-semibold text-ink-3 [overflow-wrap:anywhere]"
+                className="min-w-[4.5rem] max-w-[8rem] px-1 pb-2 align-bottom text-xs font-semibold leading-4 text-ink-3 [hyphens:auto]"
               >
                 {col}
               </th>
