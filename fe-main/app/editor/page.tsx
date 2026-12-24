@@ -1,469 +1,296 @@
 "use client";
-import { useState, useEffect, Suspense } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { FileEdit, Loader2, CheckCircle, AlertCircle, Download, BookOpen, FileCode } from "lucide-react";
-import StatusDisplay from "../_components/status-display";
-import ReviewHistorySidebar from "../_components/review-history-sidebar";
-import { Nav } from "../_components/nav";
-import { SSEUpdate, StatusType } from "@/lib/stream_handler";
-import { useReviewStore } from "@/lib/review-store";
+
+import { AlertTriangle, Download, FileCode, Loader2 } from "lucide-react";
 import dynamic from "next/dynamic";
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { compileLatex, submitCreateReview } from "@/lib/api";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { BibliographyDialog } from "../_components/bibliography-dialog";
+import { AppShell } from "../_components/shell/app-shell";
+import { Entry, Notebook } from "@/components/notebook/notebook";
+import { TabList, tabPanelProps } from "@/components/notebook/tabs";
+import { buttonClasses } from "@/components/ui/button";
+import { compileLatex, submitCreateReview } from "@/lib/api";
+import { useHydrated } from "@/lib/hooks";
+import { useReviewStore } from "@/lib/review-store";
+import { StatusType, type SSEUpdate } from "@/lib/stream_handler";
+import { cn } from "@/lib/utils";
 
-const LatexMonacoEditor = dynamic(
-  () => import("../_components/editor/Latex").then((mod) => {
-    const Component = ({ value, onChange }: { value: string; onChange: (value: string | undefined) => void }) => {
-      const { LatexMonacoEditor: Editor } = mod as any;
-      return <Editor value={value} onChange={onChange} />;
-    };
-    return Component;
-  }),
-  { ssr: false }
-);
+const LatexMonacoEditor = dynamic(() => import("../_components/editor/Latex").then((m) => m.LatexMonacoEditor), {
+  ssr: false,
+  loading: () => <p className="p-6 text-sm text-ink-3">Loading the editor…</p>,
+});
+const LatexPreview = dynamic(() => import("../_components/editor/Latex").then((m) => m.LatexPreview), { ssr: false });
 
-const LatexPreview = dynamic(
-  () => import("../_components/editor/Latex").then((mod) => {
-    const Component = ({ pdfUrl, isCompiling, error }: { pdfUrl: string | null; isCompiling: boolean; error: string | null }) => {
-      const { LatexPreview: Preview } = mod as any;
-      return <Preview pdfUrl={pdfUrl} isCompiling={isCompiling} error={error} />;
-    };
-    return Component;
-  }),
-  { ssr: false }
-);
-
-const TabButton = ({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) => (
-  <button
-    onClick={onClick}
-    className={`px-6 py-3 font-medium transition-colors ${
-      active
-        ? 'bg-white text-blue-600 border-b-2 border-blue-600'
-        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-    }`}
-  >
-    {children}
-  </button>
-);
-
+/** The model sometimes wraps its LaTeX in a Markdown fence. */
+function stripFence(content: string): string {
+  const lines = content.split("\n");
+  if (lines[0]?.trim().match(/^```(latex)?$/)) lines.shift();
+  if (lines[lines.length - 1]?.trim() === "```") lines.pop();
+  return lines.join("\n");
+}
 
 function EditorPageContent() {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const reviewStore = useReviewStore();
-  
-  const [activeTab, setActiveTab] = useState<'edit' | 'preview'>('edit');
-  const [currentReviewId, setCurrentReviewId] = useState<string | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [updates, setUpdates] = useState<SSEUpdate[]>([]);
+
+  const savedFilepath = searchParams.get("filepath");
+  const paperIndex = searchParams.get("index");
+  const paperTitle = searchParams.get("title");
+  const paperInfoParam = searchParams.get("paperInfo");
+  const reviewId = searchParams.get("id");
+
+  // Rendered only after hydration (see EditorRoute), so the store can be read
+  // while state is set up.
+  const [currentReviewId, setCurrentReviewId] = useState<string | null>(() => {
+    if (reviewId) return reviewId;
+    if (!savedFilepath || paperIndex === null) return null;
+    const previous = reviewStore.getReviewsByPaper(savedFilepath, parseInt(paperIndex, 10))[0];
+    return previous && (previous.status === "completed" || previous.status === "generating") ? previous.id : null;
+  });
+  const [isGenerating, setIsGenerating] = useState(
+    () => Boolean(currentReviewId && reviewStore.getReview(currentReviewId)?.status === "generating"),
+  );
+  const [liveUpdates, setLiveUpdates] = useState<SSEUpdate[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [localLatexContent, setLocalLatexContent] = useState<string>("");
+  const [draft, setDraft] = useState<string | null>(null);
   const [isCompiling, setIsCompiling] = useState(false);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const [compilationError, setCompilationError] = useState<string | null>(null);
+  const [compileError, setCompileError] = useState<string | null>(null);
+  const [pane, setPane] = useState<"edit" | "preview">("edit");
+  const [blank, setBlank] = useState(false);
+  const started = useRef(false);
 
-  const savedFilepath = searchParams.get('filepath');
-  const paperIndex = searchParams.get('index');
-  const paperTitle = searchParams.get('title');
-  const paperInfoParam = searchParams.get('paperInfo');
-  const reviewId = searchParams.get('id');
+  const review = currentReviewId ? reviewStore.getReview(currentReviewId) : undefined;
+  const latex = draft ?? review?.latexContent ?? "";
+  const complete = review?.status === "completed";
+  const missing = Boolean(reviewId && !review);
+  const updates: SSEUpdate[] = liveUpdates.length
+    ? liveUpdates
+    : (review?.updates ?? []).map((u) => ({ status: u.type as StatusType, message: u.message, result: u.result }));
 
-  // Parse paper info from URL parameter
-  let paperInfo: { title?: string; keywords?: string[]; abstract?: string } | null = null;
-  if (paperInfoParam) {
+  // Start writing a review for the gap the URL names, unless this browser
+  // already has one for it.
+  useEffect(() => {
+    if (started.current || currentReviewId || !savedFilepath || paperIndex === null) return;
+    started.current = true;
+
+    let paperInfo: { title?: string; keywords?: string[]; abstract?: string } = {};
     try {
-      paperInfo = JSON.parse(paperInfoParam);
+      paperInfo = paperInfoParam ? JSON.parse(paperInfoParam) : {};
     } catch {
-      paperInfo = {
-        title: paperTitle || "Untitled",
-        keywords: [],
-        abstract: "",
-      };
-    }
-  }
-
-  // Get current review data from store
-  const currentReview = currentReviewId ? reviewStore.getReview(currentReviewId) : null;
-  const generationComplete = currentReview?.status === 'completed';
-  const reviewMetadata = currentReview ? {
-    bibliography: currentReview.bibliography,
-    papers_used: currentReview.papersUsed,
-    statistics: currentReview.statistics,
-    review_filepath: currentReview.reviewFilepath,
-  } : null;
-
-  // Sync local content with store when review changes or latex content updates
-  useEffect(() => {
-    if (currentReview && currentReview.latexContent) {
-      setLocalLatexContent(currentReview.latexContent);
-    }
-  }, [currentReview?.id, currentReview?.latexContent]);
-
-  useEffect(() => {
-    // If we have a review ID in the URL, load that review
-    if (reviewId) {
-      const review = reviewStore.getReview(reviewId);
-      if (review) {
-        setCurrentReviewId(reviewId);
-        // Restore the updates if available
-        if (review.updates) {
-          setUpdates(review.updates.map(u => ({
-            status: u.type as StatusType,
-            message: u.message,
-            result: u.result,
-          })));
-        }
-        return;
-      } else {
-        setError("Review not found");
-        return;
-      }
+      paperInfo = {};
     }
 
-    // Check if we have the necessary parameters for a new review
-    if (!savedFilepath || paperIndex === null) {
-      // If no parameters, just show empty editor
-      return;
-    }
-
-    // Check if we already have a review for this paper
-    const existingReviews = reviewStore.getReviewsByPaper(savedFilepath, parseInt(paperIndex));
-    if (existingReviews.length > 0) {
-      const latestReview = existingReviews[0]; // Already sorted by date
-      if (latestReview.status === 'completed' || latestReview.status === 'generating') {
-        // Load the existing review
-        setCurrentReviewId(latestReview.id);
-        if (latestReview.updates) {
-          setUpdates(latestReview.updates.map(u => ({
-            status: u.type as StatusType,
-            message: u.message,
-            result: u.result,
-          })));
-        }
-        if (latestReview.status === 'generating') {
-          setIsGenerating(true);
-        }
-        return;
-      }
-    }
-
-    // Start a new review generation
-    startReviewGeneration();
-  }, [savedFilepath, paperIndex, reviewId]);
-
-  const startReviewGeneration = async () => {
-    if (!savedFilepath || paperIndex === null) {
-      return;
-    }
-
-    // Create a new review entry in the store
-    const reviewId = reviewStore.createReview({
-      paperTitle: paperTitle || undefined,
-      paperIndex: parseInt(paperIndex),
-      savedFilepath: savedFilepath,
-    });
-    
-    setCurrentReviewId(reviewId);
+    const index = parseInt(paperIndex, 10);
+    const id = reviewStore.createReview({ paperTitle: paperTitle || undefined, paperIndex: index, savedFilepath });
+    setCurrentReviewId(id);
     setIsGenerating(true);
-    setError(null);
-    setUpdates([]);
 
-    try {
-      await submitCreateReview(
-        {
-          saved_filepath: savedFilepath,
-          paper_index: parseInt(paperIndex),
-          // paperInfo is JSON parsed out of a query param, so every field is
-          // genuinely optional. Fill the gaps here rather than sending
-          // undefined into a body the backend types as required.
-          paper_info: {
-            title: paperInfo?.title || paperTitle || "Untitled",
-            keywords: paperInfo?.keywords ?? [],
-            abstract: paperInfo?.abstract ?? "",
-          },
+    submitCreateReview(
+      {
+        saved_filepath: savedFilepath,
+        paper_index: index,
+        paper_info: {
+          title: paperInfo.title || paperTitle || "Untitled",
+          keywords: paperInfo.keywords ?? [],
+          abstract: paperInfo.abstract ?? "",
         },
-        {
+      },
+      {
         onUpdate: (update) => {
-          setUpdates((prev) => [...prev, update]);
-          
-          // Store update in review store
-          reviewStore.addUpdate(reviewId, {
-            type: update.status,
-            message: update.message,
-            result: update.result,
-          });
-        },
-        onProgress: (update) => {
-          // Progress update received
-        },
-        onSuccess: (update) => {
-          // Success callback
+          setLiveUpdates((prev) => [...prev, update]);
+          reviewStore.addUpdate(id, { type: update.status, message: update.message, result: update.result });
         },
         onCompleted: (update) => {
-          // The data is nested: update.result.result contains the actual review data
-          const outerResult = update.result || {};
-          const resultData = outerResult.result || outerResult; // Handle both nested and flat structures
-          
-          // Extract the review data
-          const latexContent = resultData.latexContent || resultData.latex_content;
-          const bibliography = resultData.bibliography;
-          const papersUsed = resultData.papersUsed || resultData.papers_used;
-          const statistics = resultData.statistics;
-          const reviewFilepath = resultData.reviewFilepath || resultData.review_filepath;
-          
-          if (latexContent) {
-            reviewStore.completeReview(reviewId, {
-              latexContent: latexContent,
-              bibliography: bibliography,
-              papersUsed: papersUsed,
-              statistics: statistics,
-              reviewFilepath: reviewFilepath,
+          const outer = update.result || {};
+          const data = outer.result || outer;
+          const content = data.latexContent || data.latex_content;
+          if (content) {
+            reviewStore.completeReview(id, {
+              latexContent: content,
+              bibliography: data.bibliography,
+              papersUsed: data.papersUsed || data.papers_used,
+              statistics: data.statistics,
+              reviewFilepath: data.reviewFilepath || data.review_filepath,
             });
           }
-          
           setIsGenerating(false);
         },
-        onError: (errorMessage, update) => {
-          console.error("Error:", errorMessage);
-          setError(errorMessage);
-          reviewStore.errorReview(reviewId, errorMessage);
+        onError: (message) => {
+          setError(message);
+          reviewStore.errorReview(id, message);
           setIsGenerating(false);
         },
-        onEnd: () => {
-          setIsGenerating(false);
-        },
-      });
-    } catch (error) {
-      console.error("Error generating review:", error);
-      const errorMessage = error instanceof Error ? error.message : "Unknown error";
-      setError(errorMessage);
-      reviewStore.errorReview(reviewId, errorMessage);
+        onEnd: () => setIsGenerating(false),
+      },
+    ).catch((e: unknown) => {
+      const message = e instanceof Error ? e.message : "The review could not be started.";
+      setError(message);
+      reviewStore.errorReview(id, message);
       setIsGenerating(false);
-    }
-  };
+    });
+  }, [currentReviewId, savedFilepath, paperIndex, paperTitle, paperInfoParam, reviewStore]);
 
-  const handleCompile = async () => {
-    if (!localLatexContent.trim()) {
-      setCompilationError("No LaTeX content to compile");
-      return;
-    }
-
+  const compile = async () => {
+    if (!latex.trim()) return;
     setIsCompiling(true);
-    setCompilationError(null);
-    setPdfUrl(null);
-
+    setCompileError(null);
+    setPane("preview");
     try {
-      const blob = await compileLatex(localLatexContent);
-      const url = URL.createObjectURL(blob);
-      setPdfUrl(url);
-      setActiveTab('preview'); // Switch to preview tab automatically
-    } catch (error) {
-      console.error("Error compiling LaTeX:", error);
-      setCompilationError(error instanceof Error ? error.message : "Unknown compilation error");
+      const blob = await compileLatex(latex);
+      setPdfUrl((old) => {
+        if (old) URL.revokeObjectURL(old);
+        return URL.createObjectURL(blob);
+      });
+    } catch (e) {
+      setCompileError(e instanceof Error ? e.message : "Compilation failed.");
     } finally {
       setIsCompiling(false);
     }
   };
 
-  const handleSelectReview = (reviewId: string) => {
-    router.push(`/editor?id=${reviewId}`);
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([latex], { type: "text/plain" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "review.tex";
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
-  const cleanLatexContent = (content: string): string => {
-    if (!content) return content;
-    
-    const lines = content.split('\n');
-    
-    // Remove first line if it's ```latex or ```
-    if (lines.length > 0 && lines[0].trim().match(/^```(latex)?$/)) {
-      lines.shift();
-    }
-    
-    // Remove last line if it's ```
-    if (lines.length > 0 && lines[lines.length - 1].trim() === '```') {
-      lines.pop();
-    }
-    
-    return lines.join('\n');
+  const onEdit = (value: string | undefined) => {
+    const cleaned = stripFence(value ?? "");
+    setDraft(cleaned);
+    if (currentReviewId) reviewStore.setLatexContent(currentReviewId, cleaned);
   };
 
-  const allReviews = reviewStore.getAllReviews();
-  const reviewCount = allReviews.length;
+  const showEmpty = !currentReviewId && !blank && !error && !savedFilepath;
+  const title = review?.paperTitle || paperTitle || (blank ? "Untitled document" : "Review editor");
+  const stats = review?.statistics;
 
   return (
-    <SidebarProvider defaultOpen={false}>
-      <ReviewHistorySidebar
-        currentReviewId={currentReviewId}
-        onSelectReview={handleSelectReview}
-      />
-
-      <div className="min-h-screen bg-gray-50 flex flex-col w-full">
-        {/* Nav */}
-        <Nav />
-
-        {/* Main Content */}
-        <div className="flex-1 flex flex-col max-w-7xl mx-auto w-full p-4 pt-20">
-        {/* Status Section */}
-        <AnimatePresence>
-          {(isGenerating || updates.length > 0) && (
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="mb-4"
-            >
-              <StatusDisplay 
-                updates={updates} 
-                isLoading={isGenerating}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Error Display */}
-        {error && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3"
-          >
-            <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
-            <div>
-              <h3 className="font-semibold text-red-900">Error</h3>
-              <p className="text-sm text-red-700">{error}</p>
-              <button
-                onClick={() => router.push("/")}
-                className="mt-2 text-sm text-red-600 hover:text-red-800 underline"
-              >
-                Return to home
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {/* Editor Section */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="flex-1 flex flex-col bg-white rounded-lg shadow-lg overflow-hidden"
-        >
-          {/* Tabs */}
-          <div className="flex border-b border-gray-300 bg-gray-100">
-            <TabButton
-              active={activeTab === 'edit'}
-              onClick={() => setActiveTab('edit')}
-            >
-              Edit
-            </TabButton>
-            <TabButton
-              active={activeTab === 'preview'}
-              onClick={() => setActiveTab('preview')}
-            >
-              Preview
-            </TabButton>
-            <div className="ml-auto flex items-center gap-2 px-4 py-3">
-              {generationComplete && (
-                <div className="flex items-center gap-2 text-sm text-green-700">
-                  <CheckCircle className="w-4 h-4" />
-                  <span>Generation Complete</span>
-                  {reviewMetadata?.statistics && (
-                    <span className="ml-2 text-xs text-gray-600">
-                      ({reviewMetadata.statistics.processed_papers} papers, {reviewMetadata.statistics.relevant_chunks} relevant chunks)
-                    </span>
-                  )}
-                </div>
-              )}
-              {isGenerating && (
-                <div className="flex items-center gap-2 text-sm text-blue-700">
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Generating...</span>
-                </div>
-              )}
-              <button
-                onClick={handleCompile}
-                disabled={isCompiling || !localLatexContent.trim()}
-                className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded flex items-center gap-2 text-sm font-medium transition-colors"
-              >
-                {isCompiling ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Compiling...
-                  </>
-                ) : (
-                  <>
-                    <FileCode className="w-4 h-4" />
-                    Compile
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Content Area */}
-          <div className="flex-1 overflow-hidden">
-            {activeTab === 'edit' ? (
-              <LatexMonacoEditor
-                value={localLatexContent}
-                onChange={(value: string | undefined) => {
-                  const rawContent = value || '';
-                  const cleanedContent = cleanLatexContent(rawContent);
-                  setLocalLatexContent(cleanedContent);
-                  if (currentReviewId) {
-                    reviewStore.setLatexContent(currentReviewId, cleanedContent);
-                  }
-                }}
-              />
-            ) : (
-              <LatexPreview 
-                pdfUrl={pdfUrl} 
-                isCompiling={isCompiling} 
-                error={compilationError} 
-              />
-            )}
-          </div>
-
-          {/* Footer */}
-          <div className="bg-gray-100 border-t border-gray-300 px-4 py-2 flex items-center justify-between">
-            <div className="text-sm text-gray-600">
-              <span className="font-medium">Tips:</span> Click &quot;Compile&quot; to generate a PDF preview of your LaTeX document
-            </div>
-            {generationComplete && reviewMetadata && (
-              <div className="flex items-center gap-2">
-                {reviewMetadata.bibliography && reviewMetadata.bibliography.length > 0 && (
-                  <BibliographyDialog bibliography={reviewMetadata.bibliography} />
-                )}
-                <button
-                  onClick={() => {
-                    const blob = new Blob([localLatexContent], { type: 'text/plain' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'review.tex';
-                    a.click();
-                    URL.revokeObjectURL(url);
-                  }}
-                  className="px-3 py-1 text-xs bg-green-100 hover:bg-green-200 text-green-700 rounded flex items-center gap-1"
-                >
-                  <Download className="w-3 h-3" />
-                  Download LaTeX
+    <AppShell activeReviewId={currentReviewId}>
+      {showEmpty ? (
+        <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-10">
+          <Notebook>
+            <Entry note="Reviews">
+              <h1 className="condensed text-3xl font-bold sm:text-4xl">Review editor</h1>
+              <p className="mt-3 max-w-[60ch] leading-relaxed text-ink-2">
+                Reviews are drafted from a gap. Open a run, choose a gap, and pick “Draft a review from it”: Research.it
+                writes a cited literature review in LaTeX from the papers the run read, and it opens here to edit and
+                compile.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <Link href="/" className={buttonClasses()}>
+                  Start a run
+                </Link>
+                <button type="button" onClick={() => setBlank(true)} className={buttonClasses({ variant: "outline" })}>
+                  Write LaTeX without a run
                 </button>
               </div>
-            )}
-          </div>
-        </motion.div>
+            </Entry>
+          </Notebook>
         </div>
-      </div>
-    </SidebarProvider>
+      ) : (
+        <div className="flex h-[calc(100dvh-3.5rem)] flex-col lg:h-dvh">
+          <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-rule px-4 py-4 sm:px-6 lg:px-8">
+            <div className="min-w-0">
+              <h1 className="condensed truncate text-xl font-bold sm:text-2xl">{title}</h1>
+              <p className="mt-0.5 flex items-center gap-1.5 text-sm text-ink-3" role="status">
+                {isGenerating ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                    Writing the review: {updates[updates.length - 1]?.message ?? "starting"}
+                  </>
+                ) : complete ? (
+                  <>
+                    Written from {stats?.processed_papers ?? "the run's"} papers
+                    {stats?.relevant_chunks ? `, ${stats.relevant_chunks} passages` : ""}. Edit, then compile.
+                  </>
+                ) : review?.status === "error" ? (
+                  "The review was not written."
+                ) : (
+                  "LaTeX, compiled to PDF by the API."
+                )}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {complete && (review?.bibliography?.length ?? 0) > 0 && <BibliographyDialog bibliography={review!.bibliography!} />}
+              <button type="button" onClick={download} disabled={!latex.trim()} className={buttonClasses({ variant: "outline", size: "sm" })}>
+                <Download aria-hidden />
+                .tex
+              </button>
+              <button type="button" onClick={compile} disabled={isCompiling || !latex.trim()} className={buttonClasses({ size: "sm" })}>
+                {isCompiling ? <Loader2 className="animate-spin" aria-hidden /> : <FileCode aria-hidden />}
+                Compile PDF
+              </button>
+            </div>
+          </header>
+
+          {(error || missing) && (
+            <div role="alert" className="mx-4 mt-4 flex items-start gap-3 rounded-lg border border-danger/40 bg-danger-bg px-4 py-3 text-danger sm:mx-6 lg:mx-8">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+              <p className="text-sm">{error ?? "This review is not in this browser. Reviews are saved where they were written."}</p>
+            </div>
+          )}
+
+          <TabList
+            id="editor"
+            label="Editor panes"
+            tabs={[
+              { id: "edit", label: "LaTeX" },
+              { id: "preview", label: "PDF" },
+            ]}
+            value={pane}
+            onChange={setPane}
+            className="px-4 sm:px-6 lg:hidden"
+          />
+
+          <div className="grid min-h-0 flex-1 lg:grid-cols-2">
+            <div
+              {...tabPanelProps("editor", "edit")}
+              className={cn("min-h-0 border-rule bg-sheet lg:block lg:border-r", pane === "edit" ? "block" : "hidden")}
+            >
+              {isGenerating && !latex ? (
+                <div className="p-6">
+                  <Notebook as="ol">
+                    {updates.slice(-12).map((u, i) => (
+                      <Entry as="li" key={i} note={i + 1} noteClassName="text-ink-3" className="ink-in py-0.5">
+                        <p className="text-sm text-ink-2">{u.message}</p>
+                      </Entry>
+                    ))}
+                  </Notebook>
+                </div>
+              ) : (
+                <LatexMonacoEditor value={latex} onChange={onEdit} />
+              )}
+            </div>
+            <div {...tabPanelProps("editor", "preview")} className={cn("min-h-0 lg:block", pane === "preview" ? "block" : "hidden")}>
+              <LatexPreview pdfUrl={pdfUrl} isCompiling={isCompiling} error={compileError} />
+            </div>
+          </div>
+        </div>
+      )}
+    </AppShell>
   );
+}
+
+/**
+ * Reviews live in localStorage, so the page renders after hydration; and a
+ * new set of search params is a different review, so the page starts over.
+ */
+function EditorRoute() {
+  const searchParams = useSearchParams();
+  const hydrated = useHydrated();
+  if (!hydrated) return null;
+  return <EditorPageContent key={searchParams.toString()} />;
 }
 
 export default function EditorPage() {
   return (
     <Suspense fallback={null}>
-      <EditorPageContent />
+      <EditorRoute />
     </Suspense>
   );
 }
