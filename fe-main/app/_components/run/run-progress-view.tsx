@@ -72,8 +72,8 @@ export function RunProgressView({
           {running ? (
             <>
               <span className="relative flex h-2.5 w-2.5" aria-hidden>
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-margin/50" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-margin" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pen/40" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-pen" />
               </span>
               Research in progress
             </>
@@ -153,7 +153,7 @@ export function RunProgressView({
         <aside className="space-y-8">
           <section aria-labelledby="papers-so-far">
             <h2 id="papers-so-far" className="label text-ink-3">
-              Papers recorded so far <span className="tabular-nums text-margin-ink">{progress.papers.length}</span>
+              Papers recorded so far <span className="tabular-nums text-ink-2">{progress.papers.length}</span>
             </h2>
             {progress.papers.length === 0 ? (
               <p className="mt-2 text-sm text-ink-3">Each paper appears here once it has been read and recorded.</p>
