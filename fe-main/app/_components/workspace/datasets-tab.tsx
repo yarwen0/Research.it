@@ -100,8 +100,8 @@ export function DatasetsTab({
               {expanded && (
                 <div className="mb-3 rounded-lg border border-rule bg-sheet p-4 shadow-sheet">
                   <ul className="space-y-1.5">
-                    {(row.papers ?? []).map((p) => (
-                      <li key={p.paper_id} className="text-sm">
+                    {(row.papers ?? []).map((p, i) => (
+                      <li key={`${p.paper_id}-${i}`} className="text-sm">
                         <button type="button" onClick={() => onOpenPaper(p.paper_id)} className="text-left font-medium text-pen hover:underline">
                           {p.title}
                         </button>

@@ -94,8 +94,8 @@ function TopicsView({
             </button>
             {expanded && (
               <ul className="mb-3 list-disc space-y-1 pl-5 text-sm text-ink-2 marker:text-ink-3">
-                {t.paper_ids.map((id) => (
-                  <li key={id}>{byId.get(id)?.title ?? id}</li>
+                {t.paper_ids.map((id, i) => (
+                  <li key={`${id}-${i}`}>{byId.get(id)?.title ?? id}</li>
                 ))}
               </ul>
             )}
