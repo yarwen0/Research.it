@@ -53,6 +53,7 @@ function palette() {
     edgeHot: cssColor("ink", 0.7),
     dim: cssColor("rule", 0.9),
     label: cssColor("ink"),
+    labelBg: cssColor("sheet", 0.9),
     sheet: cssColor("sheet"),
     rule: cssColor("rule-strong"),
   };
@@ -179,6 +180,9 @@ export default function CitationGraph({
     graphRef.current = graph;
 
     const font = getComputedStyle(document.body).fontFamily;
+    // Label boxes drawn this frame, so a later label that would overlap one
+    // is skipped instead of drawn on top of it.
+    let drawn: Array<[number, number, number, number]> = [];
     const sigma = new Sigma(graph, container.current, {
       defaultEdgeType: "line",
       labelFont: font,
@@ -188,8 +192,47 @@ export default function CitationGraph({
       // Sigma keeps at most a few labels per grid cell, so labels give way
       // to each other instead of piling up; zooming in reveals the rest.
       labelRenderedSizeThreshold: 10,
-      labelDensity: 0.1,
-      labelGridCellSize: 240,
+      labelDensity: 0.07,
+      labelGridCellSize: 280,
+      // Each label sits on a backing so it reads over nodes and edges, turns
+      // to the node's left near the right edge, and ends in an ellipsis
+      // rather than a cut-off word when neither side has room.
+      defaultDrawNodeLabel: (context, d, settings) => {
+        if (typeof d.label !== "string" || !d.label) return;
+        const c = colors.current!;
+        const size = settings.labelSize;
+        context.font = `${settings.labelWeight} ${size}px ${settings.labelFont}`;
+        const canvasWidth = context.canvas.clientWidth || context.canvas.width;
+        const pad = 4;
+        const gap = d.size + 4;
+        const edge = 8;
+        let text = d.label;
+        let width = context.measureText(text).width;
+        let left = d.x + gap;
+        if (left + width + pad * 2 > canvasWidth - edge) {
+          const flipped = d.x - gap - width - pad * 2;
+          if (flipped >= edge) {
+            left = flipped;
+          } else {
+            const room = canvasWidth - edge - left - pad * 2;
+            while (text.length > 4 && context.measureText(`${text}…`).width > room) text = text.slice(0, -1);
+            text = `${text.trimEnd()}…`;
+            width = context.measureText(text).width;
+          }
+        }
+        const box: [number, number, number, number] = [left, d.y - size / 2 - 3, width + pad * 2, size + 6];
+        const collides = drawn.some(
+          ([x, y, w, h]) => box[0] < x + w && x < box[0] + box[2] && box[1] < y + h && y < box[1] + box[3],
+        );
+        if (collides && !d.forceLabel) return;
+        drawn.push(box);
+        context.fillStyle = c.labelBg;
+        context.beginPath();
+        context.roundRect(...box, 3);
+        context.fill();
+        context.fillStyle = c.label;
+        context.fillText(text, left + pad, d.y + size / 3);
+      },
       zIndex: true,
       minCameraRatio: 0.05,
       maxCameraRatio: 4,
@@ -253,6 +296,9 @@ export default function CitationGraph({
       },
     });
     sigmaRef.current = sigma;
+    sigma.on("beforeRender", () => {
+      drawn = [];
+    });
 
     sigma.on("enterNode", ({ node }) => {
       hovered.current = node;
