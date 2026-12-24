@@ -100,7 +100,7 @@ export function NewRun({
                     Name a field or question to read about first.
                   </p>
                 )}
-                <div className="-mx-4 mt-3 flex items-center gap-2 overflow-x-auto px-4 pb-1 text-sm sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+                <div className="-mr-4 mt-3 flex items-center gap-2 overflow-x-auto pb-1 pr-8 text-sm [mask-image:linear-gradient(to_right,black_80%,transparent)] sm:mr-0 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:pr-0 sm:[mask-image:none]">
                   <span className="shrink-0 text-ink-3">Try</span>
                   {EXAMPLES.map((example) => (
                     <button
@@ -145,8 +145,8 @@ export function NewRun({
                         <span className="block font-semibold">{option.label}</span>
                         <span className="mt-0.5 block text-xs tabular-nums text-ink-3 sm:text-sm">
                           Up to {option.num_topics * option.papers_per_topic} papers
-                          <span className="hidden sm:inline"> · {option.estimate}</span>
                         </span>
+                        <span className="hidden text-sm tabular-nums text-ink-3 sm:block">{option.estimate}</span>
                       </label>
                     );
                   })}
@@ -167,7 +167,7 @@ export function NewRun({
         </div>
 
         <aside aria-labelledby="how-it-works" className="lg:pt-2">
-          <div className="rounded-lg border border-rule bg-sheet p-6 shadow-sheet">
+          <div>
             <h2 id="how-it-works" className="text-lg font-semibold">
               What a run does
             </h2>
@@ -179,7 +179,7 @@ export function NewRun({
                 </Entry>
               ))}
             </Notebook>
-            <p className="mt-6 border-t border-rule pt-4 text-sm leading-relaxed text-ink-3">
+            <p className="mt-6 border-t border-rule pt-4 text-sm leading-relaxed text-ink-3 lg:max-w-[34ch]">
               Then ask the papers questions with cited answers, or draft a literature review in LaTeX. Runs are kept in
               this browser only.
             </p>
