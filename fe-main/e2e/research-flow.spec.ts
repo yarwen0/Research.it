@@ -50,8 +50,7 @@ async function stubResearchStream(page: Page, events: Array<Record<string, unkno
     });
   });
 
-  // Completion triggers a graph fetch; without this it hits a dead port and
-  // the completion handler throws before rendering.
+  // Opening the citation graph fetches it; without this it hits a dead port.
   await page.route(`${API}/api/graph/**`, async (route) => {
     await route.fulfill({
       status: 200,
@@ -158,6 +157,96 @@ test.describe("research streaming", () => {
     await input.press("Enter");
 
     await expect(page.getByTestId("research-error")).toContainText(/research failed/i, {
+      timeout: 30_000,
+    });
+  });
+});
+
+test.describe("a finished run", () => {
+  async function finishRun(page: Page) {
+    await stubResearchStream(page, [
+      { status: "processing", message: "Initializing arXiv research pipeline..." },
+      { status: "completed", message: "Research pipeline completed.", result: COMPLETED_RESULT },
+    ]);
+    await page.goto("/");
+    const input = page.getByRole("textbox").first();
+    await input.fill("diffusion models for pose transfer");
+    await input.press("Enter");
+    await expect(page.getByText(/Research complete/i).first()).toBeVisible({ timeout: 30_000 });
+  }
+
+  test("opens on its gaps and lists the papers it read", async ({ page }) => {
+    await finishRun(page);
+    await expect(page.getByRole("button", { name: /Temporal Diffusion Priors/ })).toBeVisible();
+
+    await page.getByRole("tab", { name: /Papers/ }).click();
+    await expect(page.getByText("DreamPose: Fashion Video Synthesis")).toBeVisible();
+  });
+
+  test("is saved, so a reload opens it again", async ({ page }) => {
+    await finishRun(page);
+    await expect(page).toHaveURL(/\/r\//);
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("diffusion models for pose transfer");
+  });
+
+  test("answers a question with the passages it cites", async ({ page }) => {
+    await page.route(`${API}/api/projects/e2eproject/ask`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          project_id: "e2eproject",
+          question: "Which datasets?",
+          answer: "The run's paper evaluates on UBC Fashion [S1].",
+          insufficient_evidence: false,
+          grounded: true,
+          sources: [
+            {
+              id: "S1",
+              chunk_id: 1,
+              paper_id: "2301.001",
+              paper_title: "DreamPose: Fashion Video Synthesis",
+              section: "Experiments",
+              kind: "text",
+              text: "We evaluate on the UBC Fashion dataset.",
+              score: 0.03,
+              cited: true,
+            },
+          ],
+          cited: ["S1"],
+          strategy: "hybrid",
+          embedding_model: "test",
+          usage: { calls: 1, errors: 0, input_tokens: 1, output_tokens: 1, estimated_calls: 0, cost_usd: 0, unpriced_calls: 0, latency_ms_total: 1 },
+          latency_ms: 900,
+        }),
+      }),
+    );
+    await finishRun(page);
+
+    await page.getByRole("tab", { name: /Ask the papers/ }).click();
+    const question = page.getByRole("textbox", { name: /question about the papers/i });
+    await question.fill("Which datasets?");
+    await question.press("Enter");
+
+    await expect(page.getByText(/evaluates on UBC Fashion/)).toBeVisible();
+    await expect(page.getByRole("link", { name: "S1" })).toBeVisible();
+  });
+});
+
+test.describe("a run that loses its connection", () => {
+  test("says so instead of looking finished", async ({ page }) => {
+    await stubResearchStream(page, [
+      { status: "processing", message: "Initializing arXiv research pipeline..." },
+      { status: "processing", message: "Generating 2 related research topics..." },
+    ]);
+
+    await page.goto("/");
+    const input = page.getByRole("textbox").first();
+    await input.fill("diffusion models");
+    await input.press("Enter");
+
+    await expect(page.getByTestId("research-error")).toContainText(/connection to the API closed/i, {
       timeout: 30_000,
     });
   });
