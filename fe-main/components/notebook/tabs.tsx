@@ -79,7 +79,7 @@ export function TabList<T extends string>({
           >
             {tab.label}
             {typeof tab.count === "number" && (
-              <span className={cn("condensed text-xs tabular-nums", selected ? "text-margin-ink" : "text-ink-3")}>
+              <span className={cn("condensed text-xs tabular-nums", selected ? "text-ink-2" : "text-ink-3")}>
                 {tab.count}
               </span>
             )}
