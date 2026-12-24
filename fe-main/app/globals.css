@@ -35,15 +35,19 @@
     --grid: 196 216 186;
     --grid-fine: 222 234 214;
 
-    /* Data series, in the inks and pencils a notebook collects. */
-    --series-1: 47 85 180;
-    --series-2: 200 70 61;
-    --series-3: 60 125 74;
-    --series-4: 183 130 26;
-    --series-5: 110 75 168;
-    --series-6: 35 128 127;
-    --series-7: 138 90 60;
-    --series-8: 91 100 112;
+    /*
+     * Data series, in the inks a notebook collects. The order is part of the
+     * palette: adjacent pairs stay apart under colour-vision deficiency
+     * (validated for both themes against the sheet colour).
+     */
+    --series-1: 47 98 200;
+    --series-2: 224 98 47;
+    --series-3: 28 158 110;
+    --series-4: 185 130 0;
+    --series-5: 217 104 154;
+    --series-6: 47 127 31;
+    --series-7: 91 71 176;
+    --series-8: 200 70 61;
 
     --radius: 0.375rem;
   }
@@ -72,14 +76,14 @@
     --grid: 38 54 46;
     --grid-fine: 28 41 35;
 
-    --series-1: 140 172 255;
-    --series-2: 224 122 110;
-    --series-3: 125 192 138;
-    --series-4: 227 180 86;
-    --series-5: 176 150 230;
-    --series-6: 108 198 194;
-    --series-7: 201 148 110;
-    --series-8: 163 173 184;
+    --series-1: 91 143 232;
+    --series-2: 211 97 47;
+    --series-3: 39 168 119;
+    --series-4: 176 122 0;
+    --series-5: 212 92 142;
+    --series-6: 62 154 46;
+    --series-7: 136 120 222;
+    --series-8: 216 90 83;
 
     color-scheme: dark;
   }
