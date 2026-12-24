@@ -25,7 +25,7 @@ interface NodeInfo {
 // The same colours as CSS, for the legend and search results.
 const KIND_SWATCH: Record<Kind, string> = {
   read: "rgb(var(--series-1))",
-  shared: "rgb(var(--margin))",
+  shared: "rgb(var(--series-4))",
   reference: "rgb(var(--ink-3) / 0.55)",
   author: "rgb(var(--series-3) / 0.8)",
 };
@@ -45,7 +45,7 @@ function clip(title: string, max = 48): string {
 function palette() {
   return {
     read: cssColor("series-1"),
-    shared: cssColor("margin"),
+    shared: cssColor("series-4"),
     reference: cssColor("ink-3", 0.55),
     author: cssColor("series-3", 0.8),
     edge: cssColor("ink-3", 0.22),
@@ -185,9 +185,11 @@ export default function CitationGraph({
       labelSize: 12,
       labelWeight: "600",
       labelColor: { color: colors.current.label },
-      labelRenderedSizeThreshold: 12,
-      labelDensity: 0.25,
-      labelGridCellSize: 140,
+      // Sigma keeps at most a few labels per grid cell, so labels give way
+      // to each other instead of piling up; zooming in reveals the rest.
+      labelRenderedSizeThreshold: 10,
+      labelDensity: 0.1,
+      labelGridCellSize: 240,
       zIndex: true,
       minCameraRatio: 0.05,
       maxCameraRatio: 4,
