@@ -6,7 +6,7 @@ export function Tag({
   className,
   tone = "plain",
   ...props
-}: React.HTMLAttributes<HTMLSpanElement> & { tone?: "plain" | "pen" | "margin" }) {
+}: React.HTMLAttributes<HTMLSpanElement> & { tone?: "plain" | "pen" }) {
   return (
     <span
       className={cn(
@@ -14,7 +14,6 @@ export function Tag({
         {
           "border-rule-strong/60 text-ink-2": tone === "plain",
           "border-pen/40 bg-pen/[0.06] text-pen": tone === "pen",
-          "border-margin/50 bg-margin/[0.06] text-margin-ink": tone === "margin",
         },
         className,
       )}
