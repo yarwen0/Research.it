@@ -47,7 +47,7 @@
     --series-5: 217 104 154;
     --series-6: 47 127 31;
     --series-7: 91 71 176;
-    --series-8: 200 70 61;
+    --series-8: 160 82 45;
 
     --radius: 0.375rem;
   }
@@ -64,10 +64,10 @@
     --margin: 214 98 86;
     --margin-ink: 236 128 115;
     --pen: 140 172 255;
-    --rail: 11 18 15;
+    --rail: 15 23 36;
     --rail-ink: 228 236 222;
     --rail-ink-2: 143 158 141;
-    --rail-line: 33 46 40;
+    --rail-line: 34 47 66;
     --warn: 230 184 92;
     --warn-bg: 58 46 20;
     --ok: 125 192 138;
@@ -83,7 +83,7 @@
     --series-5: 212 92 142;
     --series-6: 62 154 46;
     --series-7: 136 120 222;
-    --series-8: 216 90 83;
+    --series-8: 201 122 74;
 
     color-scheme: dark;
   }
