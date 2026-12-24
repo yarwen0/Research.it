@@ -57,7 +57,7 @@ function GapDetail({
       )}
 
       <section className="mt-6">
-        <h4 className="label text-ink-3">Papers read that it builds on</h4>
+        <h4 className="label text-ink-3">Papers read that share its keywords</h4>
         {related.length === 0 ? (
           <p className="mt-2 max-w-[60ch] text-sm text-ink-3">
             No paper this run read shares its keywords. Treat it as a lead to check, not a finding.
