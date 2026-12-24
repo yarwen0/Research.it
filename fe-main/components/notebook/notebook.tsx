@@ -25,14 +25,16 @@ export function Entry({
   noteClassName,
   className,
   children,
+  ref,
   ...props
 }: Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
   as?: "div" | "li" | "section";
   note?: React.ReactNode;
   noteClassName?: string;
+  ref?: React.Ref<HTMLElement>;
 }) {
   return (
-    <Tag className={cn("notebook-row", className)} {...props}>
+    <Tag ref={ref as React.Ref<never>} className={cn("notebook-row", className)} {...props}>
       <div className={cn("notebook-note", noteClassName)}>{note}</div>
       <div className="min-w-0">{children}</div>
     </Tag>
