@@ -174,7 +174,7 @@ function EditorPageContent() {
       {showEmpty ? (
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-10">
           <Notebook>
-            <Entry note="Reviews">
+            <Entry note="">
               <h1 className="condensed text-3xl font-bold sm:text-4xl">Review editor</h1>
               <p className="mt-3 max-w-[60ch] leading-relaxed text-ink-2">
                 Reviews are drafted from a gap. Open a run, choose a gap, and pick “Draft a review from it”: Research.it

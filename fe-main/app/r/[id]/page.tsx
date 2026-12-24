@@ -25,7 +25,7 @@ export default function SavedRunPage() {
       ) : (
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-10">
           <Notebook>
-            <Entry note="Missing">
+            <Entry note="">
               <h1 className="condensed text-3xl font-bold">This run is not in this browser</h1>
               <p className="mt-3 max-w-[58ch] leading-relaxed text-ink-2">
                 Runs are saved in the browser that ran them. A link from another browser or device, or a run deleted
