@@ -115,7 +115,7 @@ export default function TrendsTab({ trends, papers }: { trends: Record<string, a
       out.push({
         id: "topics_summary",
         title: "Papers per sub-topic",
-        description: `How the ${papers.length} papers read divide across the ${topics.topics.length} sub-topics the run searched.`,
+        description: `How many papers each of the ${topics.topics.length} sub-topic searches returned. A paper two searches found counts under both.`,
       });
     }
     for (const [id, value] of Object.entries(trends ?? {})) {

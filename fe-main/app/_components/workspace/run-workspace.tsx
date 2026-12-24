@@ -45,7 +45,11 @@ function initialTab(hasSuggestions: boolean): Tab {
  * browser, since runs live in localStorage.
  */
 export function RunWorkspace({ run, justFinished = false }: { run: ResearchResponse; justFinished?: boolean }) {
-  const papers = useMemo(() => (run.processed_papers ?? []).map(toPaperRecord), [run.processed_papers]);
+  // A paper found under two sub-topics is processed twice; list it once.
+  const papers = useMemo(() => {
+    const seen = new Set<string>();
+    return (run.processed_papers ?? []).map(toPaperRecord).filter((p) => !seen.has(p.id) && Boolean(seen.add(p.id)));
+  }, [run.processed_papers]);
   const suggestions = useMemo(() => (run.suggested_papers ?? []).map(toSuggestion), [run.suggested_papers]);
   const datasetCount = run.datasets?.datasets?.length ?? 0;
   const topics: string[] = run.topics ?? [];
@@ -100,7 +104,7 @@ export function RunWorkspace({ run, justFinished = false }: { run: ResearchRespo
     { id: "log", label: "Run log" },
   ];
 
-  const paperCount = run.total_papers || papers.length;
+  const paperCount = papers.length || run.total_papers;
   const date = new Date(run.timestamp).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
   return (

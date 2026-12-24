@@ -194,7 +194,6 @@ export function GapsTab({
 
       <div className="hidden lg:block">
         <div className="sticky top-6 rounded-lg border border-rule bg-sheet p-7 shadow-sheet">
-          <p className="label mb-3 text-margin-ink">G{selected + 1} of {suggestions.length}</p>
           <GapDetail suggestion={current} index={selected} {...detailProps} />
         </div>
       </div>
