@@ -2,10 +2,11 @@
 
 import { FileText, Github, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useHydrated } from "@/lib/hooks";
 import { deleteResponse, formatTimestamp, type ResearchResponse } from "@/lib/response-store";
 import { useReviewStore } from "@/lib/review-store";
+import { distinctPaperCount } from "@/lib/papers";
 import { sizeLabel } from "@/lib/run-sizes";
 import { useStoredResponses } from "@/lib/use-stored-responses";
 import { cn } from "@/lib/utils";
@@ -28,7 +29,6 @@ export function Rail({ activeRunId, activeReviewId, onNavigate }: {
   const reviewStore = useReviewStore();
   const reviews = mounted ? reviewStore.getAllReviews() : [];
   const router = useRouter();
-  const pathname = usePathname();
 
   const remove = (run: ResearchResponse) => {
     if (!confirm(`Delete the run “${run.prompt}” from this browser?`)) return;
@@ -46,10 +46,7 @@ export function Rail({ activeRunId, activeReviewId, onNavigate }: {
         <Link
           href="/"
           onClick={onNavigate}
-          className={cn(
-            "flex h-9 w-full items-center justify-center gap-2 rounded-md bg-paper text-sm font-semibold text-ink shadow-sheet transition-colors hover:bg-sheet",
-            pathname === "/" && !activeRunId && "ring-2 ring-paper/30 ring-offset-2 ring-offset-rail",
-          )}
+          className="flex h-9 w-full items-center justify-center gap-2 rounded-md bg-paper text-sm font-semibold text-ink shadow-sheet transition-colors hover:bg-sheet"
         >
           <Plus className="h-4 w-4" aria-hidden />
           New run
@@ -66,7 +63,7 @@ export function Rail({ activeRunId, activeReviewId, onNavigate }: {
           <ol className="mt-2 space-y-0.5">
             {runs.map((run, index) => {
               const active = run.id === activeRunId;
-              const papers = run.total_papers || run.processed_papers?.length || 0;
+              const papers = distinctPaperCount(run.processed_papers, run.total_papers || 0);
               return (
                 <li key={run.id} className="group relative">
                   <Link
