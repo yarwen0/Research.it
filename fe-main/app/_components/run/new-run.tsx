@@ -179,7 +179,7 @@ export function NewRun({
                 </Entry>
               ))}
             </Notebook>
-            <p className="mt-6 border-t border-rule pt-4 text-sm leading-relaxed text-ink-3 lg:max-w-[34ch]">
+            <p className="mt-6 border-t border-rule pt-4 text-sm leading-relaxed text-ink-3">
               Then ask the papers questions with cited answers, or draft a literature review in LaTeX. Runs are kept in
               this browser only.
             </p>
