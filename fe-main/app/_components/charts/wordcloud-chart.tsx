@@ -50,16 +50,11 @@ interface PlacedWord extends WordcloudDataPoint {
 
 const HEIGHT = 500;
 
-// Distinguishes words without encoding anything — size already carries
-// frequency, so colour is decoration and must stay readable on both themes.
-const PALETTE = [
-  "#2563eb",
-  "#7c3aed",
-  "#db2777",
-  "#ea580c",
-  "#0891b2",
-  "#16a34a",
-];
+// Size already carries frequency, so colour only separates the most frequent
+// fifth (ink) from the rest (pencil). Both are theme variables, so the cloud
+// follows the theme without a re-layout.
+const STRONG = "rgb(var(--ink))";
+const SOFT = "rgb(var(--ink-3))";
 
 export default function WordcloudChartVisualization({
   chart,
@@ -112,8 +107,8 @@ export default function WordcloudChartVisualization({
           size: scaleFont(d.value),
         })),
       )
-      .padding(2)
-      .font("system-ui, -apple-system, sans-serif")
+      .padding(3)
+      .font(getComputedStyle(document.body).fontFamily)
       .fontSize((d) => d.size)
       .rotate((_, i) =>
         rotationAngles.length
@@ -156,8 +151,9 @@ export default function WordcloudChartVisualization({
                 transform={`translate(${word.x}, ${word.y}) rotate(${word.rotate})`}
                 style={{
                   fontSize: word.size,
-                  fontFamily: "system-ui, -apple-system, sans-serif",
-                  fill: PALETTE[index % PALETTE.length],
+                  fontFamily: "inherit",
+                  fontWeight: 600,
+                  fill: index < placed.length / 5 ? STRONG : SOFT,
                   cursor: "default",
                 }}
               >

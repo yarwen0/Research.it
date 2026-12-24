@@ -1,6 +1,7 @@
 "use client";
 import { Chart } from "react-google-charts";
 import { useMemo } from 'react';
+import { cssColor, useIsDark } from "@/lib/hooks";
 
 interface SankeyDataPoint {
   from: string;
@@ -37,8 +38,10 @@ interface SankeyChartVisualizationProps {
 }
 
 export default function SankeyChartVisualization({ chart }: SankeyChartVisualizationProps) {
+  const dark = useIsDark();
   const { data, options } = useMemo(() => {
-    if (!chart.dataPoints || chart.dataPoints.length === 0) {
+    // Colours are read from the theme, which is unknown until hydration.
+    if (dark === null || !chart.dataPoints || chart.dataPoints.length === 0) {
       return { data: null, options: null };
     }
 
@@ -51,43 +54,33 @@ export default function SankeyChartVisualization({ chart }: SankeyChartVisualiza
       ])
     ];
 
+    const series = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => cssColor(`series-${i}`));
+    const links = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => cssColor(`series-${i}`, 0.28));
     const chartOptions = {
+      backgroundColor: "transparent",
       sankey: {
         node: {
-          colors: ['#1976d2', '#2e7d32', '#d32f2f', '#f57c00', '#7b1fa2', '#0288d1', '#00897b'],
-          nodePadding: 15,
-          width: 20,
+          colors: series,
+          nodePadding: 14,
+          width: 8,
           label: {
+            fontName: getComputedStyle(document.body).fontFamily,
             fontSize: 12,
-            color: '#333',
-            bold: true,
+            color: cssColor("ink"),
           },
         },
         link: {
-          colorMode: 'gradient',
-          colors: ['#cfe2f3', '#d9ead3', '#f4cccc', '#fce5cd', '#e1d5e7', '#cfe2f3', '#b2dfdb'],
+          colorMode: "source",
+          colors: links,
         },
       },
     };
 
     return { data: googleChartsData, options: chartOptions };
-  }, [chart]);
+  }, [chart, dark]);
 
-  if (!data || !chart.dataPoints || chart.dataPoints.length === 0) {
-    return (
-      <div className="w-full h-[600px] flex items-center justify-center bg-gray-50 dark:bg-gray-800/50 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-700">
-        <div className="text-center">
-          <p className="text-lg font-medium text-gray-600 dark:text-gray-400">
-            No data to display
-          </p>
-          <p className="text-sm text-gray-500 dark:text-gray-500 mt-2">
-            {chart.sankey 
-              ? `Expected ${chart.sankey.totalLinks} links and ${chart.sankey.uniqueNodes} nodes`
-              : "Chart data is not available"}
-          </p>
-        </div>
-      </div>
-    );
+  if (!data || !options) {
+    return <p className="py-16 text-center text-sm text-ink-3">No data for this chart.</p>;
   }
 
   return (
