@@ -3,9 +3,14 @@
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white) ![Vitest](https://img.shields.io/badge/tested_with-vitest-6E9F18?logo=vitest&logoColor=white)
 
 Next.js 16 (App Router) web client for the [Research.it](../README.md) research gap
-discovery engine. It drives the backend pipeline, renders the streamed results as
-interactive charts and a citation graph, and provides a LaTeX editor for the
-generated literature reviews.
+discovery engine. It starts a run and follows it stage by stage as it streams,
+then opens the result as a workspace: the gaps found, every paper read with its
+extracted record, the citation graph, datasets, trend charts, cited answers to
+questions about the papers, and a LaTeX editor for the generated reviews.
+
+The interface is designed as a lab notebook: eye-ease green paper, blue-black
+ink, and a red margin rule down each column, with runs, gaps and answers
+numbered in the margin. `PRODUCT.md` (repo root) records who it is for.
 
 ## Requirements
 
@@ -52,9 +57,10 @@ pnpm test:e2e    # end-to-end
 ## Tech stack
 
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript
-- **Styling:** Tailwind CSS + [shadcn/ui](https://ui.shadcn.com/) primitives
-- **Charts:** MUI X Charts, Nivo (heatmap), react-google-charts (sankey), d3-cloud (word cloud)
-- **Graphs:** Cytoscape (research graph), Sigma + Graphology (reference graph)
+- **Styling:** Tailwind CSS over theme tokens in `app/globals.css` (light and dark), Radix dialog primitives
+- **Type:** Archivo (variable width) and JetBrains Mono, via `next/font`
+- **Charts:** MUI X Charts, Nivo (heatmap), react-google-charts (sankey), d3-cloud (word cloud), on a palette checked for colour-vision deficiency in both themes
+- **Graph:** Sigma (WebGL) + Graphology with a ForceAtlas2 layout
 - **Editor:** Monaco (`@monaco-editor/react`) for LaTeX
 - **Data flow:** Server-Sent Events consumed by a custom `StreamHandler`
 - **Types:** generated from the backend's OpenAPI schema into `lib/api-types.ts`
@@ -62,34 +68,46 @@ pnpm test:e2e    # end-to-end
 
 ## Pages
 
-| Route                   | Description                                     |
-|-------------------------|-------------------------------------------------|
-| `/`                     | Home — enter a prompt and run the pipeline.     |
-| `/editor` `/editor/[id]`| LaTeX editor for generated reviews.             |
-| `/graph/[project_id]`   | Interactive citation / authorship graph.        |
-| `/r/[id]`               | Shared, read-only view of a review.             |
+| Route                   | Description                                                        |
+|-------------------------|--------------------------------------------------------------------|
+| `/`                     | Start a run, follow it live, and open the result when it finishes. |
+| `/r/[id]`               | A saved run's workspace: gaps, papers, graph, datasets, trends, Ask, log. |
+| `/graph/[project_id]`   | A run's citation graph, full screen.                               |
+| `/editor` `/editor/[id]`| LaTeX editor for generated reviews, with the compiled PDF beside it. |
+
+Runs and reviews are saved in the browser's localStorage, so `/r/[id]` opens
+only in the browser that ran it.
 
 ## Project structure
 
 ```
 fe-main/
 ├── app/
-│   ├── page.tsx            Home / research entry point
-│   ├── layout.tsx          Root layout
+│   ├── page.tsx            Home: new run, live run, finished run
+│   ├── layout.tsx          Root layout, fonts, theme
+│   ├── globals.css         Theme tokens (light and dark) and the notebook margin
+│   ├── r/                  A saved run
+│   ├── graph/              Full-screen citation graph
 │   ├── editor/             LaTeX review editor
-│   ├── graph/              Citation graph viewer
-│   ├── r/                  Shared review view
-│   └── _components/        Feature components (charts, sidebars, results, …)
-├── components/ui/          shadcn/ui primitives
+│   └── _components/
+│       ├── shell/          App shell and the rail of past runs
+│       ├── run/            New-run form, live progress, the run hook
+│       ├── workspace/      The finished run's tabs
+│       ├── graph/          Citation graph (Sigma)
+│       ├── charts/         Trend charts
+│       └── editor/         Monaco editor and PDF preview
+├── components/
+│   ├── notebook/           Margin entries, tabs, tags
+│   └── ui/                 Button, dialog, sheet, input
 ├── lib/
-│   ├── api.ts              Backend client (research, jobs, graph, LaTeX)
+│   ├── api.ts              Backend client (research, graph, ask, reviews, LaTeX)
 │   ├── api-types.ts        Generated from the backend's OpenAPI schema
 │   ├── stream_handler.ts   SSE parsing and dispatch
-│   ├── paper-transform.ts  Shape backend payloads for the UI
-│   ├── response-store.ts   Research results state
-│   └── review-store.ts     Review state
-├── e2e/                    Playwright specs
-└── hooks/                  React hooks (e.g. use-mobile)
+│   ├── run-progress.ts     A run's stages, read off its event stream
+│   ├── papers.ts           A run's papers flattened for display
+│   ├── response-store.ts   Saved runs (localStorage)
+│   └── review-store.ts     Saved reviews (localStorage)
+└── e2e/                    Playwright specs
 ```
 
 ## How it connects
@@ -97,7 +115,8 @@ fe-main/
 `lib/api.ts` posts to `POST /api/research` and streams the SSE response through
 `lib/stream_handler.ts`, which dispatches typed status updates (`processing`,
 `progress`, `success`, `error`, `completed`) to the UI. Completed runs expose a
-`project_id` used to fetch the citation graph via `GET /api/graph/{project_id}/`.
+`project_id` used to fetch the citation graph via `GET /api/graph/{project_id}/`
+and to ask the papers questions via `POST /api/projects/{project_id}/ask`.
 
 The run itself executes as a background job on the backend, so losing the
 connection stops the streaming, not the work. Every event carries a `job_id`
