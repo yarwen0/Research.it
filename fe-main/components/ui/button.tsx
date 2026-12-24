@@ -7,28 +7,41 @@ export interface ButtonProps
   size?: "default" | "sm" | "lg" | "icon"
 }
 
+/**
+ * The notebook's buttons. `default` is written in ink and is the one primary
+ * action on a screen; `outline` sits on the sheet; `ghost` is for toolbars.
+ */
+export function buttonClasses({
+  variant = "default",
+  size = "default",
+}: Pick<ButtonProps, "variant" | "size"> = {}) {
+  return cn(
+    "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold",
+    "transition-[background-color,color,border-color,box-shadow,transform] duration-150 ease-out",
+    "disabled:pointer-events-none disabled:opacity-45 active:translate-y-px",
+    "[&_svg]:size-4 [&_svg]:shrink-0",
+    {
+      "bg-ink text-sheet shadow-sheet hover:bg-ink/90": variant === "default",
+      "border border-rule-strong bg-sheet text-ink hover:border-ink/40 hover:bg-sheet-2":
+        variant === "outline",
+      "text-ink-2 hover:bg-ink/[0.06] hover:text-ink": variant === "ghost",
+      "bg-danger text-sheet shadow-sheet hover:bg-danger/90": variant === "destructive",
+    },
+    {
+      "h-9 px-4 text-sm": size === "default",
+      "h-8 px-3 text-xs": size === "sm",
+      "h-11 px-5 text-base": size === "lg",
+      "h-9 w-9": size === "icon",
+    },
+  )
+}
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "default", size = "default", ...props }, ref) => {
+  ({ className, variant = "default", size = "default", type = "button", ...props }, ref) => {
     return (
       <button
-        className={cn(
-          "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-          {
-            "bg-gray-900 text-white hover:bg-gray-800 dark:bg-gray-50 dark:text-gray-900 dark:hover:bg-gray-200":
-              variant === "default",
-            "border border-gray-200 bg-white hover:bg-gray-100 dark:border-gray-800 dark:bg-gray-950 dark:hover:bg-gray-800":
-              variant === "outline",
-            "hover:bg-gray-100 dark:hover:bg-gray-800": variant === "ghost",
-            "bg-red-500 text-white hover:bg-red-600": variant === "destructive",
-          },
-          {
-            "h-10 px-4 py-2": size === "default",
-            "h-9 rounded-md px-3": size === "sm",
-            "h-11 rounded-md px-8": size === "lg",
-            "h-10 w-10": size === "icon",
-          },
-          className
-        )}
+        type={type}
+        className={cn(buttonClasses({ variant, size }), className)}
         ref={ref}
         {...props}
       />
