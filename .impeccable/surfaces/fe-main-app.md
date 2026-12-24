@@ -13,7 +13,7 @@ Audience and job: researchers who run a topic to find gaps, read the evidence an
 
 Constraints: runs stream for minutes to half an hour; the free API wakes slowly; history lives in localStorage; survivable vs fatal errors must read differently; e2e suite expects one h1 per page, named buttons, `research-error` test id.
 
-Added in this redesign (user-approved): an Ask tab over `POST /api/projects/{id}/ask`; a methods × datasets coverage matrix computed from the papers read.
+Added in this redesign: an Ask tab over `POST /api/projects/{id}/ask` (user-approved). A methods × datasets coverage matrix was considered and dropped: extraction does not merge dataset names across papers (`nyu`, `nyu_hand_pose_dataset`), so its empty cells would show false gaps. Each gap instead lists the papers read that share its keywords.
 
 ## Direction contract
 
@@ -23,7 +23,7 @@ OWN-WORLD: Eye-ease green paper ground (computation-notebook stock), near-white 
 
 STORY: The visitor sees what the engine does in five numbered stages, types a topic, watches the run write itself into the notebook stage by stage with papers read so far, then lands on gaps first, with papers, graph, datasets, trends and Ask one tab away.
 
-FIRST VIEWPORT: Ink rail left (brand, New run, notebook of past runs, Reviews, theme, API status). Main sheet: h1 and one-line explanation, the topic field as the dominant element under a TOPIC label hung in the margin, example topics, run-size segmented control, Start run as the primary action directly under the field, then the five pipeline stages hung in the margin left of the red rule.
+FIRST VIEWPORT: Ink rail left (brand, New run, notebook of past runs, Reviews, theme, API status). Main sheet: h1 and one-line explanation, the topic field as the dominant element under a TOPIC label hung in the margin, example topics, run-size segmented control, Start run as the primary action directly under the field. The five pipeline stages hang on their own margin rule in the facing column on wide screens (stacked under the form, they fall below a 900px fold) and follow the form on narrow ones.
 
 FORM: Laboratory notebook, position 5 of 7 on the ordered list (seed:0dcce5ed8ae79e44). Signature move: the margin — a continuous red rule down each work column with entry numbers, timestamps and stage names hung to its left; run log, gaps (G1…) and Ask answers (Q1…) read as numbered entries.
 
