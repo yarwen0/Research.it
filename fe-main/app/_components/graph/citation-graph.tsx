@@ -30,12 +30,17 @@ const KIND_SWATCH: Record<Kind, string> = {
   author: "rgb(var(--series-3) / 0.8)",
 };
 
-const KIND_LABEL: Record<Kind, string> = {
-  read: "Read in this run",
-  shared: "Cited by two or more papers read",
-  reference: "Cited by one paper read",
-  author: "Author",
-};
+function kindLabel(kind: Kind, sharedAt: number): string {
+  if (kind === "read") return "Read in this run";
+  if (kind === "shared") return `Cited by ${sharedAt}+ papers read`;
+  if (kind === "reference") return sharedAt === 2 ? "Cited by one paper read" : `Cited by fewer than ${sharedAt}`;
+  return "Author";
+}
+
+/** Short enough to label a node without covering its neighbours. */
+function clip(title: string, max = 48): string {
+  return title.length > max ? `${title.slice(0, max - 1).trimEnd()}…` : title;
+}
 
 function palette() {
   return {
@@ -81,32 +86,39 @@ export default function CitationGraph({
 
   const records = useMemo(() => new Map(papers.map((p) => [p.id, p])), [papers]);
 
-  // Who cites whom, counted once from the raw data.
-  const nodes = useMemo(() => {
+  // Who cites whom, each citation counted once.
+  const { nodes, sharedAt } = useMemo(() => {
     const info = new Map<string, NodeInfo>();
+    const pairs = new Set<string>();
     const cites = new Map<string, number>();
     const citedBy = new Map<string, number>();
     for (const edge of data.edges ?? []) {
       const e = edge.data as Record<string, any>;
-      if (e.edge_type !== "citation") continue;
+      const pair = `${e.source}->${e.target}`;
+      if (e.edge_type !== "citation" || pairs.has(pair)) continue;
+      pairs.add(pair);
       cites.set(e.source, (cites.get(e.source) ?? 0) + 1);
       citedBy.set(e.target, (citedBy.get(e.target) ?? 0) + 1);
     }
+    const read = (data.nodes ?? []).filter((n) => (n.data as Record<string, any>).is_processed).length;
+    // In a big run many works are cited twice; three citing papers is the
+    // agreement worth marking.
+    const threshold = read >= 15 ? 3 : 2;
     for (const node of data.nodes ?? []) {
       const n = node.data as Record<string, any>;
       const author = n.node_type === "author";
-      const read = !author && Boolean(n.is_processed);
+      const isRead = !author && Boolean(n.is_processed);
       const inbound = citedBy.get(n.id) ?? 0;
       info.set(n.id, {
         id: n.id,
-        kind: author ? "author" : read ? "read" : inbound >= 2 ? "shared" : "reference",
+        kind: author ? "author" : isRead ? "read" : inbound >= threshold ? "shared" : "reference",
         title: n.title || n.label || n.id,
         authors: Array.isArray(n.authors) ? n.authors : [],
         year: yearOf(n.published),
-        links: read ? cites.get(n.id) ?? 0 : inbound,
+        links: isRead ? cites.get(n.id) ?? 0 : inbound,
       });
     }
-    return info;
+    return { nodes: info, sharedAt: threshold };
   }, [data]);
 
   const adjacency = useMemo(() => {
@@ -137,13 +149,13 @@ export default function CitationGraph({
       if (n.kind === "author" && !showAuthors) return;
       const size =
         n.kind === "read" ? 6 + Math.min(8, Math.sqrt(n.links) * 1.4) :
-        n.kind === "shared" ? 3.5 + Math.min(6, n.links) :
+        n.kind === "shared" ? 2.5 + Math.min(6, n.links * 0.6) :
         n.kind === "author" ? 1.8 : 2.2;
       graph.addNode(n.id, {
         x: Math.random() * 100,
         y: Math.random() * 100,
         size,
-        label: n.title,
+        label: clip(n.title),
         kind: n.kind,
         zIndex: n.kind === "read" ? 3 : n.kind === "shared" ? 2 : 1,
       });
@@ -155,7 +167,7 @@ export default function CitationGraph({
     }
 
     forceAtlas2.assign(graph, {
-      iterations: graph.order > 2500 ? 60 : 120,
+      iterations: graph.order > 2500 ? 100 : 160,
       settings: {
         ...forceAtlas2.inferSettings(graph),
         barnesHutOptimize: graph.order > 400,
@@ -173,8 +185,9 @@ export default function CitationGraph({
       labelSize: 12,
       labelWeight: "600",
       labelColor: { color: colors.current.label },
-      labelRenderedSizeThreshold: 9,
-      labelDensity: 0.6,
+      labelRenderedSizeThreshold: 12,
+      labelDensity: 0.25,
+      labelGridCellSize: 140,
       zIndex: true,
       minCameraRatio: 0.05,
       maxCameraRatio: 4,
@@ -383,7 +396,7 @@ export default function CitationGraph({
           {(["read", "shared", "reference"] as const).map((kind) => (
             <li key={kind} className="flex items-center gap-1.5">
               <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: KIND_SWATCH[kind] }} />
-              {KIND_LABEL[kind]} <span className="tabular-nums text-ink-3">{counts[kind]}</span>
+              {kindLabel(kind, sharedAt)} <span className="tabular-nums text-ink-3">{counts[kind]}</span>
             </li>
           ))}
         </ul>
@@ -407,7 +420,7 @@ export default function CitationGraph({
         >
           <div className="flex items-start justify-between gap-2 border-b border-rule px-4 py-3">
             <div className="min-w-0">
-              <p className="label text-margin-ink">{KIND_LABEL[info.kind]}</p>
+              <p className="label text-margin-ink">{kindLabel(info.kind, sharedAt)}</p>
               <h3 className="mt-1 font-semibold leading-snug">{info.title}</h3>
               {info.kind !== "author" && (
                 <p className="mt-1 text-sm text-ink-3">
