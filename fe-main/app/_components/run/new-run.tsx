@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Github } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Entry, Notebook } from "@/components/notebook/notebook";
 import { buttonClasses } from "@/components/ui/button";
 import { ApiStatusLine } from "../shell/api-status-line";
@@ -33,20 +33,28 @@ export function NewRun({
 }) {
   const [prompt, setPrompt] = useState(initialPrompt);
   const [size, setSize] = useState<SpeedMode>(initialSize);
-  const ready = prompt.trim().length > 0;
+  const [needsTopic, setNeedsTopic] = useState(false);
+  const field = useRef<HTMLTextAreaElement>(null);
 
+  // The button is never disabled: clicking it with no topic says what is
+  // missing and puts the cursor where it goes.
   const submit = () => {
-    if (ready) onStart(prompt.trim(), size);
+    if (prompt.trim()) {
+      onStart(prompt.trim(), size);
+    } else {
+      setNeedsTopic(true);
+      field.current?.focus();
+    }
   };
 
   return (
-    <div className="mx-auto w-full max-w-[88rem] px-4 pb-16 pt-10 sm:px-6 lg:px-10 lg:pt-16">
+    <div className="mx-auto w-full max-w-[88rem] px-4 pb-16 pt-6 sm:px-6 sm:pt-10 lg:px-10 lg:pt-16">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:gap-16">
         <div className="min-w-0">
           <h1 className="condensed max-w-[18ch] text-4xl font-bold leading-[1.05] tracking-[-0.015em] sm:text-5xl lg:text-[3.5rem]">
             Find the open problems in a field.
           </h1>
-          <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-ink-2">
+          <p className="mt-4 max-w-[58ch] leading-relaxed text-ink-2 sm:mt-5 sm:text-lg">
             Give Research.it a topic. It reads the papers on arXiv, records what each one did, and finds the gaps
             between them: methods not yet tried on a dataset, limitations several papers share, future work nobody
             has done.
@@ -55,18 +63,24 @@ export function NewRun({
           {children}
 
           <form
-            className="mt-10"
+            className="mt-8 sm:mt-10"
             onSubmit={(e) => {
               e.preventDefault();
               submit();
             }}
           >
             <Notebook>
-              <Entry note={<label htmlFor="topic">Topic</label>} className="pb-6">
+              <Entry note={<label htmlFor="topic">Topic</label>} className="pb-5 sm:pb-6">
                 <textarea
                   id="topic"
+                  ref={field}
                   value={prompt}
-                  onChange={(e) => setPrompt(e.target.value)}
+                  aria-invalid={needsTopic || undefined}
+                  aria-describedby={needsTopic ? "topic-hint" : undefined}
+                  onChange={(e) => {
+                    setPrompt(e.target.value);
+                    if (e.target.value.trim()) setNeedsTopic(false);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !e.shiftKey) {
                       e.preventDefault();
@@ -76,16 +90,27 @@ export function NewRun({
                   rows={2}
                   maxLength={500}
                   placeholder="e.g. hand pose estimation from depth images"
-                  className="block w-full resize-none rounded-lg border border-rule-strong/70 bg-sheet px-4 py-3 text-xl leading-7 shadow-sheet placeholder:text-ink-3/80 focus:border-pen focus:outline-none focus:ring-2 focus:ring-pen/20"
+                  className={cn(
+                    "block w-full resize-none rounded-lg border bg-sheet px-4 py-3 text-lg leading-7 shadow-sheet placeholder:text-ink-3/80 focus:outline-none focus:ring-2 sm:text-xl",
+                    needsTopic ? "border-danger focus:ring-danger/20" : "border-rule-strong/70 focus:border-pen focus:ring-pen/20",
+                  )}
                 />
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                  <span className="text-ink-3">Try</span>
+                {needsTopic && (
+                  <p id="topic-hint" role="alert" className="mt-2 text-sm font-medium text-danger">
+                    Name a field or question to read about first.
+                  </p>
+                )}
+                <div className="-mx-4 mt-3 flex items-center gap-2 overflow-x-auto px-4 pb-1 text-sm sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+                  <span className="shrink-0 text-ink-3">Try</span>
                   {EXAMPLES.map((example) => (
                     <button
                       key={example}
                       type="button"
-                      onClick={() => setPrompt(example)}
-                      className="rounded-full border border-rule-strong/60 px-3 py-1 text-left text-ink-2 transition-colors hover:border-pen hover:text-pen"
+                      onClick={() => {
+                        setPrompt(example);
+                        setNeedsTopic(false);
+                      }}
+                      className="shrink-0 whitespace-nowrap rounded-full border border-rule-strong/60 px-3 py-1 text-ink-2 transition-colors hover:border-pen hover:text-pen sm:whitespace-normal sm:text-left"
                     >
                       {example}
                     </button>
@@ -93,8 +118,8 @@ export function NewRun({
                 </div>
               </Entry>
 
-              <Entry note={<span id="size-label">Size</span>} className="pb-6">
-                <div role="radiogroup" aria-labelledby="size-label" className="grid gap-2 sm:grid-cols-3">
+              <Entry note={<span id="size-label">Size</span>} className="pb-5 sm:pb-6">
+                <div role="radiogroup" aria-labelledby="size-label" className="grid grid-cols-3 gap-2">
                   {SPEED_MODES.map((mode) => {
                     const option = RUN_SIZES[mode];
                     const checked = size === mode;
@@ -102,7 +127,7 @@ export function NewRun({
                       <label
                         key={mode}
                         className={cn(
-                          "relative cursor-pointer rounded-lg border px-4 py-3 transition-colors",
+                          "relative cursor-pointer rounded-lg border px-3 py-2.5 transition-colors sm:px-4 sm:py-3",
                           "has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-pen",
                           checked
                             ? "border-ink bg-sheet shadow-sheet"
@@ -118,8 +143,9 @@ export function NewRun({
                           className="sr-only"
                         />
                         <span className="block font-semibold">{option.label}</span>
-                        <span className="mt-0.5 block text-sm tabular-nums text-ink-3">
-                          Up to {option.num_topics * option.papers_per_topic} papers · {option.estimate}
+                        <span className="mt-0.5 block text-xs tabular-nums text-ink-3 sm:text-sm">
+                          Up to {option.num_topics * option.papers_per_topic} papers
+                          <span className="hidden sm:inline"> · {option.estimate}</span>
                         </span>
                       </label>
                     );
@@ -129,7 +155,7 @@ export function NewRun({
 
               <Entry note="">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <button type="submit" disabled={!ready} className={buttonClasses({ size: "lg" })}>
+                  <button type="submit" className={buttonClasses({ size: "lg" })}>
                     Start run
                     <ArrowRight aria-hidden />
                   </button>
