@@ -1,21 +1,18 @@
 "use client";
+
 import { BarChart } from "@mui/x-charts/BarChart";
-import { useEffect, useState } from "react";
+import { CHART_SX, flatten, seriesKey, useSeriesColors } from "./theme";
 
 interface ChartSeries {
-  id?: string;
   dataKey?: string;
-  label: string;
-  color?: string;
   valueKey?: string;
-  valueFormatter?: string;
+  label: string;
   stack?: string;
   stacked?: boolean;
 }
 
-interface ChartData {
+export interface BarChartData {
   config: {
-    type: "bar" | "pie" | "line" | "radar" | "wordcloud" | "sankey" | "heatmap";
     title: string;
     description: string;
     xAxisLabel?: string | null;
@@ -27,199 +24,45 @@ interface ChartData {
   series: ChartSeries[];
 }
 
-export default function BarChartVisualization({ chart }: { chart: ChartData }) {
-  const [isDark, setIsDark] = useState(false);
+/**
+ * Columns for counts over an ordered axis (papers per year), bars for counts
+ * per named category. One series is one colour; the title names it.
+ */
+export default function BarChartVisualization({ chart }: { chart: BarChartData }) {
+  const colors = useSeriesColors();
+  const horizontal = chart.config.layout === "vertical";
+  const data = flatten(chart.dataPoints)
+    .filter((d) => d.label !== undefined && d.label !== null)
+    .map((d) => ({ ...d, label: String(d.label).length > 48 ? `${String(d.label).slice(0, 47)}…` : String(d.label) }));
 
-  useEffect(() => {
-    // Check if dark mode is enabled
-    const checkDarkMode = () => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    };
-    
-    checkDarkMode();
-    
-    // Watch for changes to dark mode
-    const observer = new MutationObserver(checkDarkMode);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class'],
-    });
-    
-    return () => observer.disconnect();
-  }, []);
-  const isVertical = chart.config.layout === "vertical";
-  const isStacked = chart.config.stacked === true;
-  
-  // Prepare data for MUI BarChart
-  // Always use "label" as the dataKey for x-axis (prioritize label over id)
-  const dataKey = "label";
-  
-  // Flatten nested metadata in dataPoints
-  const flattenedData = chart.dataPoints.map((item: any) => {
-    const flattened: any = { ...item };
-    
-    // If there's a metadata object, flatten it
-    if (item.metadata && typeof item.metadata === 'object') {
-      Object.entries(item.metadata).forEach(([key, value]) => {
-        // Only flatten non-object values to avoid deep nesting issues
-        if (typeof value !== 'object' || value === null) {
-          flattened[key] = value;
-        }
-      });
-    }
-    
-    return flattened;
-  });
-  
-  // Validate that all data points have the required dataKey
-  const validData = flattenedData.filter((item: any) => {
-    return item[dataKey] !== undefined && item[dataKey] !== null;
-  });
-  
-  if (validData.length === 0) {
-    return (
-      <div className="w-full h-[500px] flex items-center justify-center">
-        <p className="text-gray-600 dark:text-gray-400">
-          No valid data available for this chart
-        </p>
-      </div>
-    );
+  if (data.length === 0 || colors.length === 0) {
+    return <p className="py-16 text-center text-sm text-ink-3">No data for this chart.</p>;
   }
-  
-  // For stacked charts, use all series; for regular charts, use the first series
-  const seriesConfig = chart.series && chart.series.length > 0
-    ? chart.series.map((s) => {
-        // Handle both dataKey and valueKey properties
-        let key = s.dataKey || s.valueKey || "value";
-        
-        // Handle nested paths like "metadata.uniqueMethods"
-        if (key.includes('.')) {
-          const parts = key.split('.');
-          key = parts[parts.length - 1]; // Use the last part as the key
-        }
-        
-        return {
-          dataKey: key,
-          label: s.label,
-          color: s.color || "#3b82f6",
-          stack: isStacked ? (s.stack || (s.stacked ? "total" : undefined)) : undefined,
-        };
-      })
-    : [
-        {
-          dataKey: "value",
-          label: "Count",
-          color: "#3b82f6",
-          stack: undefined,
-        },
-      ];
 
-  // Truncate long labels for better display
-  const processedData = validData.map((item: any) => {
-    const label = item[dataKey];
-    if (typeof label === "string" && label.length > 50) {
-      return {
-        ...item,
-        [dataKey]: label.substring(0, 50) + "...",
-        fullLabel: label,
-      };
-    }
-    return item;
-  });
-  
+  const series = (chart.series?.length ? chart.series : [{ label: "Count" }]).map((s, i) => ({
+    dataKey: seriesKey(s),
+    label: s.label,
+    color: colors[i % colors.length],
+    stack: chart.config.stacked ? s.stack || "total" : undefined,
+  }));
+
+  const band = { scaleType: "band" as const, dataKey: "label", label: chart.config.xAxisLabel || undefined };
+  const value = { label: chart.config.yAxisLabel || undefined, tickMinStep: 1 };
+  const height = horizontal ? Math.max(260, data.length * 30 + 60) : 360;
+
   return (
-    <div className="w-full h-[500px]">
-      {isVertical ? (
-        // Horizontal layout (bars go horizontally, y-axis has categories)
-        <BarChart
-          dataset={processedData}
-          yAxis={[{
-            scaleType: "band",
-            dataKey: dataKey,
-            label: chart.config.xAxisLabel || undefined,
-            labelStyle: {
-              fill: isDark ? '#e5e7eb' : '#374151',
-            },
-            tickLabelStyle: {
-              fill: isDark ? '#9ca3af' : '#6b7280',
-            },
-          }]}
-          xAxis={[{
-            label: chart.config.yAxisLabel || undefined,
-            labelStyle: {
-              fill: isDark ? '#e5e7eb' : '#374151',
-            },
-            tickLabelStyle: {
-              fill: isDark ? '#9ca3af' : '#6b7280',
-            },
-          }]}
-          series={seriesConfig}
-          layout="horizontal"
-          margin={{ top: 20, right: 30, bottom: 60, left: 200 }}
-          sx={{
-            '& .MuiChartsAxis-line': {
-              stroke: isDark ? '#4b5563' : '#d1d5db',
-            },
-            '& .MuiChartsAxis-tick': {
-              stroke: isDark ? '#4b5563' : '#d1d5db',
-            },
-            '& .MuiChartsGrid-line': {
-              stroke: isDark ? '#374151' : '#e5e7eb',
-            },
-            '& .MuiChartsLegend-root text': {
-              fill: isDark ? '#e5e7eb' : '#374151',
-            },
-            '& .MuiChartsLegend-mark': {
-              rx: 2,
-            },
-          }}
-        />
-      ) : (
-        // Vertical layout (bars go vertically, x-axis has categories)
-        <BarChart
-          dataset={processedData}
-          xAxis={[{
-            scaleType: "band",
-            dataKey: dataKey,
-            label: chart.config.xAxisLabel || undefined,
-            labelStyle: {
-              fill: isDark ? '#e5e7eb' : '#374151',
-            },
-            tickLabelStyle: {
-              fill: isDark ? '#9ca3af' : '#6b7280',
-            },
-          }]}
-          yAxis={[{
-            label: chart.config.yAxisLabel || undefined,
-            labelStyle: {
-              fill: isDark ? '#e5e7eb' : '#374151',
-            },
-            tickLabelStyle: {
-              fill: isDark ? '#9ca3af' : '#6b7280',
-            },
-          }]}
-          series={seriesConfig}
-          layout="vertical"
-          margin={{ top: 20, right: 30, bottom: 120, left: 60 }}
-          sx={{
-            '& .MuiChartsAxis-line': {
-              stroke: isDark ? '#4b5563' : '#d1d5db',
-            },
-            '& .MuiChartsAxis-tick': {
-              stroke: isDark ? '#4b5563' : '#d1d5db',
-            },
-            '& .MuiChartsGrid-line': {
-              stroke: isDark ? '#374151' : '#e5e7eb',
-            },
-            '& .MuiChartsLegend-root text': {
-              fill: isDark ? '#e5e7eb' : '#374151',
-            },
-            '& .MuiChartsLegend-mark': {
-              rx: 2,
-            },
-          }}
-        />
-      )}
-    </div>
+    <BarChart
+      dataset={data}
+      layout={horizontal ? "horizontal" : "vertical"}
+      xAxis={[horizontal ? value : band]}
+      yAxis={[horizontal ? { ...band, width: 180 } : { ...value, width: 48 }]}
+      series={series}
+      height={height}
+      borderRadius={4}
+      grid={horizontal ? { vertical: true } : { horizontal: true }}
+      hideLegend={series.length < 2}
+      margin={{ top: 16, right: 16, bottom: 8, left: 8 }}
+      sx={CHART_SX}
+    />
   );
 }

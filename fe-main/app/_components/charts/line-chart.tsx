@@ -1,143 +1,56 @@
 "use client";
+
 import { LineChart } from "@mui/x-charts/LineChart";
-import { useEffect, useState } from "react";
+import { CHART_SX, flatten, seriesKey, useSeriesColors } from "./theme";
 
 interface ChartSeries {
-  id?: string;
   dataKey?: string;
-  label: string;
-  color?: string;
   valueKey?: string;
-  valueFormatter?: string;
-  stack?: string;
-  stacked?: boolean;
+  label: string;
 }
 
-interface ChartData {
+export interface LineChartData {
   config: {
-    type: "bar" | "pie" | "line" | "radar" | "wordcloud" | "sankey" | "heatmap";
     title: string;
     description: string;
     xAxisLabel?: string | null;
     yAxisLabel?: string | null;
-    layout?: "horizontal" | "vertical" | null;
-    stacked?: boolean;
   };
   dataPoints: any[];
   series: ChartSeries[];
 }
 
-export default function LineChartVisualization({ chart }: { chart: ChartData }) {
-  const [isDark, setIsDark] = useState(false);
+/** Change over time: 2px lines, visible markers, a legend once there are two. */
+export default function LineChartVisualization({ chart }: { chart: LineChartData }) {
+  const colors = useSeriesColors();
+  const data = flatten(chart.dataPoints);
+  if (data.length === 0 || colors.length === 0) {
+    return <p className="py-16 text-center text-sm text-ink-3">No data for this chart.</p>;
+  }
 
-  useEffect(() => {
-    // Check if dark mode is enabled
-    const checkDarkMode = () => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    };
-    
-    checkDarkMode();
-    
-    // Watch for changes to dark mode
-    const observer = new MutationObserver(checkDarkMode);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class'],
-    });
-    
-    return () => observer.disconnect();
-  }, []);
-  
-  // Prepare data for MUI LineChart
-  // Always use "label" as the x-axis key (prioritize label over id)
-  const xAxisKey = "label";
-  
-  // Flatten nested data paths (e.g., "metadata.uniqueMethods" -> direct key)
-  const flattenedData = chart.dataPoints.map((point: any) => {
-    const flattened: any = { ...point };
-    
-    // If there's a metadata object, flatten it
-    if (point.metadata && typeof point.metadata === 'object') {
-      Object.entries(point.metadata).forEach(([key, value]) => {
-        flattened[key] = value;
-      });
-    }
-    
-    return flattened;
-  });
-  
-  // Process series to handle both dataKey and valueKey, and flatten nested paths
-  const series = chart.series && chart.series.length > 0 
-    ? chart.series.map((s) => {
-        // Handle both dataKey and valueKey properties
-        let key = s.dataKey || s.valueKey || "value";
-        
-        // Handle nested paths like "metadata.uniqueMethods"
-        if (key.includes('.')) {
-          const parts = key.split('.');
-          key = parts[parts.length - 1]; // Use the last part as the key
-        }
-        
-        return {
-          dataKey: key,
-          label: s.label,
-          color: s.color || "#3b82f6",
-        };
-      })
-    : [{ dataKey: "value", label: "Value", color: "#3b82f6" }];
+  const series = (chart.series?.length ? chart.series : [{ label: "Value" }]).map((s, i) => ({
+    dataKey: seriesKey(s),
+    label: s.label,
+    color: colors[i % colors.length],
+    showMark: true,
+    curve: "linear" as const,
+  }));
 
   return (
-    <div className="w-full h-[500px]">
-      <LineChart
-        dataset={flattenedData}
-        xAxis={[
-          {
-            scaleType: "point",
-            dataKey: xAxisKey,
-            label: chart.config.xAxisLabel || undefined,
-            valueFormatter: (value: any) => String(value),
-            labelStyle: {
-              fill: isDark ? '#e5e7eb' : '#374151',
-            },
-            tickLabelStyle: {
-              fill: isDark ? '#9ca3af' : '#6b7280',
-            },
-          },
-        ]}
-        yAxis={[
-          {
-            label: chart.config.yAxisLabel || undefined,
-            labelStyle: {
-              fill: isDark ? '#e5e7eb' : '#374151',
-            },
-            tickLabelStyle: {
-              fill: isDark ? '#9ca3af' : '#6b7280',
-            },
-          },
-        ]}
-        series={series.map((s) => ({
-          dataKey: s.dataKey,
-          label: s.label,
-          color: s.color,
-          showMark: true,
-          curve: "linear",
-        }))}
-        margin={{ top: 20, right: 30, bottom: 80, left: 60 }}
-        sx={{
-          '& .MuiChartsAxis-line': {
-            stroke: isDark ? '#4b5563' : '#d1d5db',
-          },
-          '& .MuiChartsAxis-tick': {
-            stroke: isDark ? '#4b5563' : '#d1d5db',
-          },
-          '& .MuiChartsGrid-line': {
-            stroke: isDark ? '#374151' : '#e5e7eb',
-          },
-          '& .MuiChartsLegend-root text': {
-            fill: isDark ? '#e5e7eb' : '#374151',
-          },
-        }}
-      />
-    </div>
+    <LineChart
+      dataset={data}
+      xAxis={[{ scaleType: "point", dataKey: "label", label: chart.config.xAxisLabel || undefined, valueFormatter: (v: unknown) => String(v) }]}
+      yAxis={[{ label: chart.config.yAxisLabel || undefined, tickMinStep: 1, width: 48 }]}
+      series={series}
+      height={360}
+      grid={{ horizontal: true }}
+      hideLegend={series.length < 2}
+      margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
+      sx={{
+        ...CHART_SX,
+        "& .MuiLineElement-root": { strokeWidth: 2 },
+        "& .MuiMarkElement-root": { strokeWidth: 2, fill: "rgb(var(--sheet))" },
+      }}
+    />
   );
 }
