@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanDatasetName, relatedPapers, shortAuthors, terms, toPaperRecord, yearOf } from "./papers";
+import { cleanDatasetName, distinctPaperCount, relatedPapers, shortAuthors, terms, toPaperRecord, yearOf } from "./papers";
 
 const raw = {
   paper_id: "1711.07399v3",
@@ -36,6 +36,7 @@ describe("cleanDatasetName", () => {
   it("trims the path extraction sometimes records", () => {
     expect(cleanDatasetName("/datasets/NYU")).toBe("NYU");
     expect(cleanDatasetName("/dataset/name/DHG-14/28")).toBe("DHG-14/28");
+    expect(cleanDatasetName("/DHG-14/28")).toBe("DHG-14/28");
   });
 
   it("drops a sentence describing the dataset", () => {
@@ -93,5 +94,15 @@ describe("relatedPapers", () => {
 
   it("finds nothing when no keyword appears", () => {
     expect(relatedPapers({ title: "S", abstract: "", keywords: ["quantum annealing"] }, papers)).toEqual([]);
+  });
+});
+
+describe("distinctPaperCount", () => {
+  it("counts a paper found under two sub-topics once", () => {
+    expect(distinctPaperCount([{ paper_id: "a" }, { paper_id: "b" }, { paper_id: "a" }])).toBe(2);
+  });
+
+  it("falls back when there is nothing to count", () => {
+    expect(distinctPaperCount(undefined, 7)).toBe(7);
   });
 });

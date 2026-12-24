@@ -45,7 +45,10 @@ export function humanize(id: string): string {
  * describing the dataset; paths are trimmed and sentences dropped (null).
  */
 export function cleanDatasetName(name: string): string | null {
-  const trimmed = name.trim().replace(/^\/(?:datasets?|paper)(?:\/(?:name|description))?\//i, "");
+  const trimmed = name
+    .trim()
+    .replace(/^\/(?:datasets?|paper)(?:\/(?:name|description))?\//i, "")
+    .replace(/^\//, "");
   if (!trimmed || trimmed.length > 60) return null;
   return trimmed;
 }
@@ -73,6 +76,15 @@ export function terms(list: unknown, clean: (label: string) => string | null = (
     out.push({ id, label: shown });
   }
   return out;
+}
+
+/**
+ * How many different papers a run read. A paper found under two sub-topics is
+ * processed, and counted by the backend, twice.
+ */
+export function distinctPaperCount(processed: unknown[] | undefined, fallback = 0): number {
+  const ids = new Set((processed ?? []).map((p: any) => p?.paper_id ?? p?.title).filter(Boolean));
+  return ids.size || fallback;
 }
 
 export function yearOf(published: string | undefined | null): number | null {
