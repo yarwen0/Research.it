@@ -29,7 +29,7 @@ export interface ResearchResponse {
   speedMode: 'fast' | 'medium' | 'slow';
 }
 
-const STORAGE_KEY = 'research_responses';
+export const STORAGE_KEY = 'research_responses';
 const MAX_RESPONSES = 50; // Limit stored responses
 
 /** Fired on this window whenever the stored runs change. */
