@@ -61,8 +61,8 @@ function palette() {
 
 /**
  * The run's citation graph: the papers it read, the works they cite, and
- * (optionally) their authors. A work cited by more than one paper read is the
- * signal worth seeing, so it is drawn in the margin's red.
+ * (optionally) their authors. A work several papers read all cite is the
+ * signal worth seeing, so it is drawn in ochre, larger than the rest.
  */
 export default function CitationGraph({
   data,
@@ -194,9 +194,9 @@ export default function CitationGraph({
       labelRenderedSizeThreshold: 10,
       labelDensity: 0.07,
       labelGridCellSize: 280,
-      // Each label sits on a backing so it reads over nodes and edges, turns
-      // to the node's left near the right edge, and ends in an ellipsis
-      // rather than a cut-off word when neither side has room.
+      // Each label is haloed so it reads over nodes and edges, turns to the
+      // node's left near the right edge, and ends in an ellipsis rather than a
+      // cut-off word when neither side has room.
       defaultDrawNodeLabel: (context, d, settings) => {
         if (typeof d.label !== "string" || !d.label) return;
         const c = colors.current!;
@@ -226,10 +226,12 @@ export default function CitationGraph({
         );
         if (collides && !d.forceLabel) return;
         drawn.push(box);
-        context.fillStyle = c.labelBg;
-        context.beginPath();
-        context.roundRect(...box, 3);
-        context.fill();
+        // A halo around the letters, as on a map: the text reads over nodes
+        // and edges without a box hiding the nodes behind it.
+        context.lineJoin = "round";
+        context.lineWidth = 3;
+        context.strokeStyle = c.labelBg;
+        context.strokeText(text, left + pad, d.y + size / 3);
         context.fillStyle = c.label;
         context.fillText(text, left + pad, d.y + size / 3);
       },
@@ -468,14 +470,11 @@ export default function CitationGraph({
         >
           <div className="flex items-start justify-between gap-2 border-b border-rule px-4 py-3">
             <div className="min-w-0">
-              <p className="label text-margin-ink">{kindLabel(info.kind, sharedAt)}</p>
-              <h3 className="mt-1 font-semibold leading-snug">{info.title}</h3>
-              {info.kind !== "author" && (
-                <p className="mt-1 text-sm text-ink-3">
-                  {shortAuthors(info.authors)}
-                  {info.year ? ` · ${info.year}` : ""}
-                </p>
-              )}
+              <h3 className="font-semibold leading-snug">{info.title}</h3>
+              <p className="mt-1 text-sm text-ink-3">
+                {info.kind !== "author" && `${shortAuthors(info.authors)}${info.year ? ` · ${info.year}` : ""} · `}
+                {kindLabel(info.kind, sharedAt)}
+              </p>
             </div>
             <button type="button" onClick={clearSelection} aria-label="Close" className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-ink-3 hover:bg-sheet-2 hover:text-ink">
               <X className="h-4 w-4" aria-hidden />
