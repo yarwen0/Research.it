@@ -1,0 +1,177 @@
+"use client";
+
+import { ArrowRight, Github } from "lucide-react";
+import { useState } from "react";
+import { Entry, Notebook } from "@/components/notebook/notebook";
+import { buttonClasses } from "@/components/ui/button";
+import { ApiStatusLine } from "../shell/api-status-line";
+import { STAGES } from "@/lib/run-progress";
+import { RUN_SIZES, SPEED_MODES, type SpeedMode } from "@/lib/run-sizes";
+import { cn } from "@/lib/utils";
+
+const EXAMPLES = [
+  "hand pose estimation from depth images",
+  "diffusion models for pose transfer",
+  "contrastive learning for medical image segmentation",
+];
+
+/**
+ * A new notebook entry: the topic, the run size, and the button that starts
+ * it, with how a run works set out on the facing page.
+ */
+export function NewRun({
+  onStart,
+  initialPrompt = "",
+  initialSize = "fast",
+  children,
+}: {
+  onStart: (prompt: string, size: SpeedMode) => void;
+  initialPrompt?: string;
+  initialSize?: SpeedMode;
+  /** Shown above the form, e.g. why the last run failed. */
+  children?: React.ReactNode;
+}) {
+  const [prompt, setPrompt] = useState(initialPrompt);
+  const [size, setSize] = useState<SpeedMode>(initialSize);
+  const ready = prompt.trim().length > 0;
+
+  const submit = () => {
+    if (ready) onStart(prompt.trim(), size);
+  };
+
+  return (
+    <div className="mx-auto w-full max-w-[88rem] px-4 pb-16 pt-10 sm:px-6 lg:px-10 lg:pt-16">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:gap-16">
+        <div className="min-w-0">
+          <h1 className="condensed max-w-[18ch] text-4xl font-bold leading-[1.05] tracking-[-0.015em] sm:text-5xl lg:text-[3.5rem]">
+            Find the open problems in a field.
+          </h1>
+          <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-ink-2">
+            Give Research.it a topic. It reads the papers on arXiv, records what each one did, and finds the gaps
+            between them: methods not yet tried on a dataset, limitations several papers share, future work nobody
+            has done.
+          </p>
+
+          {children}
+
+          <form
+            className="mt-10"
+            onSubmit={(e) => {
+              e.preventDefault();
+              submit();
+            }}
+          >
+            <Notebook>
+              <Entry note={<label htmlFor="topic">Topic</label>} className="pb-6">
+                <textarea
+                  id="topic"
+                  value={prompt}
+                  onChange={(e) => setPrompt(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      submit();
+                    }
+                  }}
+                  rows={2}
+                  maxLength={500}
+                  placeholder="e.g. hand pose estimation from depth images"
+                  className="block w-full resize-none rounded-lg border border-rule-strong/70 bg-sheet px-4 py-3 text-xl leading-7 shadow-sheet placeholder:text-ink-3/80 focus:border-pen focus:outline-none focus:ring-2 focus:ring-pen/20"
+                />
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+                  <span className="text-ink-3">Try</span>
+                  {EXAMPLES.map((example) => (
+                    <button
+                      key={example}
+                      type="button"
+                      onClick={() => setPrompt(example)}
+                      className="rounded-full border border-rule-strong/60 px-3 py-1 text-left text-ink-2 transition-colors hover:border-pen hover:text-pen"
+                    >
+                      {example}
+                    </button>
+                  ))}
+                </div>
+              </Entry>
+
+              <Entry note={<span id="size-label">Size</span>} className="pb-6">
+                <div role="radiogroup" aria-labelledby="size-label" className="grid gap-2 sm:grid-cols-3">
+                  {SPEED_MODES.map((mode) => {
+                    const option = RUN_SIZES[mode];
+                    const checked = size === mode;
+                    return (
+                      <label
+                        key={mode}
+                        className={cn(
+                          "relative cursor-pointer rounded-lg border px-4 py-3 transition-colors",
+                          "has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-pen",
+                          checked
+                            ? "border-ink bg-sheet shadow-sheet"
+                            : "border-rule-strong/50 hover:border-rule-strong hover:bg-sheet/50",
+                        )}
+                      >
+                        <input
+                          type="radio"
+                          name="size"
+                          value={mode}
+                          checked={checked}
+                          onChange={() => setSize(mode)}
+                          className="sr-only"
+                        />
+                        <span className="block font-semibold">{option.label}</span>
+                        <span className="mt-0.5 block text-sm tabular-nums text-ink-3">
+                          Up to {option.num_topics * option.papers_per_topic} papers · {option.estimate}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </Entry>
+
+              <Entry note="">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <button type="submit" disabled={!ready} className={buttonClasses({ size: "lg" })}>
+                    Start run
+                    <ArrowRight aria-hidden />
+                  </button>
+                  <ApiStatusLine className="text-ink-3" />
+                </div>
+              </Entry>
+            </Notebook>
+          </form>
+        </div>
+
+        <aside aria-labelledby="how-it-works" className="lg:pt-2">
+          <div className="rounded-lg border border-rule bg-sheet p-6 shadow-sheet">
+            <h2 id="how-it-works" className="text-lg font-semibold">
+              What a run does
+            </h2>
+            <Notebook as="ol" className="mt-5 [--mw:1.25rem] [--mg:1.25rem]">
+              {STAGES.map((stage, i) => (
+                <Entry as="li" key={stage.id} note={i + 1} className="pb-4 last:pb-0">
+                  <h3 className="font-semibold leading-6">{stage.title}</h3>
+                  <p className="mt-0.5 text-sm leading-relaxed text-ink-3">{stage.summary}</p>
+                </Entry>
+              ))}
+            </Notebook>
+            <p className="mt-6 border-t border-rule pt-4 text-sm leading-relaxed text-ink-3">
+              Then ask the papers questions with cited answers, or draft a literature review in LaTeX. Runs are kept in
+              this browser only.
+            </p>
+          </div>
+          <p className="mt-4 flex items-center gap-1.5 px-1 text-xs text-ink-3">
+            Built at Hatchathon 2025 ·
+            <a
+              href="https://github.com/yarwen0/Research.it"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-pen hover:underline"
+            >
+              <Github className="h-3 w-3" aria-hidden />
+              Source
+            </a>
+          </p>
+        </aside>
+      </div>
+    </div>
+  );
+}
