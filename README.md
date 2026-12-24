@@ -96,7 +96,7 @@ Each subproject has its own README with details:
 |-----------|------------------------------------------------------------------------------------|
 | Backend   | Python 3.10+, FastAPI, Uvicorn, Pydantic, arXiv, PyMuPDF, scikit-learn, PyLaTeX     |
 | Data      | Postgres + pgvector / SQLite, SQLAlchemy 2, Alembic                                 |
-| Frontend  | Next.js 16, React 19, TypeScript, Tailwind CSS, shadcn/ui, MUI X Charts, Cytoscape  |
+| Frontend  | Next.js 16, React 19, TypeScript, Tailwind CSS, Radix, MUI X Charts, Sigma (WebGL)  |
 | AI        | Gemini · Vertex AI · NVIDIA · OpenRouter · Ollama (local) — chat + embeddings       |
 | Agents    | LangGraph multi-agent assistant, ReAct tool use, hybrid RAG (BM25 + pgvector)       |
 | Observability | structlog (JSON logs), correlation ids, OpenTelemetry, per-call LLM metering     |
