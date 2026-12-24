@@ -9,7 +9,7 @@ import { cssColor, useIsDark } from "@/lib/hooks";
  * concrete values because the chart writes them into SVG attributes.
  */
 export const CHART_SX = {
-  "& text": { fontFamily: "inherit !important" },
+  "& text, & .MuiChartsLegend-root, & .MuiChartsLegend-root *": { fontFamily: "inherit !important" },
   "& .MuiChartsAxis-line, & .MuiChartsAxis-tick": { stroke: "rgb(var(--rule-strong)) !important" },
   "& .MuiChartsAxis-tickLabel": { fill: "rgb(var(--ink-3)) !important" },
   "& .MuiChartsAxis-label": { fill: "rgb(var(--ink-2)) !important", fontSize: "12px !important", fontWeight: 600 },
