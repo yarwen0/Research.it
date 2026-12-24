@@ -28,9 +28,17 @@ export function useIsDark(): boolean | null {
   );
 }
 
-/** The current value of one of the notebook's RGB colour variables, as `rgb(...)`. */
+/**
+ * The current value of one of the notebook's RGB colour variables, in the
+ * comma syntax canvas and chart libraries parse: `rgb(r, g, b)` or
+ * `rgba(r, g, b, a)`.
+ */
 export function cssColor(name: string, alpha = 1): string {
   if (typeof window === "undefined") return "transparent";
-  const channels = getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
-  return alpha === 1 ? `rgb(${channels})` : `rgb(${channels} / ${alpha})`;
+  const channels = getComputedStyle(document.documentElement)
+    .getPropertyValue(`--${name}`)
+    .trim()
+    .split(/\s+/)
+    .join(", ");
+  return alpha === 1 ? `rgb(${channels})` : `rgba(${channels}, ${alpha})`;
 }
