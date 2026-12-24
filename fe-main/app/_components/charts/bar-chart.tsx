@@ -1,7 +1,7 @@
 "use client";
 
 import { BarChart } from "@mui/x-charts/BarChart";
-import { CHART_SX, flatten, seriesKey, useSeriesColors } from "./theme";
+import { CHART_SX, fillYears, flatten, seriesKey, useSeriesColors } from "./theme";
 
 interface ChartSeries {
   dataKey?: string;
@@ -31,7 +31,8 @@ export interface BarChartData {
 export default function BarChartVisualization({ chart }: { chart: BarChartData }) {
   const colors = useSeriesColors();
   const horizontal = chart.config.layout === "vertical";
-  const data = flatten(chart.dataPoints)
+  const keys = (chart.series?.length ? chart.series : [{ label: "Count" }]).map(seriesKey);
+  const data = fillYears(flatten(chart.dataPoints), keys)
     .filter((d) => d.label !== undefined && d.label !== null)
     .map((d) => ({ ...d, label: String(d.label).length > 48 ? `${String(d.label).slice(0, 47)}…` : String(d.label) }));
 

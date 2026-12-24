@@ -45,3 +45,26 @@ export function seriesKey(series: { dataKey?: string; valueKey?: string }): stri
   const key = series.dataKey || series.valueKey || "value";
   return key.includes(".") ? key.split(".").pop()! : key;
 }
+
+/** The year a data point stands for, when its label is one. */
+export function yearOf(point: { label?: unknown; year?: unknown }): number | null {
+  const value = typeof point.year === "number" ? point.year : Number(point.label);
+  return Number.isInteger(value) && value > 1900 && value < 2200 ? value : null;
+}
+
+/**
+ * Points keyed by year, with the missing years filled in at zero, so a gap in
+ * time reads as a gap instead of two years drawn side by side.
+ */
+export function fillYears(points: any[], keys: string[]): any[] {
+  const years = points.map(yearOf);
+  if (points.length < 2 || years.some((y) => y === null)) return points;
+  const byYear = new Map(points.map((p, i) => [years[i]!, p]));
+  const first = Math.min(...(years as number[]));
+  const last = Math.max(...(years as number[]));
+  const out = [];
+  for (let y = first; y <= last; y++) {
+    out.push(byYear.get(y) ?? { label: String(y), year: y, ...Object.fromEntries(keys.map((k) => [k, 0])) });
+  }
+  return out;
+}

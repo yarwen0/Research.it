@@ -61,7 +61,7 @@ export default function SankeyChartVisualization({ chart }: SankeyChartVisualiza
       sankey: {
         node: {
           colors: series,
-          nodePadding: 14,
+          nodePadding: 18,
           width: 8,
           label: {
             fontName: getComputedStyle(document.body).fontFamily,
@@ -83,15 +83,13 @@ export default function SankeyChartVisualization({ chart }: SankeyChartVisualiza
     return <p className="py-16 text-center text-sm text-ink-3">No data for this chart.</p>;
   }
 
+  // Tall enough that each node keeps room for its label.
+  const nodes = new Set(chart.dataPoints.flatMap((p) => [p.from, p.to])).size;
+  const height = Math.min(1600, Math.max(480, nodes * 26));
+
   return (
-    <div className="w-full h-[600px]">
-      <Chart
-        chartType="Sankey"
-        width="100%"
-        height="600px"
-        data={data}
-        options={options}
-      />
+    <div className="w-full" style={{ height }}>
+      <Chart chartType="Sankey" width="100%" height={`${height}px`} data={data} options={options} />
     </div>
   );
 }
