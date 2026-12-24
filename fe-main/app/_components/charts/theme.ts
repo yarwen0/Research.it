@@ -53,10 +53,11 @@ export function yearOf(point: { label?: unknown; year?: unknown }): number | nul
 }
 
 /**
- * Points keyed by year, with the missing years filled in at zero, so a gap in
- * time reads as a gap instead of two years drawn side by side.
+ * Points keyed by year, with the missing years filled in, so a gap in time
+ * reads as a gap instead of two years drawn side by side. Counts fill with
+ * zero; a series that simply has no value for a year fills with null.
  */
-export function fillYears(points: any[], keys: string[]): any[] {
+export function fillYears(points: any[], keys: string[], fill: number | null = 0): any[] {
   const years = points.map(yearOf);
   if (points.length < 2 || years.some((y) => y === null)) return points;
   const byYear = new Map(points.map((p, i) => [years[i]!, p]));
@@ -64,7 +65,7 @@ export function fillYears(points: any[], keys: string[]): any[] {
   const last = Math.max(...(years as number[]));
   const out = [];
   for (let y = first; y <= last; y++) {
-    out.push(byYear.get(y) ?? { label: String(y), year: y, ...Object.fromEntries(keys.map((k) => [k, 0])) });
+    out.push(byYear.get(y) ?? { label: String(y), year: y, ...Object.fromEntries(keys.map((k) => [k, fill])) });
   }
   return out;
 }

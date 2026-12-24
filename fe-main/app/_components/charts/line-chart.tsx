@@ -1,7 +1,7 @@
 "use client";
 
 import { LineChart } from "@mui/x-charts/LineChart";
-import { CHART_SX, flatten, seriesKey, useSeriesColors, yearOf } from "./theme";
+import { CHART_SX, fillYears, flatten, seriesKey, useSeriesColors, yearOf } from "./theme";
 
 interface ChartSeries {
   dataKey?: string;
@@ -26,7 +26,10 @@ export default function LineChartVisualization({ chart }: { chart: LineChartData
   const data = flatten(chart.dataPoints);
   // Years go on a linear axis, so 2013 to 2015 spans two years, not one step.
   const byYear = data.length > 1 && data.every((d) => yearOf(d) !== null);
-  const points = byYear ? data.map((d) => ({ ...d, year: yearOf(d) })) : data;
+  // A year the backend sent no value for is unknown, not zero, so the line
+  // breaks there instead of bridging it.
+  const keys = (chart.series?.length ? chart.series : [{ label: "Value" }]).map(seriesKey);
+  const points = byYear ? fillYears(data, keys, null).map((d) => ({ ...d, year: yearOf(d) })) : data;
   if (data.length === 0 || colors.length === 0) {
     return <p className="py-16 text-center text-sm text-ink-3">No data for this chart.</p>;
   }
