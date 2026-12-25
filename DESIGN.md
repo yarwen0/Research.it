@@ -348,7 +348,7 @@ Eight inks a notebook collects, used in this order: **Series Blue** (series-1), 
 - **Margin note** (600, 0.75rem, 1.5rem line, 0.06em, uppercase, wdth 72, tabular figures, right-aligned, Margin-Note Red): G1, Q1, 0:42, 2026, stage numbers, and the field names on the new-run form.
 - **Mono** (JetBrains Mono, 13.5px, 21px line): the LaTeX editor and compile errors. Nowhere else.
 
-Charts and the citation graph use the interface face too: axis labels, chart legends and node labels all inherit Archivo.
+Charts and the citation graph use the interface face too: axis labels, chart keys and node labels all inherit Archivo. Axis titles are set as field labels (11px, 600, uppercase, 0.08em, wdth 72, Faded Pencil); the value axis drops its line and ticks and reads off the ruled grid. A chart with two or more series carries a key above it: each series name beside a 20px by 3px stroke of its ink, in place of the library's coloured squares.
 
 ### Named Rules
 **The Two Widths Rule.** Condensed is for what the notebook printed (field labels, margin notes, counts in tabs, the wordmark) and for headlines. Reading text is always normal width. A label is never set at normal width, and a sentence is never set condensed.
@@ -366,7 +366,7 @@ Charts and the citation graph use the interface face too: axis labels, chart leg
 **Rhythm.** Spacing follows Tailwind's 4px steps. Entries are spaced by bottom padding (16px to 32px). Lists are divided by 1px rules, not by gaps between cards. Breakpoints are Tailwind's defaults: 640, 768, 1024 and 1280px.
 
 ### Named Rules
-**The Margin Rule.** A column that is a sequence hangs on the margin: a 4.75rem note column, a 1.5rem gap with a 1px red rule centred in it (Margin Red at 75%), then the content. Each note is right-aligned and is the thing that orders its entry: a stage number, G1, Q1, a time since the start, a year, a field name. Under 640px the margin narrows to 2.75rem with a 1rem gap. The compact facing column on the home page uses 1.25rem for both. Content that is not a sequence, such as the gap detail or a chart, gets no rule.
+**The Margin Rule.** A column that is a sequence hangs on the margin: a 4.75rem note column, a 1.5rem gap with a 1px red rule centred in it (Margin Red at 75%), then the content. Each note is right-aligned and is the thing that orders its entry: a stage number, G1, Q1, a time since the start, a year, a field name. Under 640px the margin narrows to 2.75rem with a 1rem gap; both widths are the root variables `--mw` and `--mg`, so the whole page shares one margin. The compact facing column on the home page uses 1.25rem for both. A page is one entry: its title hangs on the rule with the entry's stamp in the margin (No. 3 and the date on the new-run form, No. 2 with its date and year on a run, the elapsed clock on a live run), and the run's tabs sit on the same rule. Text with no note of its own (a tab's intro, a toolbar, a chart panel, the Ask field) starts at the rule's right with `.notebook-indent`, so nothing but notes ever sits in the margin. Content that is not a sequence, such as the gap detail or a chart, gets no rule; the citation graph alone spans the margin, like a figure pasted across the page.
 
 **The Graph-Paper Rule.** The graph-paper grid (major lines every 100px, minor every 20px) appears only under the citation graph and its loading, empty and error states. It is never a page texture.
 
