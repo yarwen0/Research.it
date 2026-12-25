@@ -23,6 +23,15 @@ function useElapsed(start: number | null, running: boolean): number {
   return start ? Math.max(0, now - start) : 0;
 }
 
+/** Elapsed time as a clock, for the margin: 0:09, 12:40, 1:02:05. */
+function formatClock(ms: number): string {
+  const total = Math.floor(ms / 1000);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const sec = String(total % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
+}
+
 /** The line under a stage's title: what it has done so far. */
 function stageDetail(id: StageId, p: RunProgress): string | null {
   switch (id) {
@@ -67,32 +76,36 @@ export function RunProgressView({
 
   return (
     <div className="mx-auto w-full max-w-[88rem] px-4 pb-20 pt-8 sm:px-6 lg:px-10 lg:pt-10">
-      <header>
-        <p className="flex items-center gap-2 text-sm font-medium text-ink-2" role="status">
-          {running ? (
-            <>
-              <span className="relative flex h-2.5 w-2.5" aria-hidden>
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pen/40" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-pen" />
-              </span>
-              Research in progress
-            </>
-          ) : progress.fatal ? (
-            "Research stopped"
-          ) : (
-            "Research complete"
-          )}
-          <span className="tabular-nums text-ink-3">· {formatDuration(elapsed)}</span>
-        </p>
-        <h1 className="condensed mt-2 max-w-4xl text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">{prompt}</h1>
-        <p className="mt-2 text-sm text-ink-3">
-          {size.label} run · {size.num_topics} sub-topics × {size.papers_per_topic} papers · usually {size.estimate}.
-          Keep this tab open until it finishes.
-        </p>
-      </header>
+      <Notebook>
+        <Entry note={formatClock(elapsed)} noteClassName="pt-0.5">
+          <header>
+            <p className="flex items-center gap-2 text-sm font-medium text-ink-2" role="status">
+              {running ? (
+                <>
+                  <span className="relative flex h-2.5 w-2.5" aria-hidden>
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pen/40" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-pen" />
+                  </span>
+                  Research in progress
+                </>
+              ) : progress.fatal ? (
+                "Research stopped"
+              ) : (
+                "Research complete"
+              )}
+              <span className="sr-only">, {formatDuration(elapsed)} so far</span>
+            </p>
+            <h1 className="condensed mt-2 max-w-4xl text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">{prompt}</h1>
+            <p className="mt-2 text-sm text-ink-3">
+              {size.label} run · {size.num_topics} sub-topics × {size.papers_per_topic} papers · usually {size.estimate}.
+              Keep this tab open until it finishes.
+            </p>
+          </header>
+        </Entry>
+      </Notebook>
 
       {waiting && (
-        <p className="ink-in mt-6 max-w-[62ch] rounded-md border border-warn/30 bg-warn-bg px-4 py-3 text-sm text-warn">
+        <p className="ink-in ml-[calc(var(--mw)+var(--mg))] mt-6 max-w-[62ch] rounded-md border border-warn/30 bg-warn-bg px-4 py-3 text-sm text-warn">
           {api === "awake"
             ? "Sending the request…"
             : "Waiting for the API. It sleeps when idle and takes about a minute to wake; the run starts as soon as it answers."}
@@ -137,7 +150,7 @@ export function RunProgressView({
           </Notebook>
 
           {progress.setbacks.length > 0 && (
-            <div className="mt-2 rounded-md border border-warn/30 bg-warn-bg px-4 py-3 text-sm text-warn">
+            <div className="ml-[calc(var(--mw)+var(--mg))] mt-2 rounded-md border border-warn/30 bg-warn-bg px-4 py-3 text-sm text-warn">
               <p className="font-semibold">
                 {progress.setbacks.length} problem{progress.setbacks.length === 1 ? "" : "s"} noted; the run carried on
               </p>
