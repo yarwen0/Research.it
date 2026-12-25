@@ -155,7 +155,7 @@ export function GapsTab({
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)]">
       <div>
-        <p className="mb-5 max-w-[60ch] text-sm leading-relaxed text-ink-2">
+        <p className="notebook-indent mb-5 max-w-[calc(60ch+var(--mw)+var(--mg))] text-sm leading-relaxed text-ink-2">
           The gap finder compared the records of {papers.length} paper{papers.length === 1 ? "" : "s"} for methods
           not yet tried on a dataset, datasets not yet used for a problem, limitations several papers share, and
           future work nobody has done. An LLM phrased each gap as a paper someone could write.

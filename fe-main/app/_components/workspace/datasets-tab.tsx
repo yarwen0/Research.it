@@ -47,7 +47,7 @@ export function DatasetsTab({
 
   if (rows.length === 0) {
     return (
-      <p className="max-w-[60ch] py-10 text-ink-2">
+      <p className="notebook-indent max-w-[calc(60ch+var(--mw)+var(--mg))] py-10 text-ink-2">
         No datasets were extracted from this run&apos;s papers. Surveys and theory papers often name none.
       </p>
     );
@@ -58,7 +58,7 @@ export function DatasetsTab({
   const top = rows.slice(0, 3).map((r) => `${r.name} (${r.count})`).join(", ");
 
   return (
-    <div className="max-w-5xl">
+    <div className="notebook-indent max-w-[calc(64rem+var(--mw)+var(--mg))]">
       <p className="mb-6 max-w-[68ch] text-ink-2">
         {rows.length} dataset{rows.length === 1 ? "" : "s"} across {uses} uses in the papers read. The most used:{" "}
         {top}. Names are merged only where extraction already did, so one dataset can appear under two names.

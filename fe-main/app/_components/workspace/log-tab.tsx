@@ -14,7 +14,7 @@ function since(start: number | undefined, at: number | undefined): string {
 /** Everything the run reported, timed from its start in the margin. */
 export function LogTab({ updates }: { updates: LoggedUpdate[] }) {
   if (updates.length === 0) {
-    return <p className="max-w-[60ch] py-10 text-ink-2">This run&apos;s log was not saved.</p>;
+    return <p className="notebook-indent py-10 text-ink-2">This run&apos;s log was not saved.</p>;
   }
   const start = updates.find((u) => u.timestamp)?.timestamp;
   return (

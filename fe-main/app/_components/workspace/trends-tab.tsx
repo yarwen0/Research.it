@@ -127,17 +127,17 @@ export default function TrendsTab({ trends, papers }: { trends: Record<string, a
       const ib = ORDER.indexOf(b.id);
       return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
     });
-  }, [trends, papers.length]);
+  }, [trends]);
 
   const [selected, setSelected] = useState<string | null>(null);
   const current = views.find((v) => v.id === selected) ?? views[0];
 
   if (!current) {
-    return <p className="max-w-[60ch] py-10 text-ink-2">No trend charts were made for this run.</p>;
+    return <p className="notebook-indent py-10 text-ink-2">No trend charts were made for this run.</p>;
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <div className="notebook-indent grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
       <nav aria-label="Charts" className="lg:sticky lg:top-6 lg:self-start">
         <label className="lg:hidden">
           <span className="sr-only">Chart</span>

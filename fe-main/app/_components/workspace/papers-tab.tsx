@@ -130,7 +130,7 @@ export function PapersTab({
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center gap-2">
+      <div className="notebook-indent mb-6 flex flex-wrap items-center gap-2">
         <label className="relative min-w-[14rem] flex-1 sm:max-w-sm">
           <span className="sr-only">Filter papers</span>
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3" aria-hidden />
@@ -169,7 +169,7 @@ export function PapersTab({
       </div>
 
       {shown.length === 0 ? (
-        <p className="py-10 text-center text-ink-3">No paper matches. Clear the filter to see all {papers.length}.</p>
+        <p className="notebook-indent py-10 text-ink-3">No paper matches. Clear the filter to see all {papers.length}.</p>
       ) : (
         <Notebook as="ol">
           {shown.map((paper) => {

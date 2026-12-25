@@ -166,7 +166,7 @@ export function AskTab({
 
   if (!projectId) {
     return (
-      <p className="max-w-[60ch] py-10 text-ink-2">
+      <p className="notebook-indent max-w-[calc(60ch+var(--mw)+var(--mg))] py-10 text-ink-2">
         This run was saved before its papers could be questioned, so there is nothing to ask. Runs started now can be.
       </p>
     );
@@ -187,13 +187,13 @@ export function AskTab({
   };
 
   return (
-    <div className="max-w-4xl">
+    <div className="max-w-[calc(56rem+var(--mw)+var(--mg))]">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           void ask(question);
         }}
-        className="rounded-lg border border-rule-strong/70 bg-sheet p-3 shadow-sheet focus-within:border-pen"
+        className="ml-[calc(var(--mw)+var(--mg))] rounded-lg border border-rule-strong/70 bg-sheet p-3 shadow-sheet focus-within:border-pen"
       >
         <label htmlFor="ask-question" className="sr-only">
           Question about the papers
@@ -227,7 +227,7 @@ export function AskTab({
       </form>
 
       {exchanges.length === 0 ? (
-        <div className="mt-6">
+        <div className="notebook-indent mt-6">
           <p className="label text-ink-3">Try</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {STARTERS.map((s) => (
