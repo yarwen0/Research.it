@@ -50,6 +50,17 @@
     --series-8: 160 82 45;
 
     --radius: 0.375rem;
+
+    /* The margin: its width, and the gap either side of the rule. */
+    --mw: 4.75rem;
+    --mg: 1.5rem;
+  }
+
+  @media (max-width: 639px) {
+    :root {
+      --mw: 2.75rem;
+      --mg: 1rem;
+    }
   }
 
   .dark {
@@ -159,8 +170,6 @@
    * number, time or stage name to the left of it, as in a lab notebook.
    */
   .notebook {
-    --mw: 4.75rem;
-    --mg: 1.5rem;
     position: relative;
   }
   .notebook::before {
@@ -190,11 +199,9 @@
     color: rgb(var(--margin-ink));
     overflow-wrap: anywhere;
   }
-  @media (max-width: 639px) {
-    .notebook {
-      --mw: 2.75rem;
-      --mg: 1rem;
-    }
+  /* Content that has no margin note still starts at the rule's right. */
+  .notebook-indent {
+    padding-left: calc(var(--mw) + var(--mg));
   }
 
   /* Graph paper, only ever under the citation graph. */
