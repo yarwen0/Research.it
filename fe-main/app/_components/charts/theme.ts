@@ -12,7 +12,17 @@ export const CHART_SX = {
   "& text, & .MuiChartsLegend-root, & .MuiChartsLegend-root *": { fontFamily: "inherit !important" },
   "& .MuiChartsAxis-line, & .MuiChartsAxis-tick": { stroke: "rgb(var(--rule-strong)) !important" },
   "& .MuiChartsAxis-tickLabel": { fill: "rgb(var(--ink-3)) !important" },
-  "& .MuiChartsAxis-label": { fill: "rgb(var(--ink-2)) !important", fontSize: "12px !important", fontWeight: 600 },
+  // Axis titles are set like the notebook's pre-printed field labels.
+  "& .MuiChartsAxis-label": {
+    fill: "rgb(var(--ink-3)) !important",
+    fontSize: "11px !important",
+    fontWeight: 600,
+    letterSpacing: "0.08em",
+    textTransform: "uppercase",
+    fontVariationSettings: '"wdth" 72',
+  },
+  // The value axis reads off the ruled grid lines, so it needs no line of its own.
+  "& .MuiChartsAxis-left .MuiChartsAxis-line, & .MuiChartsAxis-left .MuiChartsAxis-tick": { display: "none" },
   "& .MuiChartsGrid-line": { stroke: "rgb(var(--rule) / 0.8) !important" },
   "& .MuiChartsLegend-label, & .MuiChartsLegend-series text": { fill: "rgb(var(--ink-2)) !important", color: "rgb(var(--ink-2)) !important" },
   "& .MuiChartsAxisHighlight-root": { stroke: "rgb(var(--ink-3)) !important", strokeDasharray: "3 3" },

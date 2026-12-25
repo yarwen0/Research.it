@@ -1,6 +1,7 @@
 "use client";
 
 import { LineChart } from "@mui/x-charts/LineChart";
+import { SeriesKey } from "./series-key";
 import { CHART_SX, fillYears, flatten, seriesKey, useSeriesColors, yearOf } from "./theme";
 
 interface ChartSeries {
@@ -43,6 +44,8 @@ export default function LineChartVisualization({ chart }: { chart: LineChartData
   }));
 
   return (
+    <>
+    <SeriesKey items={series.map((s) => ({ label: s.label, color: s.color }))} />
     <LineChart
       dataset={points}
       xAxis={[
@@ -54,7 +57,7 @@ export default function LineChartVisualization({ chart }: { chart: LineChartData
       series={series}
       height={360}
       grid={{ horizontal: true }}
-      hideLegend={series.length < 2}
+      hideLegend
       margin={{ top: 16, right: 24, bottom: 8, left: 8 }}
       sx={{
         ...CHART_SX,
@@ -62,5 +65,6 @@ export default function LineChartVisualization({ chart }: { chart: LineChartData
         "& .MuiMarkElement-root": { strokeWidth: 2, fill: "rgb(var(--sheet))" },
       }}
     />
+    </>
   );
 }

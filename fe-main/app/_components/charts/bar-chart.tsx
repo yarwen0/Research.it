@@ -1,6 +1,7 @@
 "use client";
 
 import { BarChart } from "@mui/x-charts/BarChart";
+import { SeriesKey } from "./series-key";
 import { CHART_SX, fillYears, flatten, seriesKey, useSeriesColors } from "./theme";
 
 interface ChartSeries {
@@ -52,6 +53,8 @@ export default function BarChartVisualization({ chart }: { chart: BarChartData }
   const height = horizontal ? Math.max(260, data.length * 30 + 60) : 360;
 
   return (
+    <>
+    <SeriesKey items={series.map((s) => ({ label: s.label, color: s.color }))} />
     <BarChart
       dataset={data}
       layout={horizontal ? "horizontal" : "vertical"}
@@ -61,9 +64,10 @@ export default function BarChartVisualization({ chart }: { chart: BarChartData }
       height={height}
       borderRadius={4}
       grid={horizontal ? { vertical: true } : { horizontal: true }}
-      hideLegend={series.length < 2}
+      hideLegend
       margin={{ top: 16, right: 16, bottom: 8, left: 8 }}
       sx={CHART_SX}
     />
+    </>
   );
 }
