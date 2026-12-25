@@ -7,7 +7,23 @@ import { buttonClasses } from "@/components/ui/button";
 import { ApiStatusLine } from "../shell/api-status-line";
 import { STAGES } from "@/lib/run-progress";
 import { RUN_SIZES, SPEED_MODES, type SpeedMode } from "@/lib/run-sizes";
+import { useHydrated } from "@/lib/hooks";
+import { useStoredResponses } from "@/lib/use-stored-responses";
 import { cn } from "@/lib/utils";
+
+/** The next entry's number and today's date, hung in the margin. */
+function EntryStamp() {
+  const runs = useStoredResponses();
+  const hydrated = useHydrated();
+  return (
+    <>
+      <span className="block">No. {runs ? runs.length + 1 : "–"}</span>
+      <span className="block font-medium text-ink-3">
+        {hydrated ? new Date().toLocaleDateString(undefined, { day: "numeric", month: "short" }) : ""}
+      </span>
+    </>
+  );
+}
 
 const EXAMPLES = [
   "hand pose estimation from depth images",
@@ -50,26 +66,25 @@ export function NewRun({
   return (
     <div className="mx-auto w-full max-w-[88rem] px-4 pb-16 pt-6 sm:px-6 sm:pt-10 lg:px-10 lg:pt-16">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:gap-16">
-        <div className="min-w-0">
-          <h1 className="condensed max-w-[18ch] text-4xl font-bold leading-[1.05] tracking-[-0.015em] sm:text-5xl lg:text-[3.5rem]">
-            Find the open problems in a field.
-          </h1>
-          <p className="mt-4 max-w-[58ch] leading-relaxed text-ink-2 sm:mt-5 sm:text-lg">
-            Give Research.it a topic. It reads the papers on arXiv, records what each one did, and finds the gaps
-            between them: methods not yet tried on a dataset, limitations several papers share, future work nobody
-            has done.
-          </p>
-
-          {children}
+        <Notebook className="min-w-0">
+          <Entry note={<EntryStamp />} noteClassName="pt-2 sm:pt-3" className="pb-8 sm:pb-10">
+            <h1 className="condensed max-w-[18ch] text-4xl font-bold leading-[1.05] tracking-[-0.015em] sm:text-5xl lg:text-[3.5rem]">
+              Find the open problems in a field.
+            </h1>
+            <p className="mt-4 max-w-[58ch] leading-relaxed text-ink-2 sm:mt-5 sm:text-lg">
+              Give Research.it a topic. It reads the papers on arXiv, records what each one did, and finds the gaps
+              between them: methods not yet tried on a dataset, limitations several papers share, future work nobody
+              has done.
+            </p>
+            {children}
+          </Entry>
 
           <form
-            className="mt-8 sm:mt-10"
             onSubmit={(e) => {
               e.preventDefault();
               submit();
             }}
           >
-            <Notebook>
               <Entry note={<label htmlFor="topic">Topic</label>} className="pb-5 sm:pb-6">
                 <textarea
                   id="topic"
@@ -162,9 +177,8 @@ export function NewRun({
                   <ApiStatusLine className="text-ink-3" />
                 </div>
               </Entry>
-            </Notebook>
           </form>
-        </div>
+        </Notebook>
 
         <aside aria-labelledby="how-it-works" className="lg:pt-2">
           <div>
