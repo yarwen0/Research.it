@@ -5,11 +5,13 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { TabList, tabPanelProps, type TabItem } from "@/components/notebook/tabs";
+import { Entry, Notebook } from "@/components/notebook/notebook";
 import { Tag } from "@/components/notebook/tag";
 import { fetchGraph, type GraphData } from "@/lib/api";
 import { toPaperRecord, toSuggestion } from "@/lib/papers";
 import { formatDuration, type ResearchResponse } from "@/lib/response-store";
 import { sizeLabel } from "@/lib/run-sizes";
+import { useStoredResponses } from "@/lib/use-stored-responses";
 import CitationGraph from "../graph/citation-graph-lazy";
 import { AskTab, type Exchange } from "./ask-tab";
 import { DatasetsTab } from "./datasets-tab";
@@ -105,7 +107,13 @@ export function RunWorkspace({ run, justFinished = false }: { run: ResearchRespo
   ];
 
   const paperCount = papers.length || run.total_papers;
-  const date = new Date(run.timestamp).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  // The entry's number in this browser's notebook, oldest first, and its date.
+  const runs = useStoredResponses();
+  const position = runs?.findIndex((r) => r.id === run.id) ?? -1;
+  const entryNo = runs && position >= 0 ? runs.length - position : null;
+  const when = new Date(run.timestamp);
+  const shortDate = when.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  const year = when.getFullYear();
 
   return (
     <div className="mx-auto w-full max-w-[88rem] px-4 pb-20 pt-8 sm:px-6 lg:px-10 lg:pt-10">
@@ -117,37 +125,51 @@ export function RunWorkspace({ run, justFinished = false }: { run: ResearchRespo
         </p>
       )}
 
-      <header className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
-        <div className="min-w-0 max-w-4xl">
-          <h1 className="condensed text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">{run.prompt}</h1>
-          <p className="mt-2 text-sm text-ink-3">
-            {date} · {paperCount} paper{paperCount === 1 ? "" : "s"} read
-            {topics.length > 0 ? ` across ${topics.length} sub-topic${topics.length === 1 ? "" : "s"}` : ""} ·{" "}
-            {sizeLabel(run.speedMode)} run
-            {run.duration ? ` · took ${formatDuration(run.duration)}` : ""}
-          </p>
-          {topics.length > 0 && (
-            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Sub-topics searched">
-              {topics.map((t) => (
-                <li key={t}>
-                  <Tag>{t}</Tag>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        {run.project_id && (
-          <Link
-            href={`/graph/${run.project_id}`}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-pen hover:underline"
-          >
-            <Maximize2 className="h-3.5 w-3.5" aria-hidden />
-            Citation graph, full screen
-          </Link>
-        )}
-      </header>
-
-      <TabList id="run" label="Run results" tabs={items} value={tab} onChange={setTab} className="mt-8" />
+      <Notebook>
+        <Entry
+          note={
+            <>
+              <span className="block">{entryNo ? `No. ${entryNo}` : ""}</span>
+              <span className="block font-medium text-ink-3">{shortDate}</span>
+              <span className="block font-medium text-ink-3">{year}</span>
+            </>
+          }
+          noteClassName="pt-1.5 sm:pt-2.5"
+        >
+          <header className="flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
+            <div className="min-w-0 max-w-4xl">
+              <h1 className="condensed text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">{run.prompt}</h1>
+              <p className="mt-2 text-sm text-ink-3">
+                {paperCount} paper{paperCount === 1 ? "" : "s"} read
+                {topics.length > 0 ? ` across ${topics.length} sub-topic${topics.length === 1 ? "" : "s"}` : ""} ·{" "}
+                {sizeLabel(run.speedMode)} run
+                {run.duration ? ` · took ${formatDuration(run.duration)}` : ""}
+              </p>
+              {topics.length > 0 && (
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Sub-topics searched">
+                  {topics.map((t) => (
+                    <li key={t}>
+                      <Tag>{t}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            {run.project_id && (
+              <Link
+                href={`/graph/${run.project_id}`}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-pen hover:underline"
+              >
+                <Maximize2 className="h-3.5 w-3.5" aria-hidden />
+                Citation graph, full screen
+              </Link>
+            )}
+          </header>
+        </Entry>
+        <Entry note="" className="pt-8">
+          <TabList id="run" label="Run results" tabs={items} value={tab} onChange={setTab} />
+        </Entry>
+      </Notebook>
 
       <div className="pt-8">
         {tab === "gaps" && (
