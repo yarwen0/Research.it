@@ -1,14 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Source_Serif_4, Special_Gothic } from "next/font/google";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-// Variable width as well as weight: the notebook's condensed field labels and
-// the normal-width reading text come from one family.
-const archivo = Archivo({
+// A plain grotesque for the interface and a book serif, at regular weight,
+// for page and section titles.
+const sans = Special_Gothic({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-sans",
+});
+
+const serif = Source_Serif_4({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-serif",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -45,8 +50,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#EDF3E4" },
-    { media: "(prefers-color-scheme: dark)", color: "#111A16" },
+    { media: "(prefers-color-scheme: light)", color: "#F8F8F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1516" },
   ],
 };
 
@@ -56,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
