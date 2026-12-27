@@ -46,7 +46,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
       header: ({ column }) => {
         return (
           <button
-            className="flex items-center gap-1.5 font-semibold hover:text-pen"
+            className="flex items-center gap-1.5 font-semibold hover:text-accent"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Title
@@ -66,7 +66,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
                 href={url.startsWith("http") ? url : `https://doi.org/${url}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-shrink-0 text-pen hover:opacity-80"
+                className="flex-shrink-0 text-accent hover:opacity-80"
                 onClick={(e) => e.stopPropagation()}
               >
                 <ExternalLink className="h-4 w-4" />
@@ -81,7 +81,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
       header: ({ column }) => {
         return (
           <button
-            className="flex items-center gap-1.5 font-semibold hover:text-pen"
+            className="flex items-center gap-1.5 font-semibold hover:text-accent"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Authors
@@ -116,7 +116,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
       header: ({ column }) => {
         return (
           <button
-            className="flex items-center gap-1.5 font-semibold hover:text-pen"
+            className="flex items-center gap-1.5 font-semibold hover:text-accent"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Year
@@ -171,9 +171,9 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
           />
 
           {/* Table */}
-          <div className="flex-1 overflow-auto rounded-lg border border-rule">
+          <div className="flex-1 overflow-auto rounded-lg border border-line">
             <table className="w-full text-sm">
-              <thead className="sticky top-0 z-10 bg-sheet-2">
+              <thead className="sticky top-0 z-10 bg-surface-2">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <tr key={headerGroup.id} className="border-b">
                     {headerGroup.headers.map((header) => (
@@ -192,7 +192,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
                   </tr>
                 ))}
               </thead>
-              <tbody className="divide-y divide-rule bg-sheet">
+              <tbody className="divide-y divide-line bg-canvas">
                 {table.getRowModel().rows.length === 0 ? (
                   <tr>
                     <td
@@ -206,7 +206,7 @@ export function BibliographyDialog({ bibliography }: BibliographyDialogProps) {
                   table.getRowModel().rows.map((row) => (
                     <tr
                       key={row.id}
-                      className="transition-colors hover:bg-sheet-2"
+                      className="transition-colors hover:bg-surface"
                     >
                       {row.getVisibleCells().map((cell) => (
                         <td key={cell.id} className="px-4 py-3">

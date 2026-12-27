@@ -7,7 +7,6 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { BibliographyDialog } from "../_components/bibliography-dialog";
 import { AppShell } from "../_components/shell/app-shell";
-import { Entry, Notebook } from "@/components/notebook/notebook";
 import { TabList, tabPanelProps } from "@/components/ui/tabs";
 import { buttonClasses } from "@/components/ui/button";
 import { compileLatex, submitCreateReview } from "@/lib/api";
@@ -172,10 +171,9 @@ function EditorPageContent() {
   return (
     <AppShell activeReviewId={currentReviewId}>
       {showEmpty ? (
-        <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-10">
-          <Notebook>
-            <Entry note="">
-              <h1 className="condensed text-3xl font-bold sm:text-4xl">Review editor</h1>
+        <div className="mx-auto max-w-3xl px-4 py-14 sm:px-8 lg:px-12 lg:py-20">
+          <div>
+              <h1 className="serif text-[2.25rem] leading-tight text-ink sm:text-[2.875rem]">Review editor</h1>
               <p className="mt-3 max-w-[60ch] leading-relaxed text-ink-2">
                 Reviews are drafted from a gap. Open a run, choose a gap, and pick “Draft a review from it”: Research.it
                 writes a cited literature review in LaTeX from the papers the run read, and it opens here to edit and
@@ -189,14 +187,13 @@ function EditorPageContent() {
                   Write LaTeX without a run
                 </button>
               </div>
-            </Entry>
-          </Notebook>
+          </div>
         </div>
       ) : (
         <div className="flex h-[calc(100dvh-3.5rem)] flex-col lg:h-dvh">
-          <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-rule px-4 py-4 sm:px-6 lg:px-8">
+          <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line px-4 py-4 sm:px-6 lg:px-8">
             <div className="min-w-0">
-              <h1 className="condensed truncate text-xl font-bold sm:text-2xl">{title}</h1>
+              <h1 className="serif truncate text-2xl text-ink">{title}</h1>
               <p className="mt-0.5 flex items-center gap-1.5 text-sm text-ink-3" role="status">
                 {isGenerating ? (
                   <>
@@ -229,7 +226,7 @@ function EditorPageContent() {
           </header>
 
           {(error || missing) && (
-            <div role="alert" className="mx-4 mt-4 flex items-start gap-3 rounded-lg border border-danger/40 bg-danger-bg px-4 py-3 text-danger sm:mx-6 lg:mx-8">
+            <div role="alert" className="mx-4 mt-4 flex items-start gap-3 rounded-lg border border-danger/30 bg-danger-bg px-4 py-3 text-danger sm:mx-6 lg:mx-8">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
               <p className="text-sm">{error ?? "This review is not in this browser. Reviews are saved where they were written."}</p>
             </div>
@@ -250,17 +247,18 @@ function EditorPageContent() {
           <div className="grid min-h-0 flex-1 lg:grid-cols-2">
             <div
               {...tabPanelProps("editor", "edit")}
-              className={cn("min-h-0 border-rule bg-sheet lg:block lg:border-r", pane === "edit" ? "block" : "hidden")}
+              className={cn("min-h-0 border-line bg-surface lg:block lg:border-r", pane === "edit" ? "block" : "hidden")}
             >
               {isGenerating && !latex ? (
                 <div className="p-6">
-                  <Notebook as="ol">
+                  <ol className="space-y-1.5">
                     {updates.slice(-12).map((u, i) => (
-                      <Entry as="li" key={i} note={i + 1} noteClassName="text-ink-3" className="ink-in py-0.5">
-                        <p className="text-sm text-ink-2">{u.message}</p>
-                      </Entry>
+                      <li key={i} className="fade-in grid grid-cols-[1.5rem_minmax(0,1fr)] gap-2 text-sm">
+                        <span className="tabular-nums text-ink-3">{i + 1}</span>
+                        <p className="text-ink-2">{u.message}</p>
+                      </li>
                     ))}
-                  </Notebook>
+                  </ol>
                 </div>
               ) : (
                 <LatexMonacoEditor value={latex} onChange={onEdit} />

@@ -14,7 +14,7 @@ export default function EditorByIdPage() {
   }, [id, router]);
 
   return (
-    <p className="grid min-h-dvh place-items-center bg-paper text-sm text-ink-3" role="status">
+    <p className="grid min-h-dvh place-items-center bg-canvas text-sm text-ink-3" role="status">
       Opening the review…
     </p>
   );
