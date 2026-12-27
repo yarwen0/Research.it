@@ -53,29 +53,6 @@
     --seq-6: 8 61 68;
 
     --radius: 0.5rem;
-
-    /* Retired names, kept until every component reads the new ones. */
-    --paper: var(--canvas);
-    --sheet: var(--surface);
-    --sheet-2: var(--surface-2);
-    --rule: var(--line);
-    --rule-strong: var(--line-strong);
-    --pen: var(--accent);
-    --margin: var(--line-strong);
-    --margin-ink: var(--ink-3);
-    --rail: var(--sidebar);
-    --rail-ink: var(--ink);
-    --rail-ink-2: var(--ink-3);
-    --rail-line: var(--line);
-    --mw: 4.75rem;
-    --mg: 1.5rem;
-  }
-
-  @media (max-width: 639px) {
-    :root {
-      --mw: 2.75rem;
-      --mg: 1rem;
-    }
   }
 
   .dark {
@@ -188,34 +165,6 @@
     color: rgb(var(--ink-3));
   }
 
-  /* Retired: the notebook's condensed width and margin. Removed with their last use. */
-  .condensed {
-    font-variation-settings: normal;
-  }
-  .notebook {
-    position: relative;
-  }
-  .notebook-row {
-    display: grid;
-    grid-template-columns: var(--mw) minmax(0, 1fr);
-    column-gap: var(--mg);
-  }
-  .notebook-note {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    font-size: 0.75rem;
-    line-height: 1.5rem;
-    font-weight: 500;
-    color: rgb(var(--ink-3));
-    overflow-wrap: anywhere;
-  }
-  .notebook-indent {
-    padding-left: calc(var(--mw) + var(--mg));
-  }
-  .graph-paper {
-    background-color: rgb(var(--canvas));
-  }
-
   /*
    * MUI chart tooltips render in a portal, outside each chart's own styles,
    * so they are themed here: the interface's card, type and inks.
@@ -241,8 +190,7 @@
   }
 
   /* Something new arriving: it fades up into place. */
-  .fade-in,
-  .ink-in {
+  .fade-in {
     animation: fade-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
@@ -259,8 +207,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in,
-  .ink-in {
+  .fade-in {
     animation: none;
   }
   *,

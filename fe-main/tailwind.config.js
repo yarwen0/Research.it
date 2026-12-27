@@ -49,19 +49,6 @@ module.exports = {
           6: token('seq-6'),
         },
 
-        // Retired names, kept until every component reads the new ones.
-        paper: token('paper'),
-        sheet: { DEFAULT: token('sheet'), 2: token('sheet-2') },
-        rule: { DEFAULT: token('rule'), strong: token('rule-strong') },
-        margin: { DEFAULT: token('margin'), ink: token('margin-ink') },
-        pen: token('pen'),
-        rail: {
-          DEFAULT: token('rail'),
-          ink: token('rail-ink'),
-          'ink-2': token('rail-ink-2'),
-          line: token('rail-line'),
-        },
-
         // The shadcn primitives' names, pointed at the same tokens.
         border: token('line'),
         input: token('line-strong'),
@@ -110,7 +97,6 @@ module.exports = {
       },
       boxShadow: {
         // A card resting on the page, and a panel floating over it.
-        sheet: '0 1px 2px rgb(var(--ink) / 0.05), 0 1px 3px rgb(var(--ink) / 0.04)',
         card: '0 1px 2px rgb(var(--ink) / 0.05), 0 1px 3px rgb(var(--ink) / 0.04)',
         float: '0 2px 6px rgb(var(--ink) / 0.06), 0 12px 32px -8px rgb(var(--ink) / 0.16)',
       },

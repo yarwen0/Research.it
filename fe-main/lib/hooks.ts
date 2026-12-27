@@ -19,7 +19,7 @@ function subscribeToTheme(onChange: () => void) {
   return () => observer.disconnect();
 }
 
-/** Whether the dark notebook is showing; null before hydration. */
+/** Whether the dark theme is showing; null before hydration. */
 export function useIsDark(): boolean | null {
   return useSyncExternalStore(
     subscribeToTheme,
@@ -29,7 +29,7 @@ export function useIsDark(): boolean | null {
 }
 
 /**
- * The current value of one of the notebook's RGB colour variables, in the
+ * The current value of one of the interface's RGB colour variables, in the
  * comma syntax canvas and chart libraries parse: `rgb(r, g, b)` or
  * `rgba(r, g, b, a)`.
  */
