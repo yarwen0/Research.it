@@ -50,7 +50,7 @@ export function TabList<T extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className={cn("flex items-end gap-1 overflow-x-auto border-b border-rule", className)}
+      className={cn("flex items-end gap-5 overflow-x-auto border-b border-line", className)}
     >
       {tabs.map((tab) => {
         const selected = tab.id === value;
@@ -70,16 +70,21 @@ export function TabList<T extends string>({
             onClick={() => onChange(tab.id)}
             onKeyDown={(e) => move(e, tab.id)}
             className={cn(
-              "relative -mb-px flex shrink-0 items-baseline gap-1.5 border-b-2 px-3 pb-2.5 pt-2 text-sm font-semibold transition-colors",
+              "relative -mb-px flex shrink-0 items-center gap-1.5 border-b-2 pb-3 pt-2 text-sm font-medium transition-colors",
               "focus-visible:outline-offset-[-2px] disabled:cursor-not-allowed disabled:opacity-40",
               selected
-                ? "border-ink text-ink"
-                : "border-transparent text-ink-3 hover:border-rule-strong hover:text-ink",
+                ? "border-accent text-ink"
+                : "border-transparent text-ink-3 hover:border-line-strong hover:text-ink",
             )}
           >
             {tab.label}
             {typeof tab.count === "number" && (
-              <span className={cn("condensed text-xs tabular-nums", selected ? "text-ink-2" : "text-ink-3")}>
+              <span
+                className={cn(
+                  "rounded-full px-1.5 py-px text-xs tabular-nums",
+                  selected ? "bg-accent-soft text-accent-ink" : "bg-surface-2 text-ink-3",
+                )}
+              >
                 {tab.count}
               </span>
             )}

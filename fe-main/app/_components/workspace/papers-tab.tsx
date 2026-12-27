@@ -3,7 +3,7 @@
 import { ChevronDown, ExternalLink, MessageSquareText, Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Entry, Notebook } from "@/components/notebook/notebook";
-import { Tag } from "@/components/notebook/tag";
+import { Tag } from "@/components/ui/tag";
 import { buttonClasses } from "@/components/ui/button";
 import { shortAuthors, type PaperRecord, type Term } from "@/lib/papers";
 import { cn } from "@/lib/utils";

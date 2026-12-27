@@ -4,7 +4,7 @@ import { FileEdit, MessageSquareText } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Entry, Notebook } from "@/components/notebook/notebook";
-import { Tag } from "@/components/notebook/tag";
+import { Tag } from "@/components/ui/tag";
 import { buttonClasses } from "@/components/ui/button";
 import { relatedPapers, shortAuthors, type PaperRecord, type Suggestion } from "@/lib/papers";
 import { cn } from "@/lib/utils";
@@ -47,7 +47,7 @@ function GapDetail({
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Keywords">
           {suggestion.keywords.map((k) => (
             <li key={k}>
-              <Tag tone="pen">{k}</Tag>
+              <Tag tone="accent">{k}</Tag>
             </li>
           ))}
         </ul>
