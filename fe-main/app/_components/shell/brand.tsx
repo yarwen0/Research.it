@@ -1,16 +1,32 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** The mark on its paper label, and the name, as on a notebook's cover. */
+/**
+ * The mark: a triangle of linked papers around a peak, the open problem the
+ * run is looking for. Drawn flat so it sits in the interface's own colours.
+ */
+export function BrandMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={cn("h-6 w-6 shrink-0", className)}>
+      <path d="M11.5 3.5 4 19.5h16L11.5 3.5Z" fill="rgb(var(--accent-soft))" stroke="rgb(var(--ink))" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="m7.6 17.2 3.3-4.6 2.2 2.6 1.4-1.4 2.6 3.4H7.6Z" fill="rgb(var(--accent))" />
+      <g fill="rgb(var(--canvas))" stroke="rgb(var(--ink))" strokeWidth="1.5">
+        <circle cx="11.5" cy="3.6" r="2.1" />
+        <circle cx="14.6" cy="10.1" r="1.7" />
+        <circle cx="4.2" cy="19.4" r="2.1" />
+        <circle cx="19.8" cy="19.4" r="2.1" />
+      </g>
+    </svg>
+  );
+}
+
+/** The mark and the name. */
 export function Brand({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("group flex items-center gap-2.5 rounded-md", className)}>
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[5px] bg-white shadow-sheet">
-        <Image src="/logo.png" alt="" width={51} height={32} className="h-8 w-auto max-w-none" priority />
-      </span>
-      <span className="condensed text-[1.0625rem] font-bold tracking-tight">
-        Research<span className="text-rail-ink-2 group-hover:text-rail-ink">.it</span>
+    <Link href="/" className={cn("group flex items-center gap-2 rounded-md", className)}>
+      <BrandMark />
+      <span className="text-[1.0625rem] font-semibold tracking-tight text-ink">
+        Research<span className="text-ink-3 transition-colors group-hover:text-accent">.it</span>
       </span>
     </Link>
   );

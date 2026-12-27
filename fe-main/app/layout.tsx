@@ -31,9 +31,6 @@ export const metadata: Metadata = {
     template: "%s · Research.it",
   },
   description,
-  icons: {
-    icon: "/logo.png",
-  },
   openGraph: {
     title: "Research.it",
     description,
