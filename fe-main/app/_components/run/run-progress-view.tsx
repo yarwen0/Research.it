@@ -107,7 +107,7 @@ export function RunProgressView({
         </p>
       )}
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
+      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
         <section aria-labelledby="stages-heading" className="rounded-xl border border-line bg-canvas p-6 shadow-card">
           <h2 id="stages-heading" className="sr-only">
             Stages

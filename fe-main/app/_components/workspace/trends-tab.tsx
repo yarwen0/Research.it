@@ -154,7 +154,7 @@ export default function TrendsTab({ trends, papers }: { trends: Record<string, a
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
       <nav aria-label="Charts" className="lg:sticky lg:top-6 lg:self-start">
         <label className="lg:hidden">
           <span className="sr-only">Chart</span>

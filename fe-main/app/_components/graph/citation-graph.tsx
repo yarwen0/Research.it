@@ -498,7 +498,7 @@ export default function CitationGraph({
   return (
     <div
       className={cn(
-        "grid overflow-hidden rounded-xl border border-line bg-canvas lg:grid-cols-[17rem_minmax(0,1fr)_20rem]",
+        "grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-xl border border-line bg-canvas lg:grid-cols-[17rem_minmax(0,1fr)_20rem]",
         className,
       )}
     >

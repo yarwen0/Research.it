@@ -159,7 +159,7 @@ export function GapsTab({
   const detailProps = { papers, savedFilepath, onOpenPaper, onAsk };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,27rem)_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,27rem)_minmax(0,1fr)]">
       <div>
         <p className="mb-4 text-sm leading-relaxed text-ink-3">
           The gap finder compared the records of {papers.length} paper{papers.length === 1 ? "" : "s"} for methods not
