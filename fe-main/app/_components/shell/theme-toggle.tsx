@@ -23,7 +23,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label={dark === null ? "Switch theme" : dark ? "Switch to the light theme" : "Switch to the dark theme"}
       className={cn(
-        "grid h-8 w-8 place-items-center rounded-md text-rail-ink-2 transition-colors hover:bg-rail-line hover:text-rail-ink",
+        "grid h-8 w-8 place-items-center rounded-md text-ink-3 transition-colors hover:bg-ink/[0.06] hover:text-ink",
         className,
       )}
     >
