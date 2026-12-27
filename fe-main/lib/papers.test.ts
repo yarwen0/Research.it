@@ -54,6 +54,15 @@ describe("toPaperRecord", () => {
     expect(paper.limitations[0].label).toBe("perspective distortion in 2D depth map");
   });
 
+  it("reads the problem as a sentence when normalization left an id", () => {
+    const id = { normalized: { problem: "monocular_depth_estimation" } };
+    expect(toPaperRecord(id).problem).toBe("monocular depth estimation");
+    expect(toPaperRecord({ ...id, extraction: { problem: "Estimating depth from one image" } }).problem).toBe(
+      "Estimating depth from one image",
+    );
+    expect(toPaperRecord(raw).problem).toBe("3D hand and human pose estimation from a single depth map");
+  });
+
   it("survives a paper with no record at all", () => {
     const paper = toPaperRecord({ title: "Bare" });
     expect(paper.methods).toEqual([]);
