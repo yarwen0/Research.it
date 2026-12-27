@@ -2,7 +2,6 @@
 
 import { AlertTriangle, ArrowUp, Info, Loader2 } from "lucide-react";
 import { Fragment, useRef, useState } from "react";
-import { Entry, Notebook } from "@/components/notebook/notebook";
 import { buttonClasses } from "@/components/ui/button";
 import { APIError, askPapers, type AnswerSource, type AskResponse } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -56,7 +55,7 @@ function AnswerText({ text, exchangeId }: { text: string; exchangeId: number }) 
                     <a
                       key={id}
                       href={`#q${exchangeId}-${id}`}
-                      className="mx-0.5 inline-flex h-[1.15rem] items-center rounded border border-pen/40 bg-pen/[0.07] px-1 align-[0.1em] text-[0.6875rem] font-semibold tabular-nums text-pen no-underline hover:bg-pen/15"
+                      className="mx-0.5 inline-flex h-[1.15rem] items-center rounded bg-accent-soft px-1 align-[0.1em] text-[0.6875rem] font-semibold tabular-nums text-accent-ink no-underline hover:bg-accent hover:text-on-accent"
                     >
                       {id}
                     </a>
@@ -72,10 +71,12 @@ function AnswerText({ text, exchangeId }: { text: string; exchangeId: number }) 
 
 function SourceItem({ source, exchangeId }: { source: AnswerSource; exchangeId: number }) {
   return (
-    <li id={`q${exchangeId}-${source.id}`} className="scroll-mt-24 rounded-md py-2 target:bg-pen/[0.07] target:px-2">
+    <li id={`q${exchangeId}-${source.id}`} className="scroll-mt-24 py-2.5 target:-mx-2 target:rounded-lg target:bg-accent-soft target:px-2">
       <p className="text-sm">
-        <span className="mr-2 font-semibold tabular-nums text-pen">{source.id}</span>
-        <span className="font-medium">{source.paper_title}</span>
+        <span className="mr-2 inline-flex h-[1.15rem] items-center rounded bg-accent-soft px-1 text-[0.6875rem] font-semibold tabular-nums text-accent-ink">
+          {source.id}
+        </span>
+        <span className="font-medium text-ink">{source.paper_title}</span>
         {source.section && <span className="text-ink-3"> · {source.section}</span>}
         {source.kind === "profile" && <span className="text-ink-3"> · extracted record</span>}
       </p>
@@ -93,7 +94,7 @@ function AnswerView({ exchange }: { exchange: Exchange }) {
   const cited = sources.filter((s) => s.cited);
   const uncited = sources.filter((s) => !s.cited);
   return (
-    <div className="mt-2">
+    <div className="mt-3">
       {a.insufficient_evidence && (
         <p className="mb-2 flex items-start gap-2 text-sm text-ink-2">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-ink-3" aria-hidden />
@@ -101,17 +102,19 @@ function AnswerView({ exchange }: { exchange: Exchange }) {
         </p>
       )}
       {!a.grounded && (
-        <p role="alert" className="mb-2 flex items-start gap-2 rounded-md bg-warn-bg px-3 py-2 text-sm text-warn">
+        <p role="alert" className="mb-2 flex items-start gap-2 rounded-lg bg-warn-bg px-3 py-2 text-sm text-warn">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           This answer cites no passage it was given. Do not rely on it.
         </p>
       )}
-      <AnswerText text={a.answer} exchangeId={exchange.id} />
+      <div className="text-ink">
+        <AnswerText text={a.answer} exchangeId={exchange.id} />
+      </div>
 
       {cited.length > 0 && (
         <section className="mt-4">
-          <h4 className="label text-ink-3">Cited</h4>
-          <ul className="mt-1 divide-y divide-rule/70">
+          <h4 className="label">Cited</h4>
+          <ul className="mt-1 divide-y divide-line">
             {cited.map((s) => (
               <SourceItem key={s.id} source={s} exchangeId={exchange.id} />
             ))}
@@ -123,7 +126,7 @@ function AnswerView({ exchange }: { exchange: Exchange }) {
           <summary className="cursor-pointer text-sm font-medium text-ink-3 hover:text-ink">
             {uncited.length} more passage{uncited.length === 1 ? "" : "s"} retrieved but not cited
           </summary>
-          <ul className="mt-1 divide-y divide-rule/70">
+          <ul className="mt-1 divide-y divide-line">
             {uncited.map((s) => (
               <SourceItem key={s.id} source={s} exchangeId={exchange.id} />
             ))}
@@ -166,7 +169,7 @@ export function AskTab({
 
   if (!projectId) {
     return (
-      <p className="notebook-indent max-w-[calc(60ch+var(--mw)+var(--mg))] py-10 text-ink-2">
+      <p className="max-w-[62ch] rounded-xl border border-line bg-surface px-6 py-8 text-ink-2">
         This run was saved before its papers could be questioned, so there is nothing to ask. Runs started now can be.
       </p>
     );
@@ -187,13 +190,13 @@ export function AskTab({
   };
 
   return (
-    <div className="max-w-[calc(56rem+var(--mw)+var(--mg))]">
+    <div className="max-w-[52rem]">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           void ask(question);
         }}
-        className="ml-[calc(var(--mw)+var(--mg))] rounded-lg border border-rule-strong/70 bg-sheet p-3 shadow-sheet focus-within:border-pen"
+        className="rounded-xl border border-line-strong bg-canvas p-3 shadow-card transition-[border-color,box-shadow] focus-within:border-accent/60 focus-within:ring-4 focus-within:ring-accent/10"
       >
         <label htmlFor="ask-question" className="sr-only">
           Question about the papers
@@ -213,7 +216,7 @@ export function AskTab({
           rows={2}
           maxLength={1000}
           placeholder="Ask something the papers would know"
-          className="block w-full resize-none bg-transparent px-1 text-base leading-6 placeholder:text-ink-3 focus:outline-none"
+          className="block w-full resize-none bg-transparent px-1 text-base leading-6 text-ink placeholder:text-ink-3 focus:outline-none"
         />
         <div className="mt-2 flex items-center justify-between gap-3">
           <p className="text-xs text-ink-3">
@@ -227,15 +230,15 @@ export function AskTab({
       </form>
 
       {exchanges.length === 0 ? (
-        <div className="notebook-indent mt-6">
-          <p className="label text-ink-3">Try</p>
+        <div className="mt-5">
+          <p className="label">Try</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {STARTERS.map((s) => (
               <li key={s}>
                 <button
                   type="button"
                   onClick={() => void ask(s)}
-                  className="rounded-full border border-rule-strong/60 px-3 py-1.5 text-sm text-ink-2 transition-colors hover:border-pen hover:text-pen"
+                  className="rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink-2 transition-colors hover:border-accent/40 hover:bg-accent-soft hover:text-accent-ink"
                 >
                   {s}
                 </button>
@@ -244,10 +247,10 @@ export function AskTab({
           </ul>
         </div>
       ) : (
-        <Notebook as="ol" className="mt-8" aria-live="polite">
-          {exchanges.map((exchange, i) => (
-            <Entry as="li" key={exchange.id} note={`Q${i + 1}`} className="ink-in pb-8">
-              <p className="font-semibold leading-snug">{exchange.question}</p>
+        <ol className="mt-8 space-y-5" aria-live="polite">
+          {exchanges.map((exchange) => (
+            <li key={exchange.id} className="fade-in rounded-xl border border-line bg-canvas p-5 shadow-card">
+              <p className="serif text-lg leading-snug text-ink">{exchange.question}</p>
               {exchange.status === "pending" && (
                 <p className="mt-2 flex items-center gap-2 text-sm text-ink-3">
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
@@ -272,9 +275,9 @@ export function AskTab({
                 </div>
               )}
               {exchange.status === "done" && <AnswerView exchange={exchange} />}
-            </Entry>
+            </li>
           ))}
-        </Notebook>
+        </ol>
       )}
     </div>
   );
