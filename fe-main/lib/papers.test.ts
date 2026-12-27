@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanDatasetName, distinctPaperCount, relatedPapers, shortAuthors, terms, toPaperRecord, yearOf } from "./papers";
+import { citeKey, cleanDatasetName, distinctPaperCount, relatedPapers, shortAuthors, terms, toPaperRecord, yearOf } from "./papers";
 
 const raw = {
   paper_id: "1711.07399v3",
@@ -104,5 +104,16 @@ describe("distinctPaperCount", () => {
 
   it("falls back when there is nothing to count", () => {
     expect(distinctPaperCount(undefined, 7)).toBe(7);
+  });
+});
+
+describe("citeKey", () => {
+  it("is the first author's surname and the year", () => {
+    expect(citeKey(["Gyeongsik Moon", "Ju Yong Chang"], 2018)).toBe("Moon 2018");
+  });
+
+  it("says when the author or year is unknown", () => {
+    expect(citeKey([], 2020)).toBe("Anon. 2020");
+    expect(citeKey(["Emad Barsoum"], null)).toBe("Barsoum n.d.");
   });
 });

@@ -130,6 +130,16 @@ export function shortAuthors(authors: string[]): string {
   return `${last(authors[0])} et al.`;
 }
 
+/**
+ * A paper's short citation, first author's surname and year: "Moon 2018".
+ * Labels a paper where its title will not fit, as on a graph node.
+ */
+export function citeKey(authors: string[], year: number | null): string {
+  const first = authors[0]?.trim();
+  const surname = first ? first.split(/\s+/).pop() : null;
+  return [surname ?? "Anon.", year ?? "n.d."].join(" ");
+}
+
 const STOP = new Set(["a", "an", "and", "the", "of", "for", "in", "on", "with", "to", "via", "using", "based"]);
 
 function words(text: string): string[] {
