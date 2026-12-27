@@ -47,7 +47,7 @@ export function DatasetsTab({
 
   if (rows.length === 0) {
     return (
-      <p className="notebook-indent max-w-[calc(60ch+var(--mw)+var(--mg))] py-10 text-ink-2">
+      <p className="max-w-[62ch] rounded-xl border border-line bg-surface px-6 py-8 text-ink-2">
         No datasets were extracted from this run&apos;s papers. Surveys and theory papers often name none.
       </p>
     );
@@ -58,51 +58,52 @@ export function DatasetsTab({
   const top = rows.slice(0, 3).map((r) => `${r.name} (${r.count})`).join(", ");
 
   return (
-    <div className="notebook-indent max-w-[calc(64rem+var(--mw)+var(--mg))]">
-      <p className="mb-6 max-w-[68ch] text-ink-2">
+    <div className="max-w-[64rem]">
+      <p className="mb-6 max-w-[68ch] text-sm leading-relaxed text-ink-3">
         {rows.length} dataset{rows.length === 1 ? "" : "s"} across {uses} uses in the papers read. The most used:{" "}
         {top}. Names are merged only where extraction already did, so one dataset can appear under two names.
       </p>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(6rem,14rem)_2.5rem] items-center gap-x-4 border-b border-rule pb-2 text-ink-3">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(6rem,14rem)_5.5rem_1rem] items-center gap-x-4 border-b border-line pb-2">
         <span className="label">Dataset</span>
         <span className="label">Papers using it</span>
+        <span className="sr-only">Count</span>
         <span className="sr-only">Expand</span>
       </div>
-      <ul>
+      <ul className="divide-y divide-line border-b border-line">
         {rows.map((row) => {
           const expanded = open === row.normalized_id;
           return (
-            <li key={row.normalized_id} className="border-b border-rule/70">
+            <li key={row.normalized_id}>
               <button
                 type="button"
                 aria-expanded={expanded}
                 onClick={() => setOpen(expanded ? null : row.normalized_id)}
-                className="group grid w-full grid-cols-[minmax(0,1fr)_minmax(6rem,14rem)_2.5rem] items-center gap-x-4 py-2.5 text-left"
+                className="group grid w-full grid-cols-[minmax(0,1fr)_minmax(6rem,14rem)_5.5rem_1rem] items-center gap-x-4 py-2.5 text-left"
               >
                 <span className="min-w-0">
-                  <span className="block truncate font-semibold group-hover:text-pen">{row.name}</span>
+                  <span className="block truncate text-ink group-hover:text-accent-ink">{row.name}</span>
                   {row.aliases.length > 0 && (
                     <span className="block truncate text-sm text-ink-3">also {row.aliases.slice(0, 3).join(", ")}</span>
                   )}
                 </span>
-                <span className="flex items-center gap-2">
-                  <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-ink/[0.06]">
-                    <span
-                      className="block h-full rounded-full bg-series-1"
-                      style={{ width: `${Math.max(6, (row.count / max) * 100)}%` }}
-                    />
-                  </span>
-                  <span className="w-6 text-right text-sm font-semibold tabular-nums">{row.count}</span>
+                <span className="h-2 overflow-hidden rounded-full bg-surface-2">
+                  <span
+                    className="block h-full rounded-full bg-series-1"
+                    style={{ width: `${Math.max(6, (row.count / max) * 100)}%` }}
+                  />
+                </span>
+                <span className="text-right text-sm tabular-nums text-ink-3">
+                  {row.count} paper{row.count === 1 ? "" : "s"}
                 </span>
                 <ChevronDown aria-hidden className={cn("h-4 w-4 justify-self-end text-ink-3 transition-transform", expanded && "rotate-180")} />
               </button>
               {expanded && (
-                <div className="mb-3 rounded-lg border border-rule bg-sheet p-4 shadow-sheet">
+                <div className="mb-3 rounded-lg border border-line bg-surface p-4">
                   <ul className="space-y-1.5">
                     {(row.papers ?? []).map((p, i) => (
                       <li key={`${p.paper_id}-${i}`} className="text-sm">
-                        <button type="button" onClick={() => onOpenPaper(p.paper_id)} className="text-left font-medium text-pen hover:underline">
+                        <button type="button" onClick={() => onOpenPaper(p.paper_id)} className="text-left text-accent hover:underline">
                           {p.title}
                         </button>
                         {p.original_name_used && cleanDatasetName(p.original_name_used) && (
@@ -115,7 +116,7 @@ export function DatasetsTab({
                     href={`https://www.google.com/search?q=${encodeURIComponent(`${row.name} dataset`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-pen hover:underline"
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
                   >
                     Search the web for it <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                   </a>
