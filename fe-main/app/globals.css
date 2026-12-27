@@ -216,6 +216,30 @@
     background-color: rgb(var(--canvas));
   }
 
+  /*
+   * MUI chart tooltips render in a portal, outside each chart's own styles,
+   * so they are themed here: the interface's card, type and inks.
+   */
+  .MuiChartsTooltip-paper {
+    font-family: var(--font-sans), system-ui, sans-serif !important;
+    background: rgb(var(--canvas)) !important;
+    color: rgb(var(--ink)) !important;
+    border: 1px solid rgb(var(--line)) !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 2px 6px rgb(var(--ink) / 0.06), 0 12px 32px -8px rgb(var(--ink) / 0.16) !important;
+  }
+  .MuiChartsTooltip-paper * {
+    font-family: inherit !important;
+  }
+  .MuiChartsTooltip-labelCell,
+  .MuiChartsTooltip-axisValueCell {
+    color: rgb(var(--ink-3)) !important;
+  }
+  .MuiChartsTooltip-valueCell {
+    color: rgb(var(--ink)) !important;
+    font-variant-numeric: tabular-nums;
+  }
+
   /* Something new arriving: it fades up into place. */
   .fade-in,
   .ink-in {

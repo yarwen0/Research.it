@@ -10,22 +10,20 @@ import { cssColor, useIsDark } from "@/lib/hooks";
  */
 export const CHART_SX = {
   "& text, & .MuiChartsLegend-root, & .MuiChartsLegend-root *": { fontFamily: "inherit !important" },
-  "& .MuiChartsAxis-line, & .MuiChartsAxis-tick": { stroke: "rgb(var(--rule-strong)) !important" },
-  "& .MuiChartsAxis-tickLabel": { fill: "rgb(var(--ink-3)) !important" },
-  // Axis titles are set like the notebook's pre-printed field labels.
+  "& .MuiChartsAxis-line, & .MuiChartsAxis-tick": { stroke: "rgb(var(--line-strong)) !important" },
+  "& .MuiChartsAxis-tickLabel": { fill: "rgb(var(--ink-3)) !important", fontSize: "12px !important" },
+  // Axis titles in sentence case, quieter than the data.
   "& .MuiChartsAxis-label": {
     fill: "rgb(var(--ink-3)) !important",
-    fontSize: "11px !important",
-    fontWeight: 600,
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
-    fontVariationSettings: '"wdth" 72',
+    fontSize: "12px !important",
+    fontWeight: 500,
   },
-  // The value axis reads off the ruled grid lines, so it needs no line of its own.
+  // The value axis reads off the grid lines, so it needs no line of its own.
   "& .MuiChartsAxis-left .MuiChartsAxis-line, & .MuiChartsAxis-left .MuiChartsAxis-tick": { display: "none" },
-  "& .MuiChartsGrid-line": { stroke: "rgb(var(--rule) / 0.8) !important" },
+  "& .MuiChartsGrid-line": { stroke: "rgb(var(--line)) !important" },
   "& .MuiChartsLegend-label, & .MuiChartsLegend-series text": { fill: "rgb(var(--ink-2)) !important", color: "rgb(var(--ink-2)) !important" },
   "& .MuiChartsAxisHighlight-root": { stroke: "rgb(var(--ink-3)) !important", strokeDasharray: "3 3" },
+  "& .MuiBarElement-root": { transition: "opacity 120ms ease-out" },
 };
 
 /** The eight series colours, in palette order, for the current theme. */

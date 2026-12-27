@@ -62,7 +62,7 @@ export default function LineChartVisualization({ chart }: { chart: LineChartData
       sx={{
         ...CHART_SX,
         "& .MuiLineElement-root": { strokeWidth: 2 },
-        "& .MuiMarkElement-root": { strokeWidth: 2, fill: "rgb(var(--sheet))" },
+        "& .MuiMarkElement-root": { strokeWidth: 2, fill: "rgb(var(--canvas))" },
       }}
     />
     </>

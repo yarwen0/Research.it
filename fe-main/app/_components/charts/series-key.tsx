@@ -1,5 +1,5 @@
 /**
- * Which colour is which series, as short strokes of ink beside each name.
+ * Which colour is which series, as a short stroke beside each name.
  * Shown once a chart has two series; a single series is named by its title.
  */
 export function SeriesKey({ items }: { items: Array<{ label: string; color: string }> }) {
