@@ -92,6 +92,19 @@ export function yearOf(published: string | undefined | null): number | null {
   return match ? Number(match[1]) : null;
 }
 
+/**
+ * A paper's problem as a sentence. Normalization sometimes reduces it to an
+ * id ("prior_based_monocular_depth_estimation"); the extracted wording is
+ * then the better read, and the id, spaced out, the fallback.
+ */
+function problemOf(normalized: unknown, extracted: unknown): string {
+  const norm = typeof normalized === "string" ? normalized.trim() : "";
+  const isId = /^[a-z0-9_]+$/.test(norm) && norm.includes("_");
+  if (norm && !isId) return norm;
+  const sentence = typeof extracted === "string" ? extracted.trim() : "";
+  return sentence || humanize(norm);
+}
+
 /** A processed paper from the backend, flattened. */
 export function toPaperRecord(raw: any): PaperRecord {
   const normalized = raw?.normalized ?? {};
@@ -104,7 +117,7 @@ export function toPaperRecord(raw: any): PaperRecord {
     year: yearOf(raw?.published),
     pdfUrl: raw?.pdf_url || null,
     topic: raw?.topic || null,
-    problem: normalized.problem || extraction.problem || "",
+    problem: problemOf(normalized.problem, extraction.problem),
     methods: terms(normalized.methods ?? extraction.methods),
     datasets: terms(normalized.datasets ?? extraction.datasets, cleanDatasetName),
     assumptions: terms([...(normalized.assumptions_explicit ?? []), ...(normalized.assumptions_implicit ?? [])]),
