@@ -3,8 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import { useMemo, useState } from "react";
 import BarChartVisualization from "../charts/bar-chart";
-import HeatTable from "../charts/heat-table";
-import HeatmapChartVisualization from "../charts/heatmap-chart";
+import HeatTable, { heatmapToGrid } from "../charts/heat-table";
 import LineChartVisualization from "../charts/line-chart";
 import SankeyChartVisualization from "../charts/sankey-chart";
 import WordcloudChartVisualization from "../charts/wordcloud-chart";
@@ -38,7 +37,7 @@ function isChart(value: unknown): value is ChartConfig {
 /**
  * The chart for a backend chart config, in the form that suits its data.
  * Counts per year become columns; radars of many topics become a shaded
- * table; pies become bars.
+ * table, as do heatmaps; pies become bars.
  */
 function Chart({ id, chart }: { id: string; chart: ChartConfig }) {
   const type = chart.config.type;
@@ -56,7 +55,7 @@ function Chart({ id, chart }: { id: string; chart: ChartConfig }) {
   if (type === "radar") return <HeatTable chart={chart} />;
   if (type === "wordcloud") return <WordcloudChartVisualization chart={chart as any} />;
   if (type === "sankey") return <SankeyChartVisualization chart={chart as any} />;
-  if (type === "heatmap") return <HeatmapChartVisualization chart={chart as any} />;
+  if (type === "heatmap") return <HeatTable chart={heatmapToGrid(chart as any)} />;
   return <p className="py-16 text-center text-sm text-ink-3">This run has a chart type the interface cannot draw: {type}.</p>;
 }
 

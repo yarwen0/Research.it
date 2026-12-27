@@ -22,7 +22,6 @@
     "@monaco-editor/react": "^4.7.0",
     "@mui/material": "^7.3.5",
     "@mui/x-charts": "^8.18.0",
-    "@nivo/heatmap": "^0.99.0",
     "@radix-ui/react-dialog": "^1.1.15",
     "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",
