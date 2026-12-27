@@ -654,8 +654,8 @@ export default function CitationGraph({
               <li className="flex gap-2.5">
                 <span aria-hidden className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: swatch("read", 4) }} />
                 <span>
-                  The {counts.read} papers this run read, labelled by first author and year and shaded by year: the darker, the
-                  newer.
+                  The {counts.read} papers this run read, labelled by first author and year and shaded by year: the{" "}
+                  {isDark ? "brighter" : "darker"}, the newer.
                 </span>
               </li>
               <li className="flex gap-2.5">
