@@ -8,7 +8,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { BibliographyDialog } from "../_components/bibliography-dialog";
 import { AppShell } from "../_components/shell/app-shell";
 import { Entry, Notebook } from "@/components/notebook/notebook";
-import { TabList, tabPanelProps } from "@/components/notebook/tabs";
+import { TabList, tabPanelProps } from "@/components/ui/tabs";
 import { buttonClasses } from "@/components/ui/button";
 import { compileLatex, submitCreateReview } from "@/lib/api";
 import { useHydrated } from "@/lib/hooks";
