@@ -27,11 +27,11 @@ export default function Home() {
 
       {state.phase === "failed" && (
         <>
-          <div className="mx-auto w-full max-w-[88rem] px-4 pt-8 sm:px-6 lg:px-10">
+          <div className="mx-auto w-full max-w-[72rem] px-4 pt-8 sm:px-8 lg:px-12">
             <div
               role="alert"
               data-testid="research-error"
-              className="rounded-lg border border-danger/40 bg-danger-bg px-5 py-4 text-danger"
+              className="rounded-xl border border-danger/30 bg-danger-bg px-5 py-4 text-danger"
             >
               <p className="font-semibold">Research failed: {state.error}</p>
               <div className="mt-3 flex flex-wrap gap-2">
