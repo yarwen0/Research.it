@@ -23,8 +23,9 @@ const FIRST = 20;
 
 /**
  * The terms that recur in the papers' statements (their limitations, say),
- * ranked, each with a bar for how distinctive it is and a count of the
- * papers that use it. A term opens to the papers.
+ * ranked by how many papers use each, with a bar for that count. Terms the
+ * same number of papers use stay in the backend's order, most distinctive
+ * first. A term opens to the papers.
  *
  * Replaces a word cloud: there, size was the only reading, and rotated,
  * packed words cannot be compared or scanned.
@@ -32,8 +33,11 @@ const FIRST = 20;
 export default function TermRanking({ chart }: { chart: TermChart }) {
   const [open, setOpen] = useState<string | null>(null);
   const [all, setAll] = useState(false);
-  const terms = [...(chart.dataPoints ?? [])].filter((t) => t?.text).sort((a, b) => b.value - a.value);
-  const max = Math.max(1, ...terms.map((t) => t.value));
+  const count = (t: Term) => t.totalPapers ?? t.papers?.length ?? 0;
+  const terms = [...(chart.dataPoints ?? [])]
+    .filter((t) => t?.text)
+    .sort((a, b) => count(b) - count(a) || b.value - a.value);
+  const max = Math.max(1, ...terms.map(count));
   const shown = all ? terms : terms.slice(0, FIRST);
 
   if (terms.length === 0) {
@@ -57,7 +61,7 @@ export default function TermRanking({ chart }: { chart: TermChart }) {
               >
                 <span className="truncate text-ink">{term.text}</span>
                 <span className="h-2 overflow-hidden rounded-full bg-surface-2">
-                  <span className="block h-full rounded-full bg-series-1" style={{ width: `${(term.value / max) * 100}%` }} />
+                  <span className="block h-full rounded-full bg-series-1" style={{ width: `${(count(term) / max) * 100}%` }} />
                 </span>
                 <span className="text-right text-sm tabular-nums text-ink-3">
                   {term.totalPapers ? `${term.totalPapers} paper${term.totalPapers === 1 ? "" : "s"}` : ""}
