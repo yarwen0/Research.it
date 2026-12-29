@@ -160,7 +160,8 @@ export function NewRun({
               </button>
             ))}
           </div>
-          <ApiStatusLine className="mt-5 text-ink-3" />
+          {/* On wide screens the sidebar already says whether the API is up. */}
+          <ApiStatusLine className="mt-5 text-ink-3 lg:hidden" />
         </form>
       </div>
 
