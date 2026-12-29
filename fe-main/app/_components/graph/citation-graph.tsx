@@ -2,6 +2,7 @@
 
 import Graph from "graphology";
 import forceAtlas2 from "graphology-layout-forceatlas2";
+import noverlap from "graphology-layout-noverlap";
 import { ExternalLink, Maximize2, Minus, Plus, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Sigma from "sigma";
@@ -73,9 +74,9 @@ function palette() {
     shared: blend("ink-3", "canvas", 0.55),
     reference: cssColor("line-strong"),
     author: cssColor("series-3", 0.85),
-    edge: cssColor("ink", 0.16),
-    edgeAuthor: cssColor("series-3", 0.25),
-    edgeHot: cssColor("accent", 0.85),
+    edge: blend("ink", "canvas", 0.16),
+    edgeAuthor: blend("series-3", "canvas", 0.25),
+    edgeHot: blend("accent", "canvas", 0.85),
     faint: cssColor("line-strong"),
     label: cssColor("ink"),
     halo: cssColor("canvas", 0.92),
@@ -182,16 +183,21 @@ export default function CitationGraph({
     colors.current = palette();
     const graph = new Graph({ multi: false, type: "directed" });
 
+    // Nodes start on a sunflower spiral rather than at random, so the same run
+    // lays out the same way every time it opens.
+    let placed = 0;
     nodes.forEach((n) => {
       if (n.kind === "author" && !showAuthors) return;
       if (n.kind === "reference" && !showOthers) return;
+      const angle = placed * 2.399963;
+      const radius = 10 * Math.sqrt(placed++ + 1);
       const size =
         n.kind === "read" ? 7 + Math.min(5, Math.sqrt(n.links) * 0.8) :
         n.kind === "shared" ? 3.5 + Math.min(6, n.links * 0.6) :
         n.kind === "author" ? 2 : 1.8;
       graph.addNode(n.id, {
-        x: Math.random() * 100,
-        y: Math.random() * 100,
+        x: radius * Math.cos(angle),
+        y: radius * Math.sin(angle),
         size,
         label: n.label,
         kind: n.kind,
@@ -210,13 +216,21 @@ export default function CitationGraph({
       settings: {
         ...forceAtlas2.inferSettings(graph),
         barnesHutOptimize: graph.order > 400,
-        gravity: 1,
         // A graph of only the papers read and their shared citations is
-        // small, so it is spread wider to keep the circles apart.
-        scalingRatio: graph.order < 400 ? 10 : 6,
+        // small and loosely joined: it is spread wider to keep the circles
+        // apart, and strong gravity draws papers with few shared citations in
+        // from the rim instead of leaving them strung round the edge.
+        ...(graph.order < 400
+          ? { gravity: 0.3, strongGravityMode: true, scalingRatio: 24 }
+          : { gravity: 1, scalingRatio: 6 }),
         slowDown: 6,
       },
     });
+    // Then nudge apart any circles still lying on each other, leaving room
+    // around each for its label to find a place.
+    if (graph.order < 400) {
+      noverlap.assign(graph, { maxIterations: 300, settings: { margin: 8, ratio: 1.4, expansion: 1.1 } });
+    }
     graphRef.current = graph;
 
     const font = getComputedStyle(document.body).fontFamily;
@@ -282,7 +296,7 @@ export default function CitationGraph({
       zIndex: true,
       minCameraRatio: 0.05,
       maxCameraRatio: 4,
-      stagePadding: 28,
+      stagePadding: 36,
       nodeReducer: (node, attrs) => {
         const c = colors.current!;
         const kind = attrs.kind as Kind;
@@ -480,6 +494,8 @@ export default function CitationGraph({
         .filter((n): n is NodeInfo => Boolean(n) && (showAuthors || n!.kind !== "author"))
     : [];
   const citedBy = neighbours.filter((n) => n.kind === "read");
+  // Works this paper cites that are not drawn while the other works are hidden.
+  const hiddenCited = showOthers ? 0 : neighbours.filter((n) => n.kind === "reference").length;
 
   const details = info ? (
     <div className="flex h-full flex-col">
@@ -509,7 +525,11 @@ export default function CitationGraph({
       <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-4 text-sm">
         <p className="text-ink-2">
           {info.kind === "read"
-            ? `Cites ${info.links} work${info.links === 1 ? "" : "s"} in this graph.`
+            ? `Cites ${info.links} work${info.links === 1 ? "" : "s"} in this graph${
+                hiddenCited > 0
+                  ? `: ${info.links - hiddenCited} drawn, ${hiddenCited} among the other works cited, hidden until shown from the key`
+                  : ""
+              }.`
             : info.kind === "author"
               ? `${neighbours.length} paper${neighbours.length === 1 ? "" : "s"} in this graph.`
               : `Cited by ${info.links} paper${info.links === 1 ? "" : "s"} this run read.`}
