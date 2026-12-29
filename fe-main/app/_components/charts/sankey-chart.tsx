@@ -46,8 +46,12 @@ function ends(type: string): [string, string] {
   return [from || "from", to || "to"];
 }
 
+/** Cut to fit at a word boundary, so a name never ends mid-word. */
 function clip(text: string, max: number): string {
-  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.4 ? cut.slice(0, space) : cut).replace(/[\s,;:–-]+$/, "")}…`;
 }
 
 /**
@@ -97,7 +101,7 @@ export default function SankeyChartVisualization({ chart }: { chart: SankeyChart
   const height = Math.min(1400, Math.max(420, perColumn * 30));
   // Room on the right for the last column's names, which would otherwise sit
   // over the flows arriving at them.
-  const labelRoom = Math.round(Math.min(260, Math.max(140, width * 0.26)));
+  const labelRoom = Math.round(Math.min(300, Math.max(150, width * 0.3)));
 
   const layout = useMemo(() => {
     if (!width || nodes.length === 0) return null;
@@ -124,8 +128,8 @@ export default function SankeyChartVisualization({ chart }: { chart: SankeyChart
   const lastColumn = columns.length - 1;
   const step = (column: number) => (lastColumn > 0 ? Math.round(2 + (column / lastColumn) * 4) : 4);
   const color = (column: number) => `rgb(var(--seq-${step(column)}))`;
-  // Room for a label: half the gap between two columns, or the reserved room
-  // on the right for the last column.
+  // Room for a label: most of the gap to the next column (the halo keeps it
+  // readable over the flows), or the reserved room on the right for the last.
   const gap = columns.length > 1 ? (width - labelRoom) / (columns.length - 1) : width;
   const charsIn = (px: number) => Math.max(12, Math.floor(px / 6.6));
 
@@ -210,7 +214,7 @@ export default function SankeyChartVisualization({ chart }: { chart: SankeyChart
                       strokeLinejoin="round"
                     >
                       <title>{`${n.name}: ${n.value ?? 0} paper link${n.value === 1 ? "" : "s"}`}</title>
-                      {clip(n.name, charsIn(last ? labelRoom - 12 : gap * 0.48))}
+                      {clip(n.name, charsIn(last ? labelRoom - 12 : gap * 0.62))}
                     </text>
                   </g>
                 );
