@@ -52,8 +52,10 @@ function clip(text: string, max: number): string {
 
 /**
  * How the papers' sub-topics lead to methods and on to future work, as a
- * flow. Each column takes the next series colour in order; a link is the
- * colour of where it starts. Hovering a node or link brings out its flows.
+ * flow. The columns are stages in order, so each takes a step of the teal
+ * ramp, light to deep; a link is the colour of where it starts. The last
+ * column's names get room of their own on the right. Hovering a node or link
+ * brings out its flows.
  */
 export default function SankeyChartVisualization({ chart }: { chart: SankeyChart }) {
   const box = useRef<HTMLDivElement>(null);
@@ -93,6 +95,9 @@ export default function SankeyChartVisualization({ chart }: { chart: SankeyChart
 
   const perColumn = Math.max(1, ...columns.map((_, i) => nodes.filter((n) => n.column === i).length));
   const height = Math.min(1400, Math.max(420, perColumn * 30));
+  // Room on the right for the last column's names, which would otherwise sit
+  // over the flows arriving at them.
+  const labelRoom = Math.round(Math.min(260, Math.max(140, width * 0.26)));
 
   const layout = useMemo(() => {
     if (!width || nodes.length === 0) return null;
@@ -105,22 +110,24 @@ export default function SankeyChartVisualization({ chart }: { chart: SankeyChart
         .nodePadding(12)
         .extent([
           [1, 4],
-          [width - 1, height - 4],
+          [width - labelRoom, height - 4],
         ])({ nodes: nodes.map((d) => ({ ...d })), links: links.map((d) => ({ ...d })) });
     } catch {
       return null;
     }
-  }, [nodes, links, width, height]);
+  }, [nodes, links, width, height, labelRoom]);
 
   if (nodes.length === 0) {
     return <p className="py-16 text-center text-sm text-ink-3">No data for this chart.</p>;
   }
 
-  const color = (column: number) => `rgb(var(--series-${(column % 8) + 1}))`;
   const lastColumn = columns.length - 1;
-  // Room for a label: the gap between two columns, less a little air.
-  const gap = columns.length > 1 ? (width - 10) / (columns.length - 1) : width;
-  const maxChars = Math.max(12, Math.floor((gap * 0.48) / 6.6));
+  const step = (column: number) => (lastColumn > 0 ? Math.round(2 + (column / lastColumn) * 4) : 4);
+  const color = (column: number) => `rgb(var(--seq-${step(column)}))`;
+  // Room for a label: half the gap between two columns, or the reserved room
+  // on the right for the last column.
+  const gap = columns.length > 1 ? (width - labelRoom) / (columns.length - 1) : width;
+  const charsIn = (px: number) => Math.max(12, Math.floor(px / 6.6));
 
   const touches = (sourceId: string, targetId: string) =>
     focus === null || focus === sourceId || focus === targetId || focus === `${sourceId}→${targetId}`;
@@ -171,7 +178,7 @@ export default function SankeyChartVisualization({ chart }: { chart: SankeyChart
                 const x1 = n.x1 ?? 0;
                 const y0 = n.y0 ?? 0;
                 const y1 = n.y1 ?? 0;
-                const right = n.column !== lastColumn;
+                const last = n.column === lastColumn;
                 const dimmed =
                   focus !== null &&
                   focus !== n.id &&
@@ -191,10 +198,10 @@ export default function SankeyChartVisualization({ chart }: { chart: SankeyChart
                   >
                     <rect x={x0} y={y0} width={x1 - x0} height={Math.max(2, y1 - y0)} rx={2} fill={color(n.column)} />
                     <text
-                      x={right ? x1 + 6 : x0 - 6}
+                      x={x1 + 6}
                       y={(y0 + y1) / 2}
                       dy="0.35em"
-                      textAnchor={right ? "start" : "end"}
+                      textAnchor="start"
                       fontSize={12}
                       fill="rgb(var(--ink))"
                       stroke="rgb(var(--canvas))"
@@ -203,7 +210,7 @@ export default function SankeyChartVisualization({ chart }: { chart: SankeyChart
                       strokeLinejoin="round"
                     >
                       <title>{`${n.name}: ${n.value ?? 0} paper link${n.value === 1 ? "" : "s"}`}</title>
-                      {clip(n.name, maxChars)}
+                      {clip(n.name, charsIn(last ? labelRoom - 12 : gap * 0.48))}
                     </text>
                   </g>
                 );
