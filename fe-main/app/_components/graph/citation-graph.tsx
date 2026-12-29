@@ -239,6 +239,24 @@ export default function CitationGraph({
     type Box = [number, number, number, number];
     let drawn: Box[] = [];
     let discs: Array<[number, number, number, string]> = [];
+    let discsReady = false;
+    // Read once per frame, at the first label: sigma has positioned the
+    // nodes by then, which it has not yet at beforeRender.
+    const readDiscs = () => {
+      // Sigma draws once inside its constructor, before the instance exists;
+      // that frame is redrawn as soon as it does.
+      const renderer = sigmaRef.current;
+      if (!renderer) return;
+      discs = [];
+      graph.forEachNode((key, attrs) => {
+        if (attrs.kind !== "read" && attrs.kind !== "shared") return;
+        const display = renderer.getNodeDisplayData(key);
+        if (!display || display.hidden) return;
+        const point = renderer.framedGraphToViewport(display);
+        discs.push([point.x, point.y, renderer.scaleSize(display.size) + 2, key]);
+      });
+      discsReady = true;
+    };
     const overlaps = (b: Box, key: string) =>
       drawn.filter(([x, y, w, h]) => b[0] < x + w && x < b[0] + b[2] && b[1] < y + h && y < b[1] + b[3]).length +
       discs.filter(([cx, cy, r, k]) => {
@@ -260,10 +278,12 @@ export default function CitationGraph({
       labelGridCellSize: 120,
       // A halo around the letters, as on a map: the text reads over edges
       // without a box hiding what is behind it. The label tries the node's
-      // right, left, top and bottom, and takes the first place that covers
-      // nothing; a paper read is always labelled, in its least crowded place.
+      // right, left, top, bottom and corners, and takes the first place that
+      // covers nothing; a paper read is always labelled, in its least crowded
+      // place.
       defaultDrawNodeLabel: (context, d, settings) => {
         if (typeof d.label !== "string" || !d.label) return;
+        if (!discsReady) readDiscs();
         const c = colors.current!;
         const size = settings.labelSize;
         context.font = `${settings.labelWeight} ${size}px ${settings.labelFont}`;
@@ -271,11 +291,18 @@ export default function CitationGraph({
         const canvasHeight = context.canvas.clientHeight || context.canvas.height;
         const width = context.measureText(d.label).width;
         const gap = d.size + 4;
+        const above = d.y - gap;
+        const below = d.y + gap + size * 0.8;
         const spots: Array<{ x: number; base: number }> = [
           { x: d.x + gap, base: d.y + size / 3 },
           { x: d.x - gap - width, base: d.y + size / 3 },
-          { x: d.x - width / 2, base: d.y - gap },
-          { x: d.x - width / 2, base: d.y + gap + size * 0.8 },
+          { x: d.x - width / 2, base: above },
+          { x: d.x - width / 2, base: below },
+          // Then the four corners, which clear a neighbour sitting level with it.
+          { x: d.x + d.size * 0.6, base: above },
+          { x: d.x + d.size * 0.6, base: below },
+          { x: d.x - d.size * 0.6 - width, base: above },
+          { x: d.x - d.size * 0.6 - width, base: below },
         ].filter((s) => s.x >= 4 && s.x + width <= canvasWidth - 4 && s.base - size >= 0 && s.base <= canvasHeight);
         if (spots.length === 0) return;
         const scored = spots.map((s) => {
@@ -383,15 +410,9 @@ export default function CitationGraph({
     sigmaRef.current = sigma;
     sigma.on("beforeRender", () => {
       drawn = [];
-      discs = [];
-      graph.forEachNode((key, attrs) => {
-        if (attrs.kind !== "read" && attrs.kind !== "shared") return;
-        const display = sigma.getNodeDisplayData(key);
-        if (!display || display.hidden) return;
-        const point = sigma.framedGraphToViewport(display);
-        discs.push([point.x, point.y, sigma.scaleSize(display.size) + 2, key]);
-      });
+      discsReady = false;
     });
+    sigma.refresh();
 
     sigma.on("enterNode", ({ node }) => {
       hovered.current = node;
