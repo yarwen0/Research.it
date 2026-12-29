@@ -171,7 +171,7 @@ export function RunWorkspace({ run, justFinished = false }: { run: ResearchRespo
         {tab === "graph" && (
           <div {...tabPanelProps("run", "graph")} className="focus-visible:outline-none">
             {graph.status === "ready" ? (
-              <CitationGraph data={graph.data} papers={papers} className="h-[min(78vh,52rem)] min-h-[28rem]" />
+              <CitationGraph data={graph.data} papers={papers} className="h-[calc(100dvh-17rem)] max-h-[52rem] min-h-[30rem]" />
             ) : graph.status === "error" ? (
               <div className="grid min-h-[24rem] place-items-center rounded-xl border border-line bg-surface p-8 text-center">
                 <div className="max-w-md">
