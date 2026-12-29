@@ -26,6 +26,18 @@ export const CHART_SX = {
   "& .MuiBarElement-root": { transition: "opacity 120ms ease-out" },
 };
 
+/**
+ * "Number of Publications" → "Number of publications": the backend titles
+ * its charts, axes and series in Title Case; the interface reads in sentence
+ * case. Words with a capital after the first letter (arXiv, 3D, V2V) keep it.
+ */
+export function sentenceCase(text: string): string {
+  return text
+    .split(" ")
+    .map((word, i) => (i === 0 || /[A-Z]/.test(word.slice(1)) ? word : word.toLowerCase()))
+    .join(" ");
+}
+
 /** The eight series colours, in palette order, for the current theme. */
 export function useSeriesColors(): string[] {
   const dark = useIsDark();

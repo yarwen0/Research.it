@@ -7,6 +7,7 @@ import HeatTable, { heatmapToGrid } from "../charts/heat-table";
 import LineChartVisualization from "../charts/line-chart";
 import SankeyChartVisualization from "../charts/sankey-chart";
 import TermRanking from "../charts/term-ranking";
+import { sentenceCase } from "../charts/theme";
 import type { PaperRecord } from "@/lib/papers";
 import { cn } from "@/lib/utils";
 
@@ -57,14 +58,6 @@ function Chart({ id, chart }: { id: string; chart: ChartConfig }) {
   if (type === "sankey") return <SankeyChartVisualization chart={chart as any} />;
   if (type === "heatmap") return <HeatTable chart={heatmapToGrid(chart as any)} />;
   return <p className="py-16 text-center text-sm text-ink-3">This run has a chart type the interface cannot draw: {type}.</p>;
-}
-
-/** "Research Flow: Topics → Methods" → "Research flow: topics → methods", keeping acronyms. */
-function sentenceCase(title: string): string {
-  return title
-    .split(" ")
-    .map((word, i) => (i === 0 || /[A-Z]/.test(word.slice(1)) ? word : word.toLowerCase()))
-    .join(" ");
 }
 
 /** Word clouds are drawn as ranked terms, so their titles stop promising a cloud. */

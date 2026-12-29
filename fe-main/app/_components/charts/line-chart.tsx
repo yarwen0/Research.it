@@ -2,7 +2,7 @@
 
 import { LineChart } from "@mui/x-charts/LineChart";
 import { SeriesKey } from "./series-key";
-import { CHART_SX, fillYears, flatten, seriesKey, useSeriesColors, yearOf } from "./theme";
+import { CHART_SX, fillYears, flatten, sentenceCase, seriesKey, useSeriesColors, yearOf } from "./theme";
 
 interface ChartSeries {
   dataKey?: string;
@@ -37,7 +37,7 @@ export default function LineChartVisualization({ chart }: { chart: LineChartData
 
   const series = (chart.series?.length ? chart.series : [{ label: "Value" }]).map((s, i) => ({
     dataKey: seriesKey(s),
-    label: s.label,
+    label: sentenceCase(s.label),
     color: colors[i % colors.length],
     showMark: true,
     curve: "linear" as const,
@@ -50,10 +50,10 @@ export default function LineChartVisualization({ chart }: { chart: LineChartData
       dataset={points}
       xAxis={[
         byYear
-          ? { scaleType: "linear", dataKey: "year", label: chart.config.xAxisLabel || undefined, valueFormatter: (v: number) => String(Math.round(v)), tickMinStep: 1, height: 56 }
-          : { scaleType: "point", dataKey: "label", label: chart.config.xAxisLabel || undefined, valueFormatter: (v: unknown) => String(v), height: 56 },
+          ? { scaleType: "linear", dataKey: "year", label: chart.config.xAxisLabel ? sentenceCase(chart.config.xAxisLabel) : undefined, valueFormatter: (v: number) => String(Math.round(v)), tickMinStep: 1, height: 56 }
+          : { scaleType: "point", dataKey: "label", label: chart.config.xAxisLabel ? sentenceCase(chart.config.xAxisLabel) : undefined, valueFormatter: (v: unknown) => String(v), height: 56 },
       ]}
-      yAxis={[{ label: chart.config.yAxisLabel || undefined, tickMinStep: 1, width: 48 }]}
+      yAxis={[{ label: chart.config.yAxisLabel ? sentenceCase(chart.config.yAxisLabel) : undefined, tickMinStep: 1, width: 48 }]}
       series={series}
       height={360}
       grid={{ horizontal: true }}

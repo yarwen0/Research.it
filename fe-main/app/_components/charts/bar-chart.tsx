@@ -2,7 +2,7 @@
 
 import { BarChart } from "@mui/x-charts/BarChart";
 import { SeriesKey } from "./series-key";
-import { CHART_SX, fillYears, flatten, seriesKey, useSeriesColors } from "./theme";
+import { CHART_SX, fillYears, flatten, sentenceCase, seriesKey, useSeriesColors } from "./theme";
 
 interface ChartSeries {
   dataKey?: string;
@@ -43,13 +43,13 @@ export default function BarChartVisualization({ chart }: { chart: BarChartData }
 
   const series = (chart.series?.length ? chart.series : [{ label: "Count" }]).map((s, i) => ({
     dataKey: seriesKey(s),
-    label: s.label,
+    label: sentenceCase(s.label),
     color: colors[i % colors.length],
     stack: chart.config.stacked ? s.stack || "total" : undefined,
   }));
 
-  const band = { scaleType: "band" as const, dataKey: "label", label: chart.config.xAxisLabel || undefined };
-  const value = { label: chart.config.yAxisLabel || undefined, tickMinStep: 1 };
+  const band = { scaleType: "band" as const, dataKey: "label", label: chart.config.xAxisLabel ? sentenceCase(chart.config.xAxisLabel) : undefined };
+  const value = { label: chart.config.yAxisLabel ? sentenceCase(chart.config.yAxisLabel) : undefined, tickMinStep: 1 };
   const height = horizontal ? Math.max(260, data.length * 30 + 60) : 360;
 
   return (
