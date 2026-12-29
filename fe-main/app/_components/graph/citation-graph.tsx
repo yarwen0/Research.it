@@ -229,7 +229,7 @@ export default function CitationGraph({
     // Then nudge apart any circles still lying on each other, leaving room
     // around each for its label to find a place.
     if (graph.order < 400) {
-      noverlap.assign(graph, { maxIterations: 300, settings: { margin: 8, ratio: 1.4, expansion: 1.1 } });
+      noverlap.assign(graph, { maxIterations: 400, settings: { margin: 16, ratio: 1.6, expansion: 1.1 } });
     }
     graphRef.current = graph;
 
