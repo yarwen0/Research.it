@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useIsDark } from "@/lib/hooks";
+import { cn } from "@/lib/utils";
 
 /**
  * A grid of counts as a table, shaded on the teal ramp: the deeper the
@@ -37,8 +39,29 @@ export function heatmapToGrid(chart: {
 
 const STEPS = 6;
 
+/** Whether an element is scrolled less than fully to the right. */
+function useMoreToTheRight<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    el.addEventListener("scroll", check, { passive: true });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("scroll", check);
+    };
+  }, []);
+  return [ref, more] as const;
+}
+
 export default function HeatTable({ chart }: { chart: GridChart }) {
   const dark = useIsDark();
+  const [scroller, more] = useMoreToTheRight<HTMLDivElement>();
   const rows = chart.dataPoints.map((p) => (p.fullText || p.fullName || p.label || "").replace(/_/g, " "));
   const columns = chart.series.map((s) => s.fullTopic || s.label || "");
   const value = (row: number, col: number) => chart.series[col]?.data?.[row] ?? 0;
@@ -53,11 +76,16 @@ export default function HeatTable({ chart }: { chart: GridChart }) {
   const lightText = (step: number) => (dark ? step < 3 : step >= 3);
 
   return (
-    <div className="overflow-x-auto">
+    <div>
+      {/* When the columns cannot all fit, the right edge fades to say so. */}
+      <div
+        ref={scroller}
+        className={cn("overflow-x-auto", more && "[mask-image:linear-gradient(to_right,black_88%,transparent)]")}
+      >
       <table className="w-full border-separate border-spacing-[3px] text-sm">
         <thead>
           <tr>
-            <th scope="col" className="w-[30%] min-w-[12rem]">
+            <th scope="col" className="w-[26%] min-w-[10rem]">
               <span className="sr-only">Row</span>
             </th>
             {columns.map((col) => (
@@ -65,7 +93,7 @@ export default function HeatTable({ chart }: { chart: GridChart }) {
                 key={col}
                 scope="col"
                 title={col}
-                className="min-w-[4.5rem] max-w-[8rem] px-1 pb-2 align-bottom text-xs font-medium leading-4 text-ink-3 [hyphens:auto]"
+                className="min-w-[3.5rem] max-w-[7rem] break-words px-1 pb-2 align-bottom text-[0.6875rem] font-medium leading-[0.875rem] text-ink-3"
               >
                 {col}
               </th>
@@ -85,7 +113,7 @@ export default function HeatTable({ chart }: { chart: GridChart }) {
                   <td
                     key={col}
                     title={`${row} × ${col}: ${v}`}
-                    className="h-9 min-w-[3rem] rounded-md text-center tabular-nums"
+                    className="h-9 min-w-[2.75rem] rounded-md text-center tabular-nums"
                     style={{
                       background: step ? `rgb(var(--seq-${step}))` : "rgb(var(--surface-2))",
                       color: !step ? "rgb(var(--ink-3))" : lightText(step) ? "rgb(var(--canvas))" : "rgb(var(--ink))",
@@ -99,6 +127,7 @@ export default function HeatTable({ chart }: { chart: GridChart }) {
           ))}
         </tbody>
       </table>
+      </div>
       <p className="mt-3 flex items-center gap-2 text-xs text-ink-3">
         Fewer
         <span
