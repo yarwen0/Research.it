@@ -37,7 +37,7 @@ function yearStep(year: number | null, span: { min: number; max: number } | null
 /** The CSS colour of a node, for the list and legend swatches. */
 function swatch(kind: Kind, step: number | null): string {
   if (kind === "read") return step ? `rgb(var(--seq-${step}))` : "rgb(var(--ink-3))";
-  if (kind === "shared") return "rgb(var(--series-2))";
+  if (kind === "shared") return "rgb(var(--ink-3) / 0.55)";
   if (kind === "author") return "rgb(var(--series-3))";
   return "rgb(var(--line-strong))";
 }
@@ -54,17 +54,29 @@ function clip(title: string, max = 30): string {
   return title.length > max ? `${title.slice(0, max - 1).trimEnd()}…` : title;
 }
 
+/**
+ * One colour laid over another at an opacity, as an opaque colour: sigma's
+ * node program draws translucent fills far paler than CSS would.
+ */
+function blend(name: string, under: string, alpha: number): string {
+  const read = (n: string) =>
+    getComputedStyle(document.documentElement).getPropertyValue(`--${n}`).trim().split(/\s+/).map(Number);
+  const top = read(name);
+  const bottom = read(under);
+  return `rgb(${top.map((v, i) => Math.round(v * alpha + bottom[i] * (1 - alpha))).join(", ")})`;
+}
+
 function palette() {
   return {
     ramp: Array.from({ length: RAMP_STEPS }, (_, i) => cssColor(`seq-${i + 1}`)),
     unknown: cssColor("ink-3"),
-    shared: cssColor("series-2"),
+    shared: blend("ink-3", "canvas", 0.55),
     reference: cssColor("line-strong"),
     author: cssColor("series-3", 0.85),
-    edge: cssColor("line-strong", 0.55),
+    edge: cssColor("ink", 0.16),
     edgeAuthor: cssColor("series-3", 0.25),
     edgeHot: cssColor("accent", 0.85),
-    dim: cssColor("line-strong", 0.35),
+    faint: cssColor("line-strong"),
     label: cssColor("ink"),
     halo: cssColor("canvas", 0.92),
     canvas: cssColor("canvas"),
@@ -75,8 +87,9 @@ function palette() {
 /**
  * The run's citation graph, laid out as Connected Papers does: a list of
  * papers on the left, the graph in the middle, the selected paper on the
- * right. Papers read are shaded by year; a work several of them cite is
- * marked in amber, the shared ground of the field.
+ * right. Papers read are shaded by year and labelled by first author and
+ * year; a work several of them cite is a grey circle, larger the more cite
+ * it. The other works they cite are hidden until asked for.
  */
 export default function CitationGraph({
   data,
@@ -96,6 +109,7 @@ export default function CitationGraph({
   const isDark = useIsDark();
 
   const [showAuthors, setShowAuthors] = useState(false);
+  const [showOthers, setShowOthers] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [view, setView] = useState<ListView>("read");
@@ -170,6 +184,7 @@ export default function CitationGraph({
 
     nodes.forEach((n) => {
       if (n.kind === "author" && !showAuthors) return;
+      if (n.kind === "reference" && !showOthers) return;
       const size =
         n.kind === "read" ? 7 + Math.min(5, Math.sqrt(n.links) * 0.8) :
         n.kind === "shared" ? 3.5 + Math.min(6, n.links * 0.6) :
@@ -187,7 +202,7 @@ export default function CitationGraph({
     for (const edge of data.edges ?? []) {
       const e = edge.data as Record<string, any>;
       if (!graph.hasNode(e.source) || !graph.hasNode(e.target) || graph.hasEdge(e.source, e.target)) continue;
-      graph.addEdge(e.source, e.target, { kind: e.edge_type, size: e.edge_type === "citation" ? 0.5 : 0.4 });
+      graph.addEdge(e.source, e.target, { kind: e.edge_type, size: e.edge_type === "citation" ? 0.8 : 0.5 });
     }
 
     forceAtlas2.assign(graph, {
@@ -196,16 +211,28 @@ export default function CitationGraph({
         ...forceAtlas2.inferSettings(graph),
         barnesHutOptimize: graph.order > 400,
         gravity: 1,
-        scalingRatio: 6,
+        // A graph of only the papers read and their shared citations is
+        // small, so it is spread wider to keep the circles apart.
+        scalingRatio: graph.order < 400 ? 10 : 6,
         slowDown: 6,
       },
     });
     graphRef.current = graph;
 
     const font = getComputedStyle(document.body).fontFamily;
-    // Label boxes drawn this frame, so a later label that would overlap one
-    // is skipped instead of drawn on top of it.
-    let drawn: Array<[number, number, number, number]> = [];
+    // Label boxes drawn this frame, and the discs of the labelled nodes, so a
+    // label goes where it covers neither another label nor another paper.
+    type Box = [number, number, number, number];
+    let drawn: Box[] = [];
+    let discs: Array<[number, number, number, string]> = [];
+    const overlaps = (b: Box, key: string) =>
+      drawn.filter(([x, y, w, h]) => b[0] < x + w && x < b[0] + b[2] && b[1] < y + h && y < b[1] + b[3]).length +
+      discs.filter(([cx, cy, r, k]) => {
+        if (k === key) return false;
+        const nx = Math.max(b[0], Math.min(cx, b[0] + b[2]));
+        const ny = Math.max(b[1], Math.min(cy, b[1] + b[3]));
+        return (cx - nx) ** 2 + (cy - ny) ** 2 < r * r;
+      }).length;
     const sigma = new Sigma(graph, container.current, {
       defaultEdgeType: "line",
       labelFont: font,
@@ -217,31 +244,40 @@ export default function CitationGraph({
       labelRenderedSizeThreshold: 6,
       labelDensity: 0.5,
       labelGridCellSize: 120,
-      // A halo around the letters, as on a map: the text reads over nodes and
-      // edges without a box hiding what is behind it. Near the right edge the
-      // label turns to the node's left.
+      // A halo around the letters, as on a map: the text reads over edges
+      // without a box hiding what is behind it. The label tries the node's
+      // right, left, top and bottom, and takes the first place that covers
+      // nothing; a paper read is always labelled, in its least crowded place.
       defaultDrawNodeLabel: (context, d, settings) => {
         if (typeof d.label !== "string" || !d.label) return;
         const c = colors.current!;
         const size = settings.labelSize;
         context.font = `${settings.labelWeight} ${size}px ${settings.labelFont}`;
         const canvasWidth = context.canvas.clientWidth || context.canvas.width;
+        const canvasHeight = context.canvas.clientHeight || context.canvas.height;
         const width = context.measureText(d.label).width;
         const gap = d.size + 4;
-        let left = d.x + gap;
-        if (left + width > canvasWidth - 8) left = d.x - gap - width;
-        const box: [number, number, number, number] = [left - 2, d.y - size / 2 - 2, width + 4, size + 4];
-        const collides = drawn.some(
-          ([x, y, w, h]) => box[0] < x + w && x < box[0] + box[2] && box[1] < y + h && y < box[1] + box[3],
-        );
-        if (collides && !d.forceLabel) return;
-        drawn.push(box);
+        const spots: Array<{ x: number; base: number }> = [
+          { x: d.x + gap, base: d.y + size / 3 },
+          { x: d.x - gap - width, base: d.y + size / 3 },
+          { x: d.x - width / 2, base: d.y - gap },
+          { x: d.x - width / 2, base: d.y + gap + size * 0.8 },
+        ].filter((s) => s.x >= 4 && s.x + width <= canvasWidth - 4 && s.base - size >= 0 && s.base <= canvasHeight);
+        if (spots.length === 0) return;
+        const scored = spots.map((s) => {
+          const box: Box = [s.x - 2, s.base - size, width + 4, size + 4];
+          return { ...s, box, hits: overlaps(box, d.key) };
+        });
+        const free = scored.find((s) => s.hits === 0);
+        const spot = free ?? (d.forceLabel ? scored.reduce((a, b) => (b.hits < a.hits ? b : a)) : null);
+        if (!spot) return;
+        drawn.push(spot.box);
         context.lineJoin = "round";
         context.lineWidth = 3;
         context.strokeStyle = c.halo;
-        context.strokeText(d.label, left, d.y + size / 3);
+        context.strokeText(d.label, spot.x, spot.base);
         context.fillStyle = c.label;
-        context.fillText(d.label, left, d.y + size / 3);
+        context.fillText(d.label, spot.x, spot.base);
       },
       zIndex: true,
       minCameraRatio: 0.05,
@@ -253,19 +289,29 @@ export default function CitationGraph({
         const base =
           kind === "read" ? (attrs.step ? c.ramp[(attrs.step as number) - 1] : c.unknown) : c[kind];
         const res: Record<string, unknown> = { ...attrs, color: base };
-        // Only papers read and shared works are labelled at rest.
+        // Only papers read and shared works are labelled at rest, and every
+        // paper read is.
         if (kind === "reference" || kind === "author") res.label = "";
+        if (kind === "read") res.forceLabel = true;
         const focus = hovered.current ?? selectedRef.current;
         if (focus) {
           const near = node === focus || graph.areNeighbors(node, focus);
           if (!near) {
-            res.color = c.dim;
-            res.label = "";
-            res.zIndex = 0;
+            // Other papers read stay as small faint dots, so the map keeps its
+            // shape; everything else hides. Neither paints over the lines in focus.
+            if (kind === "read") {
+              res.color = c.faint;
+              res.size = 5;
+              res.label = "";
+              res.forceLabel = false;
+              res.zIndex = 1;
+            } else {
+              res.hidden = true;
+            }
           } else {
             res.zIndex = 4;
             res.label = attrs.label;
-            res.forceLabel = node === focus || kind === "read";
+            res.forceLabel = true;
           }
           if (node === focus) res.highlighted = true;
         }
@@ -296,13 +342,18 @@ export default function CitationGraph({
         const label = node ? node.title : typeof d.label === "string" ? d.label : "";
         if (!label) return;
         context.font = `500 12px ${font}`;
+        const canvasWidth = context.canvas.clientWidth || context.canvas.width;
+        // The card goes on whichever side has room, and is cut to fit there.
+        const rightRoom = canvasWidth - 8 - (d.x + d.size + 6);
+        const leftRoom = d.x - d.size - 6 - 8;
+        const full = context.measureText(label).width + 16;
+        const onRight = full <= rightRoom || (full > leftRoom && rightRoom >= leftRoom);
+        const room = Math.min(340, onRight ? rightRoom : leftRoom) - 16;
         let text = label;
-        while (context.measureText(text).width > 340 && text.length > 4) text = text.slice(0, -2);
+        while (context.measureText(text).width > room && text.length > 4) text = text.slice(0, -2);
         if (text !== label) text = `${text.trimEnd()}…`;
         const width = context.measureText(text).width + 16;
-        const canvasWidth = context.canvas.clientWidth || context.canvas.width;
-        let x = d.x + d.size + 6;
-        if (x + width > canvasWidth - 8) x = Math.max(8, d.x - d.size - 6 - width);
+        const x = onRight ? d.x + d.size + 6 : d.x - d.size - 6 - width;
         const y = d.y - 13;
         context.fillStyle = c.canvas;
         context.strokeStyle = c.line;
@@ -318,6 +369,14 @@ export default function CitationGraph({
     sigmaRef.current = sigma;
     sigma.on("beforeRender", () => {
       drawn = [];
+      discs = [];
+      graph.forEachNode((key, attrs) => {
+        if (attrs.kind !== "read" && attrs.kind !== "shared") return;
+        const display = sigma.getNodeDisplayData(key);
+        if (!display || display.hidden) return;
+        const point = sigma.framedGraphToViewport(display);
+        discs.push([point.x, point.y, sigma.scaleSize(display.size) + 2, key]);
+      });
     });
 
     sigma.on("enterNode", ({ node }) => {
@@ -346,7 +405,7 @@ export default function CitationGraph({
       sigmaRef.current = null;
       graphRef.current = null;
     };
-  }, [nodes, data.edges, showAuthors, span]);
+  }, [nodes, data.edges, showAuthors, showOthers, span]);
 
   // Recolour in place when the theme flips.
   useEffect(() => {
@@ -362,7 +421,8 @@ export default function CitationGraph({
     selectedRef.current = id;
     setSelected(id);
     const point = sigma.getNodeDisplayData(id);
-    if (point) sigma.getCamera().animate({ x: point.x, y: point.y, ratio: 0.35 }, { duration: 450 });
+    // Centre it without zooming, so its neighbours stay in view.
+    if (point) sigma.getCamera().animate({ x: point.x, y: point.y }, { duration: 450 });
     sigma.refresh({ skipIndexation: true });
   };
 
@@ -389,7 +449,7 @@ export default function CitationGraph({
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     const all = [...nodes.values()].filter((n) =>
-      view === "read" ? n.kind === "read" : (n.kind === "shared" || n.kind === "reference") && n.links >= 2,
+      view === "read" ? n.kind === "read" : (n.kind === "shared" || (showOthers && n.kind === "reference")) && n.links >= 2,
     );
     const filtered = q
       ? all.filter((n) => n.title.toLowerCase().includes(q) || n.authors.some((a) => a.toLowerCase().includes(q)))
@@ -397,7 +457,7 @@ export default function CitationGraph({
     return filtered
       .sort((a, b) => (view === "read" ? (b.year ?? 0) - (a.year ?? 0) : b.links - a.links))
       .slice(0, 200);
-  }, [nodes, view, query]);
+  }, [nodes, view, query, showOthers]);
 
   if (nodes.size === 0) {
     return (
@@ -613,10 +673,19 @@ export default function CitationGraph({
               <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: swatch("shared", null) }} />
               Cited by {sharedAt}+ of them <span className="tabular-nums text-ink-3">{counts.shared}</span>
             </li>
-            <li className="flex items-center gap-1.5">
-              <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: swatch("reference", null) }} />
-              Other works cited <span className="tabular-nums text-ink-3">{counts.reference}</span>
-            </li>
+            {counts.reference > 0 && (
+              <li>
+                <label className="flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={showOthers}
+                    onChange={(e) => setShowOthers(e.target.checked)}
+                    className="h-3.5 w-3.5 accent-[rgb(var(--accent))]"
+                  />
+                  Show {counts.reference} other works cited
+                </label>
+              </li>
+            )}
             {counts.author > 0 && (
               <li>
                 <label className="flex items-center gap-1.5">
@@ -666,7 +735,10 @@ export default function CitationGraph({
               </li>
               <li className="flex gap-2.5">
                 <span aria-hidden className="mt-1.5 h-2 w-2 shrink-0 rounded-full" style={{ background: swatch("reference", null) }} />
-                <span>Other works they cite.</span>
+                <span>
+                  The {counts.reference} other works they cite, each by fewer of them, stay hidden until you show them from the
+                  key.
+                </span>
               </li>
             </ul>
             <p className="text-ink-3">Hover a paper to see its links, click it for its record, or pick one from the list.</p>
