@@ -51,9 +51,9 @@ export function Sidebar({ activeRunId, activeReviewId, onNavigate }: {
         <Link
           href="/"
           onClick={onNavigate}
-          className="flex h-9 w-full items-center gap-2 rounded-lg border border-line-strong bg-canvas px-3 text-sm font-medium text-ink shadow-card transition-colors hover:border-ink/30"
+          className="flex h-9 w-full items-center gap-2 rounded-lg bg-accent px-3 text-sm font-medium text-on-accent transition-colors hover:bg-accent-ink"
         >
-          <Plus className="h-4 w-4 text-accent" aria-hidden />
+          <Plus className="h-4 w-4" aria-hidden />
           New run
         </Link>
       </div>
