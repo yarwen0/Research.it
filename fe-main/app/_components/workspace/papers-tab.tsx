@@ -89,7 +89,7 @@ function PaperPanel({ paper, onAsk }: { paper: PaperRecord; onAsk: (q: string) =
   return (
     <div className="flex h-full flex-col">
       <div className="border-b border-line px-6 pb-5 pt-6 pr-12">
-        <SheetTitle className="serif text-[1.375rem] leading-snug text-ink">{paper.title}</SheetTitle>
+        <SheetTitle className="serif text-[1.375rem] font-normal leading-snug text-ink">{paper.title}</SheetTitle>
         <SheetDescription className="mt-2 text-sm text-ink-3">
           {paper.authors.join(", ") || "Unknown authors"}
           {paper.year ? ` · ${paper.year}` : ""}
