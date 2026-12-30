@@ -73,7 +73,7 @@ function palette() {
     unknown: cssColor("ink-3"),
     shared: blend("ink-3", "canvas", 0.55),
     reference: cssColor("line-strong"),
-    author: cssColor("series-3", 0.85),
+    author: blend("series-3", "canvas", 0.85),
     edge: blend("ink", "canvas", 0.16),
     edgeAuthor: blend("series-3", "canvas", 0.25),
     edgeHot: blend("accent", "canvas", 0.85),
@@ -226,18 +226,49 @@ export default function CitationGraph({
         slowDown: 6,
       },
     });
-    // Then nudge apart any circles still lying on each other, leaving room
-    // around each for its label to find a place.
-    if (graph.order < 400) {
-      noverlap.assign(graph, { maxIterations: 400, settings: { margin: 16, ratio: 1.6, expansion: 1.1 } });
+    const font = getComputedStyle(document.body).fontFamily;
+
+    // Then push apart papers whose labels would collide. Each paper read is
+    // treated as a circle wide enough for its circle and half its label, in
+    // the graph's own units: sizes are screen pixels, so they are divided by
+    // how many pixels a graph unit will span once sigma fits the graph to the
+    // canvas. Spreading the graph changes that, so it is measured twice.
+    if (graph.order < 400 && container.current) {
+      const measure = document.createElement("canvas").getContext("2d");
+      if (measure) measure.font = `500 12px ${font}`;
+      const labelWidth = new Map<string, number>();
+      graph.forEachNode((key, attrs) => {
+        if (attrs.kind === "read" && measure) labelWidth.set(key, measure.measureText(attrs.label as string).width);
+      });
+      const room = {
+        w: Math.max(200, container.current.clientWidth - 72),
+        h: Math.max(200, container.current.clientHeight - 72),
+      };
+      for (let pass = 0; pass < 2; pass++) {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        graph.forEachNode((_, a) => {
+          minX = Math.min(minX, a.x); maxX = Math.max(maxX, a.x);
+          minY = Math.min(minY, a.y); maxY = Math.max(maxY, a.y);
+        });
+        const scale = Math.min(room.w / Math.max(1, maxX - minX), room.h / Math.max(1, maxY - minY));
+        noverlap.assign(graph, {
+          maxIterations: 300,
+          settings: { margin: 4 / scale, ratio: 1, expansion: 1.05 },
+          inputReducer: (key, attrs) => ({
+            x: attrs.x,
+            y: attrs.y,
+            size: ((attrs.size ?? 2) + (labelWidth.get(key) ?? 0) * 0.55) / scale,
+          }),
+        });
+      }
     }
     graphRef.current = graph;
-
-    const font = getComputedStyle(document.body).fontFamily;
     // Label boxes drawn this frame, and the discs of the labelled nodes, so a
     // label goes where it covers neither another label nor another paper.
     type Box = [number, number, number, number];
     let drawn: Box[] = [];
+    // Each node's own label box, which its hover card may cover.
+    let ownBox = new Map<string, Box>();
     let discs: Array<[number, number, number, string]> = [];
     let discsReady = false;
     // Read once per frame, at the first label: sigma has positioned the
@@ -258,7 +289,11 @@ export default function CitationGraph({
       discsReady = true;
     };
     const overlaps = (b: Box, key: string) =>
-      drawn.filter(([x, y, w, h]) => b[0] < x + w && x < b[0] + b[2] && b[1] < y + h && y < b[1] + b[3]).length +
+      drawn.filter(
+        (box) =>
+          box !== ownBox.get(key) &&
+          b[0] < box[0] + box[2] && box[0] < b[0] + b[2] && b[1] < box[1] + box[3] && box[1] < b[1] + b[3],
+      ).length +
       discs.filter(([cx, cy, r, k]) => {
         if (k === key) return false;
         const nx = Math.max(b[0], Math.min(cx, b[0] + b[2]));
@@ -313,6 +348,7 @@ export default function CitationGraph({
         const spot = free ?? (d.forceLabel ? scored.reduce((a, b) => (b.hits < a.hits ? b : a)) : null);
         if (!spot) return;
         drawn.push(spot.box);
+        ownBox.set(d.key, spot.box);
         context.lineJoin = "round";
         context.lineWidth = 3;
         context.strokeStyle = c.halo;
@@ -384,18 +420,36 @@ export default function CitationGraph({
         if (!label) return;
         context.font = `500 12px ${font}`;
         const canvasWidth = context.canvas.clientWidth || context.canvas.width;
-        // The card goes on whichever side has room, and is cut to fit there.
-        const rightRoom = canvasWidth - 8 - (d.x + d.size + 6);
-        const leftRoom = d.x - d.size - 6 - 8;
-        const full = context.measureText(label).width + 16;
-        const onRight = full <= rightRoom || (full > leftRoom && rightRoom >= leftRoom);
-        const room = Math.min(340, onRight ? rightRoom : leftRoom) - 16;
-        let text = label;
-        while (context.measureText(text).width > room && text.length > 4) text = text.slice(0, -2);
-        if (text !== label) text = `${text.trimEnd()}…`;
-        const width = context.measureText(text).width + 16;
-        const x = onRight ? d.x + d.size + 6 : d.x - d.size - 6 - width;
-        const y = d.y - 13;
+        const canvasHeight = context.canvas.clientHeight || context.canvas.height;
+        if (!discsReady) readDiscs();
+        // The card tries the node's right, left, top and bottom, cut to fit
+        // the room on that side, and takes the first that covers no label or
+        // paper; failing that, the side with the most room.
+        const fit = (room: number) => {
+          let text = label;
+          while (context.measureText(text).width > room - 16 && text.length > 4) text = text.slice(0, -2);
+          return text === label ? text : `${text.trimEnd()}…`;
+        };
+        const widthOf = (text: string) => context.measureText(text).width + 16;
+        const clampX = (x: number, w: number) => Math.max(8, Math.min(x, canvasWidth - 8 - w));
+        const sides = [
+          { room: canvasWidth - 8 - (d.x + d.size + 6), place: () => [d.x + d.size + 6, d.y - 13] },
+          { room: d.x - d.size - 6 - 8, place: (w: number) => [d.x - d.size - 6 - w, d.y - 13] },
+          { room: canvasWidth - 16, place: (w: number) => [clampX(d.x - w / 2, w), d.y - d.size - 6 - 26] },
+          { room: canvasWidth - 16, place: (w: number) => [clampX(d.x - w / 2, w), d.y + d.size + 6] },
+        ]
+          .map((side) => {
+            const text = fit(Math.min(340, side.room));
+            const width = widthOf(text);
+            const [x, y] = side.place(width);
+            const box: Box = [x, y, width, 26];
+            const inside = side.room >= 60 && y >= 0 && y + 26 <= canvasHeight;
+            return { text, width, x, y, inside, hits: inside ? overlaps(box, d.key) : Infinity, room: side.room };
+          });
+        const card =
+          sides.find((side) => side.inside && side.hits === 0) ??
+          sides.slice(0, 2).reduce((a, b) => (b.room > a.room ? b : a));
+        const { text, width, x, y } = card;
         context.fillStyle = c.canvas;
         context.strokeStyle = c.line;
         context.lineWidth = 1;
@@ -410,6 +464,7 @@ export default function CitationGraph({
     sigmaRef.current = sigma;
     sigma.on("beforeRender", () => {
       drawn = [];
+      ownBox = new Map();
       discsReady = false;
     });
     sigma.refresh();
