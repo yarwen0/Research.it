@@ -1,459 +1,472 @@
 ---
 name: Research.it
-description: Research gap discovery kept as a lab notebook. Green computation paper, blue-black ink, one red margin rule.
+description: A calm research workspace in Elicit's manner. White work area, deep teal ink, one teal accent, papers as a table, and every chart in one system.
 colors:
   # Light theme (:root). The source is fe-main/app/globals.css, where every
-  # colour is stored as RGB channels so Tailwind opacity modifiers work.
-  paper: "#EDF3E4"
-  sheet: "#F8FBF4"
-  sheet-2: "#F1F6EA"
-  rule: "#C9DBBF"
-  rule-strong: "#788B6E"
-  ink: "#1D2B3A"
-  ink-2: "#465244"
-  ink-3: "#5D6A5A"
-  margin: "#C8463D"
-  margin-ink: "#A8322B"
-  pen: "#234AA0"
-  rail: "#1D2B3A"
-  rail-ink: "#E2EADC"
-  rail-ink-2: "#B0BEAF"
-  rail-line: "#344556"
+  # colour is stored as RGB channels so Tailwind opacity modifiers work
+  # (`bg-ink/10`). fe-main/tailwind.config.js maps each to a utility name.
+  canvas: "#FFFFFF"
+  surface: "#FCFCF8"
+  surface-2: "#F4F3EE"
+  sidebar: "#F8F8F5"
+  line: "#E7E6E0"
+  line-strong: "#CFCDC4"
+  ink: "#083D44"
+  ink-2: "#375458"
+  ink-3: "#5C7174"
+  accent: "#006572"
+  accent-ink: "#004E58"
+  accent-soft: "#E3F1F2"
+  on-accent: "#FFFFFF"
   warn: "#8A5C00"
-  warn-bg: "#F6E9BE"
-  ok: "#2E6B3A"
-  danger: "#A8322B"
-  danger-bg: "#F8E2DC"
-  grid: "#C4D8BA"
-  grid-fine: "#DEEAD6"
-  series-1: "#2F62C8"
-  series-2: "#E0622F"
-  series-3: "#1C9E6E"
-  series-4: "#B98200"
-  series-5: "#D9689A"
-  series-6: "#2F7F1F"
-  series-7: "#5B47B0"
-  series-8: "#A0522D"
-  # Dark theme (.dark on <html>): the same notebook at night.
-  paper-dark: "#111A16"
-  sheet-dark: "#17231E"
-  sheet-2-dark: "#1D2B25"
-  rule-dark: "#2C3D35"
-  rule-strong-dark: "#66806F"
-  ink-dark: "#E4ECDE"
-  ink-2-dark: "#B4C1B1"
-  ink-3-dark: "#94A391"
-  margin-dark: "#D66256"
-  margin-ink-dark: "#EC8073"
-  pen-dark: "#8CACFF"
-  rail-dark: "#0F1724"
-  rail-ink-dark: "#E4ECDE"
-  rail-ink-2-dark: "#8F9E8D"
-  rail-line-dark: "#222F42"
+  warn-bg: "#FBF2D6"
+  ok: "#1F7A4A"
+  danger: "#B4232C"
+  danger-bg: "#FBE7E6"
+  series-1: "#00879C"
+  series-2: "#CC6F1F"
+  series-3: "#4A63C9"
+  series-4: "#A8861A"
+  series-5: "#C25B8E"
+  series-6: "#3F9142"
+  series-7: "#7B52B9"
+  series-8: "#D4583F"
+  seq-1: "#79BEC6"
+  seq-2: "#4EAAB5"
+  seq-3: "#23909D"
+  seq-4: "#0A7380"
+  seq-5: "#085A64"
+  seq-6: "#083D44"
+  # Dark theme (.dark on <html>): the same roles, with the ramp running dim
+  # to bright.
+  canvas-dark: "#0F1A1B"
+  surface-dark: "#152224"
+  surface-2-dark: "#1C2B2D"
+  sidebar-dark: "#0B1516"
+  line-dark: "#24363A"
+  line-strong-dark: "#3A5157"
+  ink-dark: "#E4EEEC"
+  ink-2-dark: "#B5C5C3"
+  ink-3-dark: "#8CA19F"
+  accent-dark: "#4FB8C4"
+  accent-ink-dark: "#7FD0D8"
+  accent-soft-dark: "#173A3E"
+  on-accent-dark: "#062A2F"
   warn-dark: "#E6B85C"
   warn-bg-dark: "#3A2E14"
-  ok-dark: "#7DC08A"
-  danger-dark: "#EC8073"
-  danger-bg-dark: "#3C1C18"
-  grid-dark: "#26362E"
-  grid-fine-dark: "#1C2923"
-  series-1-dark: "#5B8FE8"
-  series-2-dark: "#D3612F"
-  series-3-dark: "#27A877"
-  series-4-dark: "#B07A00"
-  series-5-dark: "#D45C8E"
-  series-6-dark: "#3E9A2E"
-  series-7-dark: "#8878DE"
-  series-8-dark: "#C97A4A"
+  ok-dark: "#6EC48C"
+  danger-dark: "#F08078"
+  danger-bg-dark: "#3E1C1A"
+  series-1-dark: "#1A98AB"
+  series-2-dark: "#D47527"
+  series-3-dark: "#677CDC"
+  series-4-dark: "#B08F22"
+  series-5-dark: "#CC6699"
+  series-6-dark: "#4B9A4C"
+  series-7-dark: "#8F6FD2"
+  series-8-dark: "#DB6248"
+  seq-1-dark: "#1D5A61"
+  seq-2-dark: "#1F7480"
+  seq-3-dark: "#22909D"
+  seq-4-dark: "#3FADB9"
+  seq-5-dark: "#6CC6CF"
+  seq-6-dark: "#A6E0E4"
 typography:
   display:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "3.5rem"
-    fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: "-0.015em"
-    fontVariation: "'wdth' 80"
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "2.875rem"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "2.375rem"
-    fontWeight: 700
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "2.25rem"
+    fontWeight: 400
     lineHeight: 1.25
     letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 80"
-  title-lg:
-    fontFamily: "Archivo, system-ui, sans-serif"
+  headline-small:
+    fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: "1.5rem"
-    fontWeight: 700
-    lineHeight: 1.375
-    letterSpacing: "-0.025em"
+    fontWeight: 400
+    lineHeight: "2rem"
+    letterSpacing: "-0.01em"
   title:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "1.375rem"
+    fontWeight: 400
+    lineHeight: 1.375
+    letterSpacing: "-0.01em"
+  title-small:
+    fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: "1.0625rem"
-    fontWeight: 600
+    fontWeight: 400
+    lineHeight: 1.375
+    letterSpacing: "-0.01em"
+  body-large:
+    fontFamily: "Special Gothic, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
     lineHeight: "1.625rem"
   body:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "Special Gothic, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: "1.5rem"
-    fontFeature: "'kern', 'liga', 'calt'"
-  body-sm:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFeature: "\"kern\", \"liga\", \"calt\""
+  body-small:
+    fontFamily: "Special Gothic, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: "1.25rem"
-  caption:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 400
-    lineHeight: "1rem"
+  control:
+    fontFamily: "Special Gothic, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 500
+    lineHeight: "1.25rem"
   label:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "Special Gothic, system-ui, sans-serif"
     fontSize: "0.75rem"
-    fontWeight: 600
+    fontWeight: 500
     lineHeight: "1rem"
-    letterSpacing: "0.08em"
-    fontVariation: "'wdth' 72"
-  margin-note:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 600
-    lineHeight: "1.5rem"
-    letterSpacing: "0.06em"
-    fontVariation: "'wdth' 72"
-    fontFeature: "'tnum'"
   mono:
     fontFamily: "JetBrains Mono, ui-monospace, monospace"
-    fontSize: "13.5px"
+    fontSize: "0.75rem"
     fontWeight: 400
-    lineHeight: "21px"
+    lineHeight: 1.625
 rounded:
   sm: "4px"
-  md: "5px"
-  lg: "6px"
+  md: "6px"
+  lg: "8px"
+  xl: "12px"
   full: "9999px"
 spacing:
-  margin-note: "4.75rem"
-  margin-gap: "1.5rem"
-  margin-note-narrow: "2.75rem"
-  margin-gap-narrow: "1rem"
-  rail: "16.5rem"
-  page-max: "88rem"
-  page-gutter: "1rem"
-  page-gutter-sm: "1.5rem"
-  page-gutter-lg: "2.5rem"
-  sheet-pad: "1.25rem"
-  sheet-pad-lg: "1.75rem"
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "24px"
+  2xl: "32px"
+  sidebar: "16rem"
 components:
   button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.sheet}"
-    rounded: "{rounded.md}"
-    height: "36px"
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.control}"
+    rounded: "{rounded.lg}"
     padding: "0 16px"
-  button-primary-sm:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.sheet}"
-    rounded: "{rounded.md}"
-    height: "32px"
-    padding: "0 12px"
-  button-primary-lg:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.sheet}"
-    rounded: "{rounded.md}"
-    height: "44px"
-    padding: "0 20px"
+    height: "36px"
+  button-primary-hover:
+    backgroundColor: "{colors.accent-ink}"
   button-outline:
-    backgroundColor: "{colors.sheet}"
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    height: "36px"
+    typography: "{typography.control}"
+    rounded: "{rounded.lg}"
     padding: "0 16px"
-  button-outline-hover:
-    backgroundColor: "{colors.sheet-2}"
-    textColor: "{colors.ink}"
-  input-topic:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "12px 16px"
-  input-field:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
     height: "36px"
+  button-outline-hover:
+    backgroundColor: "{colors.surface-2}"
+  button-small:
     padding: "0 12px"
-  size-option:
+    height: "32px"
+  icon-button:
+    textColor: "{colors.ink-3}"
+    rounded: "{rounded.md}"
+    size: "32px"
+  field:
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
+    typography: "{typography.body-small}"
     rounded: "{rounded.lg}"
-    padding: "12px 16px"
-  size-option-selected:
-    backgroundColor: "{colors.sheet}"
+    padding: "0 12px"
+    height: "36px"
+  composer:
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
+    typography: "{typography.body-large}"
+    rounded: "{rounded.xl}"
+    padding: "16px"
+  segmented-control:
+    backgroundColor: "{colors.surface-2}"
     rounded: "{rounded.lg}"
-    padding: "12px 16px"
-  tag:
-    textColor: "{colors.ink-2}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.full}"
-    padding: "2px 8px"
-  tag-pen:
-    textColor: "{colors.pen}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.full}"
-    padding: "2px 8px"
-  chip-example:
-    textColor: "{colors.ink-2}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.full}"
-    padding: "4px 12px"
-  chip-example-hover:
-    textColor: "{colors.pen}"
-  citation-chip:
-    textColor: "{colors.pen}"
-    rounded: "{rounded.sm}"
-    height: "1.15rem"
-    padding: "0 4px"
+    padding: "2px"
+  segmented-control-selected:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "6px 12px"
   tab:
     textColor: "{colors.ink-3}"
-    typography: "{typography.body-sm}"
-    padding: "8px 12px 10px"
-  tab-selected:
+    typography: "{typography.control}"
+    padding: "8px 0 12px"
+  tab-active:
     textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    padding: "8px 12px 10px"
-  rail:
-    backgroundColor: "{colors.rail}"
-    textColor: "{colors.rail-ink}"
-    width: "{spacing.rail}"
-  rail-new-run:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+  count-badge:
+    backgroundColor: "{colors.surface-2}"
+    textColor: "{colors.ink-3}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: "1px 6px"
+  count-badge-active:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-ink}"
+  tag:
+    backgroundColor: "{colors.surface-2}"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.label}"
     rounded: "{rounded.md}"
-    height: "36px"
-  rail-entry:
-    textColor: "{colors.rail-ink}"
-    rounded: "{rounded.md}"
-    padding: "8px 32px 8px 8px"
-  rail-entry-active:
-    backgroundColor: "{colors.rail-line}"
-    textColor: "{colors.rail-ink}"
-    rounded: "{rounded.md}"
-    padding: "8px 32px 8px 8px"
-  sheet-card:
-    backgroundColor: "{colors.sheet}"
+    padding: "2px 6px"
+  tag-accent:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-ink}"
+  chip:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.body-small}"
+    rounded: "{rounded.full}"
+    padding: "4px 12px"
+  chip-selected:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-ink}"
+  citation-marker:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-ink}"
+    rounded: "{rounded.sm}"
+    padding: "0 4px"
+    height: "18px"
+  panel:
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.sheet-pad}"
-  sheet-card-detail:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.sheet-pad-lg}"
+    rounded: "{rounded.xl}"
+    padding: "24px"
+  panel-quiet:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.xl}"
+    padding: "24px"
+  sidebar:
+    backgroundColor: "{colors.sidebar}"
+    textColor: "{colors.ink-2}"
+    width: "{spacing.sidebar}"
+  table-header:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink-3}"
+    typography: "{typography.control}"
+    padding: "10px 12px"
+  table-cell:
+    textColor: "{colors.ink-2}"
+    typography: "{typography.body-small}"
+    padding: "12px"
+  table-row-selected:
+    backgroundColor: "{colors.accent-soft}"
   notice-survived:
     backgroundColor: "{colors.warn-bg}"
     textColor: "{colors.warn}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.lg}"
     padding: "12px 16px"
   notice-fatal:
     backgroundColor: "{colors.danger-bg}"
     textColor: "{colors.danger}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.xl}"
     padding: "16px 20px"
-  dialog:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "24px"
 ---
 
 # Design System: Research.it
 
 ## Overview
 
-**Creative North Star: "The Lab Notebook"**
+**Creative North Star: "The Calm Research Workspace"**
 
-Every run is an entry in a lab notebook: dated, numbered, written while it happens, each finding ruled off at the margin. The page is eye-ease green computation paper. Work sits on near-white, green-tinted sheets laid on top of it. Text is blue-black ink, with pencil grey-green for anything secondary. A dark ink binding runs down the left as the rail and indexes past runs as numbered entries (No. 1, No. 2). One red rule runs down each work column, and whatever orders that column (a stage number, G1, Q1, a time since the run started, a paper's year) is written in red to its left.
+Research.it is a working tool that a researcher keeps coming back to, built the way Elicit builds one. A white work area sits beside a warm off-white sidebar. Text is set in deep teal ink, and one teal marks the places where something can be done. A run's papers form a table with one column per extracted field, gaps come first in the results, and the citation graph works the way Connected Papers does: a list, a canvas and a details pane. The density is for operating, not browsing. Reading text is 15px, tables are 13px, structure comes from warm hairlines, and panels have room without feeling airy.
 
-The density is for operating, not browsing: a 15px reading size, 36px controls, and long lists divided by feint 1px rules instead of boxed into cards. Ornament is limited to what a notebook already has: the margin rule, ruled dividers, graph paper under the one view that is a drawing (the citation graph), and ink settling as an entry is written. Both themes are the same notebook. By day it is green paper; at night it is a green-black slate with pale ink, and every colour swaps through one set of variables.
+The type is a quiet pair. Special Gothic, a plain grotesque, sets the whole interface. Source Serif 4 at regular weight is used only to name things: the page, a section, a gap, a paper, a chart. Every chart takes its colours from the same tokens, from bar charts to the Sankey to the citation graph. Series take one categorical set in a fixed order. Counts, years and ordered stages take one teal ramp. Grids are light and titles are in sentence case.
 
-The system refuses the look AI research tools ship: a centered chat box, sparkles, blue-purple gradients. Asking the papers happens in a left-aligned question field, and the answers come back as numbered entries in the margin, Q1, Q2, not as chat bubbles.
+This system replaced a lab-notebook world of green computation paper, a red margin rule, condensed field labels, graph-paper grids and chart libraries left in their own default styles. The user rejected that look, and none of it comes back.
 
 **Key Characteristics:**
-- Green computation-paper ground with near-white, green-tinted sheets on top.
-- Blue-black ink for text, the primary button and the rail's binding.
-- One red margin rule per work column, with entry numbers, times and stage names hung to its left.
-- Ballpoint blue for links, focus, selection, the caret and citations.
-- One variable family, Archivo, at two widths: condensed caps for printed field labels, normal width for reading.
-- Flat, paper-on-paper depth: 1px rules and one soft sheet shadow.
-- Eight data inks in a fixed order, validated for colour-vision deficiency in both themes.
+- White canvas, warm off-white sidebar and panels, warm grey hairlines.
+- Deep teal ink in three steps, and no black text.
+- One teal accent, kept for actions, links, focus, selection and active states.
+- A regular-weight serif for titles only, a plain grotesque for everything else, and tabular figures for counts.
+- Radii of 8px for controls and 12px for panels, with full pills for chips and counts.
+- Two shadows tinted with the ink: card and float.
+- One chart system: categorical colours in a fixed order, one ordinal teal ramp, sentence case.
 
 ## Colors
 
-A notebook's materials: green paper, near-white sheets, blue-black ink, pencil, one red margin rule and a ballpoint pen, plus eight data inks kept for charts and the citation graph. Every token has a light and a dark value (`-dark` keys above), and both are applied by toggling `.dark` on `<html>`.
+Warm paper tones under cool deep-teal ink, with one saturated teal for actions and a separate, validated set of colours for data.
 
 ### Primary
-- **Blue-Black Ink** (#1D2B3A; night #E4ECDE): body text and headings, the fill of the primary button (with sheet-coloured text), the 2px underline of the selected tab, the border of the selected run size. At night the ink turns pale, so the primary button becomes a pale ink button on the slate. Ink on paper measures 12.7:1 by day and 14.7:1 at night.
-
-### Secondary
-- **Ballpoint Blue** (#234AA0; night #8CACFF): links, the 2px focus outline (2px offset), text selection at 20%, the caret, the live dot beside "Research in progress", citation chips ([S1]), the keywords a gap was written from, the focus border on fields, hover on example chips. 7.2:1 or better on paper and sheet in both themes.
-
-### Tertiary
-- **Margin Red** (#C8463D; night #D66256): the 1px margin rule, drawn at 75% opacity, and the dot beside a stage that is under way.
-- **Margin-Note Red** (#A8322B; night #EC8073): numbers, times and names hung in the margin, the spinner on the running stage, the active line number in the LaTeX editor. 5.9:1 on paper by day, 6.7:1 at night.
+- **Action Teal** (#006572): the one primary button on a screen (Start run, New run, Draft a review from it, Ask, Compile), links and inline text actions ("Try again", "Show all 40 terms"), the 2px focus outline, the active tab's underline, the caret, the done and running marks in a run's stages, and the composer's focus border at 60%. It has 6.76:1 contrast on white.
+- **Pressed Teal** (#004E58): the primary button's hover. It is also the text colour on Pale Teal Wash (selected chips, accent tags, citation markers, the active tab's count) and the hover colour of a paper title in the table.
+- **Pale Teal Wash** (#E3F1F2): marks selection and highlights. It fills the selected table row, the chart chosen in the Trends list, the selected gap (at 60%), the column chips that are on, the accent tags that show the terms a gap is built on, citation markers, and the peak of the brand mark.
+- **On Teal** (#FFFFFF): text and icons on Action Teal.
 
 ### Neutral
-- **Computation-Paper Green** (#EDF3E4; night #111A16): the page ground. It is also the fill of the rail's New run button, which reads as a paper label stuck on the binding.
-- **Green-Tinted Sheet** (#F8FBF4; night #17231E): anything laid on the paper: fields, record and detail cards, the chart panel, graph overlays, dialogs. It is also the text colour on ink buttons.
-- **Sheet Shade** (#F1F6EA; night #1D2B25): hover on outline buttons and menu rows, the editor's current line, empty heat-table cells.
-- **Feint Rule** (#C9DBBF; night #2C3D35): every 1px border and divider. It is the default border colour of every element.
-- **Pencil Rule** (#788B6E; night #66806F): borders of fields and outline buttons, chart axes and ticks, scrollbar thumbs. 3.5:1 on sheet, enough to mark a control's edge.
-- **Pencil Grey-Green** (#465244; night #B4C1B1): secondary prose such as ledes, abstracts and log lines.
-- **Faded Pencil** (#5D6A5A; night #94A391): metadata, captions, placeholders, record field labels, pending stages. Still 5.05:1 on paper by day and 6.7:1 at night.
-- **Ink Binding** (#1D2B3A; night #0F1724), **Binding Text** (#E2EADC; night #E4ECDE), **Binding Pencil** (#B0BEAF; night #8F9E8D), **Binding Seam** (#344556; night #222F42): the rail, its text, its secondary text, and the fill of its active row and its dividers. Binding Pencil holds 5.1:1 on the active row's seam by day, so a run's date and paper count stay legible at 11 to 12px. By day the binding is the same blue-black as the ink. At night it is a blue-black darker than the slate, so the rail still reads as a separate cover.
-- **Graph-Paper Major / Minor** (#C4D8BA / #DEEAD6; night #26362E / #1C2923): the 100px and 20px lines of the graph paper under the citation graph.
+- **Work-Area White** (#FFFFFF): the page, cards, panels, fields and chart panels.
+- **Warm Panel White** (#FCFCF8): the papers table header, row hover, empty states, chips at rest and the graph's list pane.
+- **Warm Stone** (#F4F3EE): the segmented control's track, plain tags, count badges at rest, bar tracks, empty cells in the heat table, and hover on ghost and icon controls.
+- **Sidebar Off-White** (#F8F8F5): the sidebar, the mobile top bar (at 95% with a backdrop blur) and the browser's theme colour.
+- **Warm Hairline** (#E7E6E0): the default colour of every border and divider (set on `*`), and chart grid lines.
+- **Warm Rule Grey** (#CFCDC4): borders of fields and outline buttons, axis lines and ticks, the scrollbar thumb, and the graph's "other works cited" dots.
+- **Deep Teal Ink** (#083D44): body text and every title, at 11.9:1 on white. It is also the deep end of the teal ramp.
+- **Slate Teal Ink** (#375458): secondary text, table cells, legend and key labels.
+- **Muted Teal-Grey** (#5C7174): metadata, field labels, axis tick labels, placeholders and counts beside a bar. It has at least 4.85:1 contrast on every light surface.
 
 ### Status
-- **Ochre Caution** (#8A5C00 on #F6E9BE; night #E6B85C on #3A2E14): what a run survives, such as an unreadable paper, arXiv throttling or a waking API. Used for notices and for log lines prefixed "Noted and carried on".
-- **Done Green** (#2E6B3A; night #7DC08A): the check on a finished stage, the "API ready" dot, the run-complete line.
-- **Fatal Red** (#A8322B on #F8E2DC; night #EC8073 on #3C1C18): what ends something, such as a failed run, a fatal log line (semibold, "Ended the run:"), the empty-topic hint, an unreachable API. It shares Margin-Note Red's value in both themes.
+- **Amber Ink on Amber Wash** (#8A5C00 on #FBF2D6, 5.20:1): what a run survives. It is used for the API waking up, "N problems noted; the run carried on", and log lines that begin "Noted and carried on:".
+- **Leaf Green** (#1F7A4A): the "API ready" dot, and the "Research complete" notice on a 6% green tint.
+- **Brick Red on Brick Wash** (#B4232C on #FBE7E6, 5.49:1): what ends a run. It is used for the "Research failed" alert, log lines that begin "Ended the run:", LaTeX compile failures and the ring around an empty composer.
 
-### Data Series
-Eight inks a notebook collects, used in this order: **Series Blue** (series-1), **Vermilion** (series-2), **Green-Teal** (series-3), **Ochre** (series-4), **Rose** (series-5), **Leaf Green** (series-6), **Violet** (series-7), **Sienna** (series-8). Every slot holds at least 3:1 against the sheet in both themes. A chart with one measure (papers per topic, papers per dataset, the heat table) uses series-1 alone. The heat table scales series-1's opacity from 0.1 to 0.9. The citation graph maps papers read to series-1, works cited by several papers read to series-4, authors to series-3 at 80%, and every other reference to Faded Pencil at 55%.
+### Data
+- **Categorical series** (series-1 to series-8: #00879C lagoon, #CC6F1F copper, #4A63C9 cornflower, #A8861A ochre, #C25B8E orchid, #3F9142 fern, #7B52B9 violet, #D4583F vermilion): series are assigned in this order, never by taste. Each theme's set passes the dataviz validator: lightness band, chroma floor, adjacent CVD ΔE ≥ 8.9, normal-vision ΔE ≥ 20.3, and at least 3:1 contrast on its surface. The lowest is series-4 at 3.35:1 on the light panel, and series-7 at 4.18:1 on the dark one. Series-1 also fills single-series bars (topics, datasets, recurring terms). Series-3 marks authors in the graph.
+- **Teal ramp** (seq-1 to seq-6, #79BEC6 to #083D44): an ordinal ramp for magnitude, years and ordered stages, light to deep. Its light end reaches only 2.10:1 on white, so it encodes order and never carries meaning alone. Every use has a printed value, a label or a "Fewer / More" or year key beside it.
+
+### Dark theme
+The `.dark` class swaps every role in place (the `-dark` keys above). The canvas is #0F1A1B, the sidebar is darker than the canvas at #0B1516, and the ink turns pale (#E4EEEC). The accent brightens to #4FB8C4, with dark teal (#062A2F) for text on it. The teal ramp flips to run from dim to bright (#1D5A61 to #A6E0E4; the light end is 2.09:1 on #152224), so "more" always has the stronger contrast against the surface. The categorical set moves to its dark-validated twin.
 
 ### Named Rules
-**The One Red Rule.** Red belongs to the margin: the rule, at 75% opacity, and the notes hung to its left. Away from the margin, red means something failed. It never colours data, counts, chart series or graph nodes.
+**The Teal Means Act Rule.** The accent family appears only on actions, links, focus, selection and active states: the primary button, a link, the focus outline, the active tab, a selected row or item, a running or finished stage. It never decorates a heading, a border at rest or a background area, and it never stands for data. Data teal is series-1 and the ramp, not the accent. The brand mark is the one exception.
 
-**The Ordered Inks Rule.** Series colours are assigned in order from series-1 and never picked by taste. The order is part of the palette: adjacent pairs pass the colour-vision-deficiency and normal-vision floors in both themes (light against the sheet #F8FBF4, dark against #17231E), and slots 1 to 3 pass every pairing. A chart that needs more than three series relies on adjacency, so its series stay in palette order.
+**The Fixed Order Rule.** Chart series take series-1, series-2, and so on in that order. Neighbours were validated as pairs, so skipping or reordering colours breaks the colour-vision guarantee.
 
-**The Ballpoint Rule.** Pen blue is the ballpoint: links, focus, selection, the caret, citations and the keywords behind a gap. It is never a heading colour, a large fill or part of a gradient.
+**The Ordinal Ramp Rule.** Anything ordered (counts in a cell, a paper's year, a Sankey column) takes a step of seq-1 to seq-6. Anything unordered takes the categorical set. The ramp is never used for text.
+
+**The Quiet Survives, Loud Ends Rule.** A problem the run carries on past is amber, inline and calm. A problem that ends the run is brick red, sits in a `role="alert"` box and offers the next step ("Run it again", "Change the topic"). The two never share a colour.
 
 ## Typography
 
-**Display Font:** Archivo (variable weight and width, loaded with next/font as `--font-archivo`; fallback system-ui, sans-serif)
-**Body Font:** Archivo at normal width
-**Label/Mono Font:** Archivo condensed for labels; JetBrains Mono only for LaTeX source and compiler output
+**Display Font:** Source Serif 4 (with Georgia, serif), optical sizing on
+**Body Font:** Special Gothic (with system-ui, sans-serif)
+**Label/Mono Font:** JetBrains Mono (with ui-monospace), only for LaTeX compile output
 
-**Character:** One grotesque at two widths covers both the printed form and what was written on it. Condensed caps are the notebook's pre-printed field names. Normal width is the writing. Headlines borrow the condensed axis, bold and slightly tightened, so a run's topic sits on the page like the label on a notebook's spine.
+**Character:** A book serif at regular weight gives the page and its findings a reading voice. Special Gothic, the grotesque Elicit uses, does the interface work without any personality of its own. The contrast between them is in their roles, not their weight. The sans works at 400 and 500. Weight 600 is kept for the wordmark, error headings and the tiny numerals in citation markers and stage discs.
 
 ### Hierarchy
-- **Display** (700, wdth 80, 2.375rem rising to 3rem at 640px and 3.5rem at 1024px, line-height 1.05, -0.015em): the home page h1 only, held to 18ch.
-- **Headline** (700, wdth 80, 1.875rem rising to 2.375rem at 640px, line-height 1.25, -0.01em): the h1 of a run (its topic), of the running view and of the review editor.
-- **Title-lg** (700, 1.25rem rising to 1.5rem at 640px, line-height 1.375, -0.025em): the heading of the selected gap.
-- **Title** (600, 1.0625rem, 1.625rem line): panel and section headings, stage names, chart titles.
-- **Body** (400, 0.9375rem, 1.5rem line, kerning, ligatures and contextual alternates on): reading text. Long prose (ledes, abstracts, answers) opens up to a 1.625 line-height and is capped between 58ch and 72ch.
-- **Body-sm** (400 to 600, 0.8125rem, 1.25rem line): the working size for metadata, lists, controls, tabs and buttons. Buttons and tabs set it at 600.
-- **Caption** (400, 0.75rem, 1rem line): the API status line and footnotes under records and answers. Tags set it at 500.
-- **Label** (600, 0.75rem, 1rem line, 0.08em, uppercase, wdth 72): the names of fields and sections, such as TOPIC, NOTEBOOK, PROBLEM, CITED and DATASET.
-- **Margin note** (600, 0.75rem, 1.5rem line, 0.06em, uppercase, wdth 72, tabular figures, right-aligned, Margin-Note Red): G1, Q1, 0:42, 2026, stage numbers, and the field names on the new-run form.
-- **Mono** (JetBrains Mono, 13.5px, 21px line): the LaTeX editor and compile errors. Nowhere else.
-
-Charts and the citation graph use the interface face too: axis labels, chart keys and node labels all inherit Archivo. Axis titles are set as field labels (11px, 600, uppercase, 0.08em, wdth 72, Faded Pencil); the value axis drops its line and ticks and reads off the ruled grid. A chart with two or more series carries a key above it: each series name beside a 20px by 3px stroke of its ink, in place of the library's coloured squares.
+- **Display** (Source Serif 4 400, 2.875rem, 2.25rem below 640px, line-height 1.1, -0.01em): the home page's single h1, "Find the open problems in a field", and the Review editor's empty state.
+- **Headline** (400, 2.25rem, 1.875rem below 640px, line-height 1.25): a run's topic, as the h1 of the live run and the results workspace.
+- **Headline small** (400, 1.5rem, 2rem line): section titles ("How a run works") and the h1 of full-height tools (the full-screen graph, an open review).
+- **Title** (400, 1.375rem, line-height 1.375): gap titles (1.625rem from 640px), titles in the paper side panel, and chart titles.
+- **Title small** (400, 1.0625rem, line-height 1.375): the selected paper in the graph, "How to read the graph", and a question asked in Ask the papers.
+- **Body large** (Special Gothic 400, 1.0625rem, 1.625rem line): the home intro from 640px, and the composer's topic field (1.75rem line).
+- **Body** (400, 0.9375rem, 1.5rem line): reading text. Measures are 60ch for the intro, 68ch for abstracts and 70ch for chart descriptions and answers.
+- **Body small** (400, 0.8125rem, 1.25rem line): tables, lists, metadata lines, keys and legends.
+- **Control** (500, 0.8125rem, 1.25rem line): buttons, tabs, segmented options and table headers. Card headings and list titles use weight 500 at body size, in the sans.
+- **Label** (500, 0.75rem, 1rem line, Muted Teal-Grey, sentence case): the name of a field above its value ("Problem", "Methods · 4"), sidebar section heads, tags and the "Try" lead-in.
+- **Mono** (JetBrains Mono 400, 0.75rem, line-height 1.625): compile errors in the review editor.
 
 ### Named Rules
-**The Two Widths Rule.** Condensed is for what the notebook printed (field labels, margin notes, counts in tabs, the wordmark) and for headlines. Reading text is always normal width. A label is never set at normal width, and a sentence is never set condensed.
+**The Regular Serif Rule.** Source Serif 4 is used only at weight 400, and only for page, section, gap, paper-panel and chart titles, plus the asked question and the graph's selected paper. It is never bold, never used for body text, and never used on a button, label or table.
 
-**The Tabular Figures Rule.** Counts, times, years and entry numbers use tabular figures so that a column of them lines up. Tables get them by default.
+**The Sentence Case Rule.** Every title, chart title, axis title, series name, label and button is in sentence case. The backend titles its charts in Title Case, so `sentenceCase()` lowers them on the way in, keeping words like arXiv and 3D as they are. Nothing in the interface is uppercase or letter-spaced.
+
+**The Tabular Count Rule.** Counts, years, durations, clocks and timestamps use tabular figures (`tabular-nums`, on by default in every table) so columns of numbers line up.
 
 ## Layout
 
-**The shell.** From 1024px, a 16.5rem ink rail is pinned full-height on the left and the main column fills the rest. Below 1024px the rail becomes a 56px ink top bar holding the menu button, the brand and a New run button. The full rail opens from it as a 17.5rem drawer over a scrim of the binding colour at 50%.
+The frame is a 16rem sidebar beside the main column from 1024px up. Below that, a 56px top bar holds the menu, the wordmark and a New run icon, and the sidebar opens as a 17.5rem drawer from the left. Content containers widen with the job. The new-run page is 72rem wide, with its text column held to 46rem. The live run is 80rem, and the results workspace is 96rem. Side padding is 16px, then 32px from 640px, then 40 to 48px from 1024px.
 
-**The main column.** Content is capped at 88rem with gutters of 1rem, 1.5rem from 640px and 2.5rem from 1024px. Pages open with 2rem to 2.5rem of top space; the home page opens with more (up to 4rem) because its h1 is the display line.
+Recurring splits:
+- **List and detail.** Gaps use a 24rem list (27rem from 1280px) beside a sticky detail panel. Below 1024px the detail opens inline under the selected gap.
+- **Run progress.** The stage list takes the remaining width beside a 24rem aside (28rem from 1280px) holding "Papers read so far" and the log.
+- **Trends.** A 15rem sticky list of charts sits beside one chart panel. Below 1024px the list becomes a select.
+- **Citation graph.** Three panes from 1024px: a 17rem list, the canvas, and a 20rem details pane. On narrow screens the canvas fills the width, and the selected paper floats over its lower edge (at most 60% of its height).
+- **Papers.** A full-width table. A row opens the whole record in a right-hand sheet, up to 34rem wide.
 
-**Facing pages.** From 1024px most views are two columns, like a notebook's facing pages. The new-run form faces a 21rem (24rem from 1280px) column of the five stages. The running view's stages face a 24rem (28rem) column of papers recorded and the log. The gap list (25rem, then 28rem) faces a sticky detail sheet. Trends puts a 15rem chart list beside the chart sheet. Below 1024px the facing column follows the main one, and the selected gap's detail opens inline under it.
-
-**Rhythm.** Spacing follows Tailwind's 4px steps. Entries are spaced by bottom padding (16px to 32px). Lists are divided by 1px rules, not by gaps between cards. Breakpoints are Tailwind's defaults: 640, 768, 1024 and 1280px.
-
-### Named Rules
-**The Margin Rule.** A column that is a sequence hangs on the margin: a 4.75rem note column, a 1.5rem gap with a 1px red rule centred in it (Margin Red at 75%), then the content. Each note is right-aligned and is the thing that orders its entry: a stage number, G1, Q1, a time since the start, a year, a field name. Under 640px the margin narrows to 2.75rem with a 1rem gap; both widths are the root variables `--mw` and `--mg`, so the whole page shares one margin. The compact facing column on the home page uses 1.25rem for both. A page is one entry: its title hangs on the rule with the entry's stamp in the margin (No. 3 and the date on the new-run form, No. 2 with its date and year on a run, the elapsed clock on a live run), and the run's tabs sit on the same rule. Text with no note of its own (a tab's intro, a toolbar, a chart panel, the Ask field) starts at the rule's right with `.notebook-indent`, so nothing but notes ever sits in the margin. Content that is not a sequence, such as the gap detail or a chart, gets no rule; the citation graph alone spans the margin, like a figure pasted across the page.
-
-**The Graph-Paper Rule.** The graph-paper grid (major lines every 100px, minor every 20px) appears only under the citation graph and its loading, empty and error states. It is never a page texture.
+The spacing is a 4px Tailwind scale. Gaps of 8px between controls and 32px between columns recur. Cells and controls are padded 12px across, list rows 16px, and panels 20 to 28px. The breakpoints are Tailwind's defaults; 640px, 1024px and 1280px do the work.
 
 ## Elevation & Depth
 
-Depth is paper lying on paper. A sheet is set apart by its lighter colour, a 1px Feint Rule border and one soft shadow tinted with the ink. Things that sit above the page (dialogs, the rail's drawer, the graph's search results, the panel for a selected node) get a second, deeper shadow. The rail is a solid binding with no shadow. Because both shadows are built from the ink variable, at night they become a faint pale haze, and the sheet's lighter tone and its border carry the separation.
+Depth here is a hybrid. Warm hairlines do most of the separating: tables, lists, the sidebar, tabs and the graph's panes are flat and bordered. Two soft shadows tinted with the ink lift the surfaces you work in. They are never used for decoration.
 
 ### Shadow Vocabulary
-- **Sheet** (`box-shadow: 0 1px 2px rgb(var(--ink) / 0.06), 0 4px 12px -4px rgb(var(--ink) / 0.08)`): record and detail cards, the chart panel, the topic field, the selected run size, the selected gap, primary buttons, the New run label, graph controls and the brand's logo plate.
-- **Float** (`box-shadow: 0 2px 4px rgb(var(--ink) / 0.08), 0 12px 32px -8px rgb(var(--ink) / 0.18)`): dialogs, the rail's drawer on narrow screens, the graph's search results and its selected-paper panel.
+- **Card** (`box-shadow: 0 1px 2px rgb(var(--ink) / 0.05), 0 1px 3px rgb(var(--ink) / 0.04)`): a working panel resting on the page. Used on the composer, the stage list, the gap detail, the chart panel, an Ask exchange, the selected segment of a segmented control, and the graph's zoom stack and key.
+- **Float** (`box-shadow: 0 2px 6px rgb(var(--ink) / 0.06), 0 12px 32px -8px rgb(var(--ink) / 0.16)`): something over the page. Used on the paper sheet, dialogs, chart tooltips and the graph's mobile details panel.
 
 ### Named Rules
-**The Paper-on-Paper Rule.** Lift is a sheet on the page and nothing more: a rule border plus the sheet shadow. Float is only for things over the page. There are no glows, coloured shadows or hard offset shadows.
-
-**The Lift-to-Select Rule.** A selected item in a list is lifted onto a sheet (sheet fill and sheet shadow, plus a darker border where the item has one) rather than filled with a colour. This applies to the selected gap, the selected run size and the selected chart in Trends.
+**The Two Shadows Rule.** There are only these two shadows, and both are tinted with the ink, never neutral black. A surface that is not a working panel or a layer above the page gets a hairline border, not a shadow.
 
 ## Shapes
 
-Corners are small and nearly square, like cut paper. Inline citation chips use 4px. Buttons, fields, rail rows, list rows and survivable notices use 5px. Sheets, the topic field, size options, the graph frame, fatal notices and dialogs use 6px. Pills are kept for words ringed in pencil (tags, example topics, starter questions) and for dots and bars (status dots, legend swatches, single-measure bars). Borders are 1px throughout. The only 2px lines are the selected tab's underline and the focus outline. There is no decorative geometry, clipping or ornament beyond the margin rule.
+Corners are gently rounded and depend on scale. Controls (buttons, fields, segmented tracks, sidebar items, the graph's zoom stack) take 8px. Panels, cards, the composer, tables' outer frames, dialogs and the graph frame take 12px. Smaller inner pieces take 6px: tags, a segmented control's selected option, 32px icon buttons and heat-table cells. Inline citation markers and cite-key badges take 4px. Full pills are kept for chips (example topics, starter questions, column toggles), count badges, status dots, the series key's strokes, horizontal bar fills and their tracks. Strokes are 1px warm hairlines. The active tab is marked by a 2px Action Teal underline and nothing else. Inside charts, columns have 4px corners, Sankey nodes 2px, and heat cells sit 3px apart.
 
 ## Components
 
 ### Buttons
-Plain, inked and slightly squared; a button looks written, not glossy.
-- **Shape:** gently squared corners (5px).
-- **Primary:** ink fill, sheet-coloured text, 600 weight, sheet shadow. Default is 36px tall with 16px sides; small is 32px with 12px; large is 44px with 20px and is used for Start run. One primary action per screen.
-- **Hover / Focus:** hover drops the fill to 90% ink. Focus shows the global 2px ballpoint outline at a 2px offset. Pressing nudges the button down 1px. Transitions run 150ms ease-out on colour, border, shadow and transform. Disabled buttons fade to 45% and stop taking the pointer. Icons are 16px.
-- **Outline:** sheet fill, Pencil Rule border, ink text. Hover darkens the border to ink at 40% and shifts the fill to Sheet Shade. Used for every secondary action (ask about this, PDF on arXiv, change the topic).
-- Start run is never disabled. Pressed with no topic, it says what is missing and puts the cursor in the field. The button helper also defines ghost and destructive variants, which no screen uses yet.
+Plain and confident, with a single teal action on each screen.
+- **Shape:** 8px corners. Heights are 36px by default, 32px small and 44px large, with a 16px icon slot and an 8px gap.
+- **Primary:** Action Teal with white Control-weight text, padded 16px across (12px when small). Hover deepens it to Pressed Teal over 150ms.
+- **Outline (secondary):** a white fill with a Warm Rule Grey border and ink text. On hover the border darkens to 30% ink and the fill turns Warm Stone. Used for "Ask the papers about it", "PDF on arXiv" and "Graph, full screen".
+- **Focus / disabled:** the global 2px Action Teal outline at a 2px offset, and 45% opacity when disabled. The Start run button is never disabled. Pressing it with no topic says what is missing and moves the cursor into the field.
+- **Icon buttons:** 32px squares with 6px corners in Muted Teal-Grey, tinting to Warm Stone or 6% ink on hover. Each one has an `aria-label`.
 
-### Chips
-- **Tag:** a word ringed in pencil. Pill, 1px Pencil Rule border at 60%, Pencil Grey-Green text, caption size at 500, 2px by 8px. Used for sub-topics, methods and datasets.
-- **Pen tag:** ballpoint border at 40%, a 6% ballpoint wash and ballpoint text. Used for the keywords of a gap. Plain and pen are the only two tones a tag has.
-- **Example and starter chips:** pill buttons at body-sm, 4px by 12px, Pencil Rule border at 60%, Pencil Grey-Green text. On hover the border and text turn ballpoint. On narrow screens the example row scrolls sideways and fades out at the right edge.
-- **Citation chip:** an inline [S1] at 4px corners, ballpoint border at 40% with a 7% wash, 11px 600 tabular ballpoint text. It links to its passage, which highlights in the same 7% wash.
+### Chips and tags
+- **Chips** are full pills: Warm Panel White, a hairline border and Slate Teal Ink text, padded 4px by 12px. On hover or when on, they take Pale Teal Wash, a 40% teal border and Pressed Teal text. They are used for example topics, starter questions, and the column toggles above the papers table (checkboxes styled as chips).
+- **Tags** are 6px soft rectangles in Label type. Plain tags (Warm Stone, Slate Teal Ink) hold methods, datasets and sub-topics. Accent tags (Pale Teal Wash, Pressed Teal) hold the keywords a gap is built on. More than three in a cell collapse to "+N more".
+- **Count badges** are pills next to a tab name or panel title, Warm Stone at rest and Pale Teal Wash when active.
 
-### Cards / Containers
-- **Corner Style:** 6px.
-- **Background:** Green-Tinted Sheet on the paper.
-- **Shadow Strategy:** the sheet shadow (see Elevation & Depth). Float only for dialogs, the drawer and graph overlays.
-- **Border:** 1px Feint Rule. The Ask box and the topic field use Pencil Rule at 70%.
-- **Internal Padding:** 20px for paper records and the chart panel (24px from 640px), 28px for the gap detail, 24px for dialogs.
-- Lists are not cards. Papers, sources, datasets and recorded papers are rows divided by 1px rules (Feint Rule, often at 70%).
+### Cards and panels
+- **Corner style:** 12px.
+- **Background:** Work-Area White for working panels, and Warm Panel White for empty and "nothing here" states.
+- **Shadow strategy:** Card for working panels and Float for sheets (see Elevation & Depth). Empty states stay flat.
+- **Border:** always a 1px Warm Hairline.
+- **Internal padding:** 20 to 28px. Panel headers are 16px by 12px rows with a hairline under them.
 
-### Inputs / Fields
-- **Topic field:** the dominant element on the home page. A two-row textarea on the sheet with 6px corners, a Pencil Rule border at 70%, 12px by 16px padding, 17px to 20px text and the sheet shadow. Its label (TOPIC) is hung in the margin.
-- **Focus:** the border turns ballpoint and a 2px ballpoint ring at 20% appears around it. Smaller fields (filter, find a paper, selects) turn the border ballpoint only.
-- **Error:** the border and ring turn Fatal Red, and a one-line hint in Fatal Red at 500 appears below.
-- **Fields:** 36px tall, 5px corners, Pencil Rule border, sheet fill, body-sm text, a 16px search icon inset at 10px. Selects and checkboxes are the browser's own; checkboxes take a ballpoint accent.
-- **Ask box:** a sheet holding a borderless textarea, with a note on where answers come from and the small primary Ask button along its bottom edge. The whole sheet's border turns ballpoint when focus is inside it.
-- **Run size:** a radio group drawn as three cards at 6px corners with a Pencil Rule border at 50%. The checked one is lifted (ink border, sheet fill, sheet shadow). Keyboard focus outlines the card in ballpoint.
+### Inputs and fields
+- **Composer:** a 12px white card with a Warm Rule Grey border and Card shadow. The topic textarea in Body large is dominant. A hairline footer row holds the run-size segmented control on the left, the paper estimate, and Start run on the right. On focus the border turns to 60% teal with a 4px ring of 10% teal. When the topic is missing, the same ring appears in brick red and a red hint follows.
+- **Fields:** 36px high with 8px corners, a white fill, a Warm Rule Grey border and Body small text. Focus turns the border Action Teal. Search fields have a 16px search icon inset 10px.
+- **Segmented control:** a Warm Stone track with a hairline border and 2px padding. The selected option is white with ink text and a Card shadow, the rest Muted Teal-Grey. It is built from real radio inputs, with the focus outline drawn on the option.
 
 ### Navigation
-- **Rail:** the ink binding, 16.5rem wide. The brand sits at the top: the logo on a 5px white plate with the sheet shadow, and the wordmark in condensed bold with ".it" in Binding Pencil. Below it, New run is a paper-coloured label with ink text and the sheet shadow. Under a NOTEBOOK label, past runs are numbered entries: "No. 2" as a label with a relative date at 11px, the topic in body-sm at 500 clamped to two lines, and "35 papers · Thorough" in Binding Pencil. The active row fills with Binding Seam, and hover fills it at 60%. A delete button appears on hover or focus. The footer, above a Binding Seam divider, holds the review editor link, the API status line, the source link and the theme toggle.
-- **Tabs:** underline tabs on a 1px Feint Rule baseline. Body-sm at 600 with 8px top, 12px sides and 10px bottom. The selected tab is ink with a 2px ink underline. The others are Faded Pencil, and on hover they take a Pencil Rule underline. Counts sit beside the name, condensed and tabular. Arrow keys, Home and End move between tabs. On narrow screens the strip scrolls sideways.
+- **Sidebar:** Sidebar Off-White with a hairline right edge. From the top: the wordmark (mark plus "Research.it" at 1.0625rem 600 with tight tracking, ".it" in Muted Teal-Grey turning teal on hover), the full-width teal New run, Label heads for "Recent runs" and "Reviews", then 8px-cornered items with the topic over a tabular metadata line. The current item takes a 7% ink tint and weight 500, and a hovered item 4%. Delete appears on hover or focus. The footer holds Review editor, the API status line, the GitHub link and the theme toggle.
+- **Tabs:** Control text in Muted Teal-Grey over a hairline baseline. The active tab is ink with a 2px Action Teal underline, and a hovered tab gets a Warm Rule Grey underline. Optional count pills follow the name. Arrow keys, Home and End move between tabs as WAI-ARIA expects, and the URL hash remembers the tab.
 
-### Notebook Entry (signature)
-The margin made into a component. A column (`Notebook`) draws the red rule, and each `Entry` is a two-column grid: the note, the gap with the rule in it, then the content. The note uses the margin-note style. It can also be a mark: a Done Green check for a finished stage, a Margin-Note Red spinner for the running one, a red dot for one under way, a Faded Pencil number for one still pending. New entries arrive with **ink-in**: over 420ms on cubic-bezier(0.16, 1, 0.3, 1) they go from transparent, 3px blurred and 2px low to settled, like ink drying. This covers log lines, papers recorded, answers and the run-complete line. With reduced motion, ink-in is off and transitions are cut to almost nothing.
+### Papers table (signature)
+Every paper read, one row per paper and one column per extracted field: Problem, Methods, Datasets, Limitations, Future work. Columns are switched with the chip toggles. The header row is Warm Panel White in Muted Teal-Grey Control type, and Paper and Year sort with an arrow icon. The Paper column sticks to the left at 28% width, with the title in ink at weight 500 over authors and sub-topic in Label type. Cells are Body small in Slate Teal Ink, padded 12px. Methods and datasets appear as tags, and limitations and future work as two clamped lines plus "+N more". A missing value is an em dash at 70% Muted Teal-Grey. Row hover is Warm Panel White, and the open row is Pale Teal Wash. The table is fixed-layout and scrolls sideways only once each column would be narrower than 10rem. The side sheet shows the full record: a serif Title, outline actions, then Label-headed sections.
+
+### Citation graph (signature)
+Connected Papers' three panes, drawn with sigma.js on the theme's own tokens.
+- **Papers read** are shaded by year on the teal ramp, the oldest lightest in the light theme and dimmest in the dark. They are sized 7 to 12px by how many works they cite. Each is always labelled "Author Year" (first author's surname, for example "Moon 2018") in 12px Special Gothic 500 ink with a canvas halo, placed in the least crowded of eight spots around the node.
+- **Shared works** are works that three or more of the papers read cite (two or more when the run read fewer than 15). They are opaque grey circles, sized by how often they are cited, and labelled only where there is room.
+- **Other works cited** are hidden until "Show N other works cited" is checked in the key. They then appear as 1.8px Warm Rule Grey dots with no label. Authors appear behind their own toggle, in series-3.
+- **Lines and grey fills are blended to opaque colours ahead of time**, because sigma draws translucent fills far paler than CSS does. Citation lines are ink blended at 16% over the canvas, shared works are Muted Teal-Grey at 55% over the canvas, and the lines of the paper in focus are Action Teal at 85%.
+- **Hover or select** keeps the paper's neighbours, shrinks the other papers read to faint 5px dots, and hides everything else.
+- **Chrome:** the list pane (search, a "Read in this run / Most cited" segmented control, swatched rows), a zoom stack at top right, and a key at bottom left with the year ramp from oldest to newest. The details pane holds a serif Title small, Label-headed fields and teal links.
+
+### Charts
+One system across MUI X Charts, d3-sankey and hand-built SVG and HTML.
+- Axis ticks and titles are 12px Muted Teal-Grey (titles at 500, in sentence case). Grid lines are Warm Hairline. The value axis drops its own line and ticks. The hover guide is a 3px-dashed Muted Teal-Grey line.
+- Columns are used for counts over years, and missing years are filled so gaps in time read as gaps. Horizontal bars are used for named categories. Lines are 2px with white-filled markers, and a missing year breaks the line rather than bridging it. A series key of short strokes appears only once there are two series.
+- Pies are drawn as bars. Radars of many topics and heatmaps become a table shaded on the teal ramp, with every value printed, ink or white text by step, and a "Fewer / More" key. Word clouds become term rankings.
+- **Term rankings** list terms by how many papers use them, the count shown beside each bar, with ties kept in the backend's order (most distinctive first). Each row opens to its papers, and the first 20 are shown.
+- **The research-flow Sankey** shades its ordered columns on the teal ramp (seq-2 to seq-6, from light to deep). Each link takes the colour of its source at 28% and rises to 60% on hover while the rest fade. Names are cut only at word boundaries, with a canvas halo, and the last column gets room of its own on the right.
+- Tooltips are themed in a portal: a white card, a hairline border, 8px corners, the Float shadow and tabular values.
+
+### Run progress
+Five stages in a vertical list inside a card. A finished stage is a teal disc with a check. The running stage is a Pale Teal Wash disc with a spinning loader, and its detail line is in Pressed Teal at 500. A pending stage is a hairline circle with its number. A 1px connector turns 40% teal once its stage is done. A pinging teal dot and a tabular clock sit above the serif headline. Papers arrive in the aside with a 320ms fade-up.
 
 ### Notices
-- **Survived:** a Caution Wash box with an Ochre Caution border at 30% and Ochre Caution text, 5px corners, 12px by 16px. It says what was noted and that the run carried on. The same ochre marks the line in the log.
-- **Fatal:** a Fatal Wash box with a Fatal Red border at 40% and Fatal Red text, 6px corners, 16px by 20px. The first line is semibold and says what happened. A small primary retry button and a small outline alternative follow.
-
-### Citation Graph
-The run's citation graph is drawn on graph paper inside a 6px frame with a Feint Rule border. Over it float sheets: a find-a-paper field (top left), a zoom stack with Feint Rule dividers (top right), a legend with counts and the authors toggle (bottom left), and the selected-paper panel with the float shadow. The panel's heading is the paper's title. Its authors, year and kind (read in this run, cited by several papers read, and so on) follow on one Faded Pencil line under it. Nodes take the series mapping from Colors. Edges are Faded Pencil at 22% and authorship edges series-3 at 25%. Focusing a node dims everything else to Feint Rule and draws its edges in ink at 70%.
-
-Node labels are Archivo 12px at 600 in ink, drawn with a 3px halo of the sheet colour at 90%, as on a map. They read over nodes and edges without a box hiding what is behind them. Near the right edge a label turns to the node's left, and when neither side has room it ends in an ellipsis. A label that would overlap one already drawn is skipped, except for the hovered or selected node and the papers read around it. The hover label is the one boxed label: a small sheet with a Pencil Rule border and 5px corners.
+Survivable problems are 8px amber boxes or amber lines with "Noted and carried on:" in front. Fatal ones are 12px brick boxes with a semibold message and the next actions. A finished run gets one green "Research complete" line, and a sleeping API gets one amber line that explains the wait.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** hang every sequence on the margin with `Notebook` and `Entry`, and make each note the thing that orders the entry (1 to 5, G1, Q1, 0:42, a year).
-- **Do** keep red to the margin rule, the margin notes and errors that end something.
-- **Do** assign series colours in palette order from series-1, and use series-1 alone for a single measure.
-- **Do** set field and section names with the label style (condensed, 0.75rem, 600, 0.08em, uppercase).
-- **Do** give each screen one ink primary button. Every other action is outline.
-- **Do** lift a detail or record onto a sheet (sheet fill, 1px Feint Rule border, sheet shadow, 6px corners) and divide lists with 1px rules.
-- **Do** keep survivable problems in ochre ("Noted and carried on") and fatal ones in red, semibold, saying what ended and what to do next.
-- **Do** define every new colour as an RGB-channel variable with a light and a dark value, so both notebooks stay in step.
-- **Do** use the browser's own controls (selects, checkboxes, radios), styled with the tokens.
+- **Do** keep a single Action Teal (#006572) button per screen, and make every other action an outline button or a teal text link.
+- **Do** set titles in Source Serif 4 at 400 and everything else in Special Gothic, with tabular figures for every count, year and time.
+- **Do** write chart titles, axis titles and series names in sentence case, running backend titles through `sentenceCase()`.
+- **Do** colour series in palette order (series-1, series-2, …) and ordered values on seq-1 to seq-6, and put a printed value or a key beside every ramp colour.
+- **Do** blend translucent colours over the canvas into opaque ones before handing them to sigma or any WebGL or canvas renderer.
+- **Do** rank term and dataset lists by the paper count they show, and open each row to its papers.
+- **Do** use 8px corners on controls, 12px on panels and full pills for chips and counts, with the Card and Float shadows as the only elevation.
+- **Do** keep survivable problems amber and inline, and give fatal ones a brick-red alert with the next step.
 
 ### Don't:
-- **Don't** colour data, counts, chart series or graph nodes red.
-- **Don't** put an eyebrow or kicker label above a heading. A label names a field or a section (PROBLEM, CITED, NOTEBOOK); it is never a tag stacked over another title.
-- **Don't** use graph paper anywhere except under the citation graph.
-- **Don't** reach for the AI-tool look: sparkles, blue-purple gradients, a centered chat box.
-- **Don't** add shadows beyond sheet and float, and don't use glows, coloured shadows or hard offset shadows.
-- **Don't** round anything past 6px, except pills for tags, chips, dots and bars.
-- **Don't** set reading text condensed, and don't bring in a third typeface. JetBrains Mono stays in the LaTeX editor.
-- **Don't** reorder the series palette or pick series colours by taste.
+- **Don't** bring back any of the lab-notebook world: no green computation paper, no red margin rule, no condensed uppercase field labels, no graph-paper grids.
+- **Don't** use teal to decorate. No teal headings, rules, borders at rest or background areas, and no accent colour on data marks.
+- **Don't** bold the serif or use it for body text, labels, buttons or table cells.
+- **Don't** leave a chart library in its own default style. Every chart takes its fonts, inks, grid and colours from these tokens.
+- **Don't** draw word clouds, pies or many-topic radars. Use term rankings, bars and shaded tables.
+- **Don't** pick series colours by taste or reorder them, and don't let a ramp colour carry meaning without a value or key beside it.
+- **Don't** add shadows beyond Card and Float, or neutral black shadows.
+- **Don't** set any interface text in uppercase or Title Case.
