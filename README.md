@@ -267,8 +267,8 @@ Everything below runs with no network access, no API keys and no LLM.
 ```bash
 cd be-main
 pip install -r requirements-dev.txt
+make lint                       # ruff and mypy
 make test                       # pytest
-ruff check . && mypy            # lint and types
 python -m evals.run_eval        # gap detection metrics
 ```
 
