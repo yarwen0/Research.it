@@ -55,6 +55,10 @@ describe("formatDuration", () => {
   it("formats hours and minutes", () => {
     expect(formatDuration(3_900_000)).toBe("1h 5m");
   });
+
+  it("formats hours without trailing zero minutes", () => {
+    expect(formatDuration(3_600_000)).toBe("1h");
+  });
 });
 
 describe("slimForStorage", () => {
