@@ -124,6 +124,7 @@ Pure-logic tests (no network, no API keys):
 
 ```bash
 pip install -r requirements-dev.txt
+make lint
 make test
 ```
 
