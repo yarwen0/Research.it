@@ -58,6 +58,19 @@ def test_research_rejects_non_positive_papers_per_topic():
     assert response.status_code == 422
 
 
+def test_research_rejects_non_positive_broad_search_multiplier():
+    response = client.post(
+        "/api/research",
+        json={
+            "user_prompt": "machine learning",
+            "num_topics": 2,
+            "papers_per_topic": 2,
+            "broad_search_multiplier": 0,
+        },
+    )
+    assert response.status_code == 422
+
+
 @pytest.mark.parametrize(
     "overrides",
     [
